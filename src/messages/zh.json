@@ -14,12 +14,37 @@
     "system": "跟随系统"
   },
   "Home": {
-    "title": "为您的下一个项目准备好的基础模板",
-    "intro": "在上方切换语言和主题。日期、数字和复数会自动适应。",
-    "dateLabel": "日期",
-    "numberLabel": "数字",
-    "pluralLabel": "复数",
-    "items": "{count, plural, =0 {没有项目} other {# 个项目}}"
+    "title": "您的婚礼请柬，等待开启",
+    "intro": "选择模板，填写资料，即刻查看效果。满意后再付款，并通过 WhatsApp 分享。",
+    "start": "创建我的请柬",
+    "seeTemplates": "查看模板",
+    "tryIt": "请柬示例：点击打开",
+    "how": {
+      "title": "使用流程",
+      "choose": "选择",
+      "chooseText": "挑选模板、颜色、语言和适合您的套餐。",
+      "fill": "填写",
+      "fillText": "姓名、日期、地点、照片和音乐，边制作边预览。",
+      "share": "分享",
+      "shareText": "一次性付款，发布后将链接发送给宾客。"
+    },
+    "templates": {
+      "title": "模板",
+      "intro": "所有模板均适用于任何套餐，并支持五种语言。",
+      "open": "打开示例："
+    },
+    "plans": {
+      "title": "套餐",
+      "intro": "每份请柬一次性付款。日后如需升级，仅需补差价。",
+      "choose": "选择{plan}",
+      "photos": "照片集，最多 {count} 张"
+    },
+    "custom": {
+      "title": "想要独一无二的设计？",
+      "text": "我们也提供定制请柬。告诉我们您的想法。",
+      "link": "通过 WhatsApp 联系我们"
+    },
+    "sponsors": "合作伙伴"
   },
   "NotFound": {
     "title": "页面未找到",
@@ -72,7 +97,8 @@
     "new": "创建请柬",
     "untitled": "未填写姓名的请柬",
     "design": "{plan}套餐，{template} 模板",
-    "missing": "{count, plural, =0 {已完成} other {还有 # 个步骤待完成}}"
+    "missing": "{count, plural, =0 {已完成} other {还有 # 个步骤待完成}}",
+    "published": "已发布"
   },
   "Admin": {
     "title": "管理后台",
@@ -86,7 +112,9 @@
       "summary": "概览",
       "plans": "套餐",
       "templates": "模板",
-      "sponsors": "赞助商"
+      "sponsors": "赞助商",
+      "orders": "订单",
+      "settings": "设置"
     },
     "plans": {
       "title": "套餐",
@@ -181,6 +209,56 @@
         "logoUrl": "请粘贴以 https:// 开头的地址。",
         "linkUrl": "地址必须以 https:// 开头。",
         "endsOn": "结束日期不能早于开始日期。"
+      }
+    },
+    "pendingOrders": "{count, plural, =0 {没有待审核的订单} other {# 个待审核订单}}",
+    "orders": {
+      "title": "订单",
+      "toReview": "待审核",
+      "attentionTitle": "待处理",
+      "history": "历史记录",
+      "nothingToReview": "没有等待审核的凭证。",
+      "noHistory": "暂无付款记录。",
+      "planName": "{plan}套餐。",
+      "upgradeTo": "升级至{plan}套餐。",
+      "method": {
+        "transfer": "银行转账。",
+        "mercadopago": "Mercado Pago。"
+      },
+      "status": {
+        "pending": "未付款",
+        "review": "审核中",
+        "paid": "已付款",
+        "cancelled": "已替换"
+      },
+      "attention": {
+        "orphan": "付款时请柬已被删除。请联系新人退款，或协助他们重新创建。",
+        "duplicate": "重复付款，应退还其中一笔。",
+        "amount": "Mercado Pago 报告的金额与订单不符，因此未启用。",
+        "refunded": "该款项已退回或被拒付。请柬仍处于启用状态。"
+      },
+      "viewReceipt": "查看凭证",
+      "approve": "批准",
+      "approveTitle": "是否已收到 {price} 的转账？",
+      "approveText": "请在您的账户中确认款项已到账。批准后新人即可发布，且无法撤销。",
+      "reject": "拒绝",
+      "reason": "原因",
+      "reasonHint": "新人会看到此原因，并可重新上传凭证。",
+      "reasonMissing": "请填写原因。",
+      "sendRejection": "拒绝凭证",
+      "resolve": "标记为已处理"
+    },
+    "settings": {
+      "title": "设置",
+      "transfer": "收款账户",
+      "transferHint": "新人选择该方式时会看到。全部留空则不提供。",
+      "contact": "联系方式",
+      "whatsappHint": "含国家代码，例如 54 9 11 2233 4455。显示在首页，供咨询定制设计。",
+      "save": "保存设置",
+      "errors": {
+        "holder": "请填写账户持有人。",
+        "alias": "请填写别名或账号。",
+        "whatsapp": "请填写含国家代码的完整号码。"
       }
     }
   },
@@ -284,7 +362,6 @@
     "missing": "待完成",
     "sectionsIntro": "选择要显示的套餐内容。关闭某项后，已填写的内容不会丢失。",
     "complete": "您的请柬已完成。",
-    "completeHint": "很快您就可以在这里付款并发布。",
     "incomplete": "还需要完成：",
     "preview": "预览",
     "previewHint": "在您填写资料之前，将显示示例姓名、日期和地点。",
@@ -355,5 +432,65 @@
       "file": "上传失败。文件必须是 MP3 或 M4A，且小于 10 MB。",
       "items": "请至少添加一个环节。"
     }
+  },
+  "Checkout": {
+    "title": "为请柬付款",
+    "paidTitle": "您的请柬已付款",
+    "paidHint": "您可以补差价升级到功能更多的套餐。",
+    "back": "返回请柬",
+    "planOf": "{name}，{plan}套餐。",
+    "noNames": "未填写姓名的请柬",
+    "deadline": "如未付款，将于 {date} 删除。",
+    "pay": "付款",
+    "inReview": "正在审核您的付款凭证",
+    "inReviewHint": "在此期间，您的请柬不会被删除，您可以继续编辑。",
+    "rejected": "您的凭证未通过审核，请重新上传。",
+    "transferStep": "1. 进行转账",
+    "receiptStep": "2. 上传凭证",
+    "receiptHint": "照片、截图或不超过 5 MB 的 PDF。",
+    "receiptMissing": "请选择凭证文件。",
+    "receiptUnreadable": "无法读取该文件。请尝试截图或不超过 5 MB 的 PDF。",
+    "sendReceipt": "提交凭证",
+    "sending": "正在提交…",
+    "total": "金额",
+    "holder": "户名",
+    "bank": "银行",
+    "alias": "别名",
+    "account": "CBU 或 CVU",
+    "copy": "复制",
+    "copied": "已复制",
+    "changeMethod": "使用其他付款方式",
+    "nothingToPay": "您已拥有最完整的套餐。",
+    "unavailable": "目前无法在此付款，请稍后再来。",
+    "chooseUpgrade": "选择新套餐",
+    "difference": "差价 {price}",
+    "mercadopagoHint": "银行卡或账户余额，立即生效。",
+    "payAmount": "支付 {price}",
+    "transfer": "银行转账",
+    "transferHint": "上传凭证，审核通过后我们会通知您。",
+    "transferSaving": "可节省 {price}。",
+    "transferAmount": "转账 {price}",
+    "alreadyPaid": "已通过 Mercado Pago 付款？可能需要几分钟，请刷新页面。"
+  },
+  "Publish": {
+    "payFirst": "付款后即可发布并与宾客分享。",
+    "goToPay": "去付款",
+    "afterReview": "凭证审核通过后即可发布。",
+    "address": "请柬网址",
+    "invalidAddress": "请使用 3 到 60 个英文字母、数字或连字符，例如 sofia-tomas。",
+    "taken": "该网址已被使用，请换一个。",
+    "startsNow": "{days} 天的在线时间从发布时开始计算。",
+    "onlineUntil": "在线至 {date}。",
+    "endsBefore": "在线时间将在婚礼前结束。您可以升级到时间更长的套餐。",
+    "willEndBefore": "如果今天发布，请柬将在婚礼前下线。请稍后再发布，或升级到时间更长的套餐。",
+    "completeFirst": "请先完成剩余内容再发布。",
+    "publish": "发布请柬",
+    "published": "您的请柬已发布！",
+    "whatsapp": "通过 WhatsApp 分享",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "unpublish": "停止展示",
+    "upgrade": "升级套餐",
+    "shareText": "诚邀您参加我们的婚礼，{date}。"
   }
 }

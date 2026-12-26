@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { DraftStatus } from "@/components/checkout/draft-status";
 import { InvitationEditor } from "@/components/editor/invitation-editor";
 import { DeleteButton } from "@/components/ui";
 import type { Draft } from "@/contract/draft";
@@ -30,8 +31,11 @@ export default async function EditInvitationPage({ params }: Props) {
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-semibold tracking-tight wrap-anywhere">{name}</h1>
-        <DeleteButton name={name} text={t("deleteText")} path={path} after="/panel" />
+        {draft.payment === "unpaid" && (
+          <DeleteButton name={name} text={t("deleteText")} path={path} after="/panel" />
+        )}
       </div>
+      <DraftStatus draft={draft} />
       <InvitationEditor draft={draft} options={options} timezones={timezones} />
     </main>
   );

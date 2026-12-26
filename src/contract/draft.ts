@@ -74,7 +74,12 @@ export type FormFeature = (typeof FORM_FEATURES)[number];
 
 export type Draft = Omit<DesignInput, "planId"> & {
   id: string;
+  /** Pagada, es la copia del plan que se compró. */
   plan: Plan;
+  payment: "unpaid" | "review" | "paid";
+  /** Cuándo se borra si no se paga. */
+  draftExpiresAt: string | null;
+  publication: { slug: string; isPublished: boolean; expiresAt: string } | null;
   hosts: EventInput["hosts"] | null;
   eventLocal: string | null;
   eventAt: string | null;

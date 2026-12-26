@@ -101,9 +101,26 @@ export const templateListSchema = z
   .refine((list) => new Set(list.map(({ key }) => key)).size === list.length);
 export type TemplateState = z.infer<typeof templateListSchema>[number];
 
+const line = (max: number) => z.string().trim().min(1).max(max);
+export const transferAccountSchema = z
+  .object({
+    holder: line(100),
+    bank: line(80).optional(),
+    alias: line(40).optional(),
+    account: line(40).optional(),
+  })
+  .refine(({ alias, account }) => alias || account, { path: ["alias"] });
+export type TransferAccount = z.infer<typeof transferAccountSchema>;
+
 export const settingsSchema = z.object({
   transferDiscountPercent: z.number().int().min(0).max(90),
+  /** Vacío: no se ofrece pagar por transferencia. */
+  transfer: transferAccountSchema.nullable(),
+  /** Número internacional, solo dígitos: "5491122334455". */
+  whatsapp: z.string().regex(/^\d{8,15}$/).nullable(),
 });
+/** Se guarda de a partes. */
+export const settingsInputSchema = settingsSchema.partial();
 export type Settings = z.infer<typeof settingsSchema>;
 
 /** Precio pagando por transferencia, redondeado al peso. */
@@ -115,4 +132,4 @@ export type Catalog = {
   plans: Plan[];
   templates: string[];
   sponsors: Pick<Sponsor, "id" | "name" | "logoUrl" | "linkUrl">[];
-} & Settings;
+} & Pick<Settings, "transferDiscountPercent" | "whatsapp">;

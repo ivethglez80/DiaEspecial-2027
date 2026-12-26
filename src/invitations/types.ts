@@ -74,3 +74,6 @@ export type TemplateManifest = {
   /** La primera es la predeterminada. */
   palettes: [Palette, ...Palette[]];
 };
+
+/** Captura del modelo, de 390 × 700. Cada modelo trae la suya. */
+export const templateCover = (key: string) => `/templates/${key}/cover.webp`;

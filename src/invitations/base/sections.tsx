@@ -3,7 +3,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import type { FeatureContent } from "@/contract/invitation";
 import { calendarLinks, clockTime, mapLink } from "../format";
 import type { SectionProps, Sections } from "../types";
-import { CopyButton } from "./copy-button";
+import { CopyButton } from "@/components/copy-button";
 import { CountdownClock } from "./countdown-clock";
 import { EnvelopeShell } from "./envelope-shell";
 import { MusicPlayer } from "./music-player";

@@ -21,12 +21,14 @@ export type DesignOptions = {
 export function DesignForm({
   options: { plans, templates, discount },
   draft,
+  initialPlanId,
   submitLabel,
   conflict,
   onSaved,
 }: {
   options: DesignOptions;
   draft?: Draft;
+  initialPlanId?: string;
   submitLabel: string;
   conflict?: string;
   onSaved: (id: string) => void;
@@ -39,7 +41,10 @@ export function DesignForm({
   const { save, isSaving, error } = useSave();
 
   const [design, setDesign] = useState<DesignInput>(() => {
-    const plan = draft?.plan ?? plans.find(({ isFeatured }) => isFeatured) ?? plans[0];
+    const plan =
+      draft?.plan ??
+      plans.find(({ id }) => id === initialPlanId) ??
+      plans.find(({ isFeatured }) => isFeatured) ?? plans[0];
     return {
       planId: plan.id,
       template: draft?.template ?? templates[0].key,

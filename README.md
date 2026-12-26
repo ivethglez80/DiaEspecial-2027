@@ -80,5 +80,8 @@ Modelo + funcionalidades + datos = invitación. Se prueban en `/es/demo`.
 El editor de la pareja está en `/panel/[id]` (`src/components/editor`): cada paso
 valida con el mismo esquema que el back y se guarda por separado.
 
+Cada modelo necesita su captura en `public/templates/<clave>/cover.webp`, de
+780 × 1400: es la que usa la página de inicio.
+
 **Sumar una funcionalidad:** agregarla al contrato del back, correr
 `npm run sync:contract` y crear su sección en `base`. TypeScript avisa qué falta.

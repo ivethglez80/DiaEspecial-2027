@@ -16,7 +16,13 @@ import {
   type FormError,
 } from "./validation";
 
-export function AuthForm({ mode }: { mode: "signIn" | "signUp" }) {
+export function AuthForm({
+  mode,
+  returnTo,
+}: {
+  mode: "signIn" | "signUp";
+  returnTo?: string;
+}) {
   const t = useTranslations("Auth");
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -27,8 +33,10 @@ export function AuthForm({ mode }: { mode: "signIn" | "signUp" }) {
 
   // Vale tanto al terminar el formulario como al llegar con sesión iniciada.
   useEffect(() => {
-    if (session) router.replace(homeFor(session.user.role));
-  }, [session, router]);
+    if (!session) return;
+    const home = homeFor(session.user.role);
+    router.replace(returnTo && home === "/panel" ? returnTo : home);
+  }, [session, router, returnTo]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

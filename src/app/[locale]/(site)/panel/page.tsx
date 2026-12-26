@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { DraftStatus } from "@/components/checkout/draft-status";
 import { primaryButton } from "@/components/styles";
 import { localize } from "@/contract/catalog";
 import { MAX_DRAFTS, missingSteps, type Draft } from "@/contract/draft";
@@ -63,7 +64,14 @@ export default async function PanelPage({
                       })}
                     </p>
                   </div>
-                  <p className="text-sm">{t("missing", { count: missing })}</p>
+                  <div className="text-sm sm:text-right">
+                    <p>
+                      {draft.publication?.isPublished
+                        ? t("published")
+                        : t("missing", { count: missing })}
+                    </p>
+                    <DraftStatus draft={draft} />
+                  </div>
                 </li>
               );
             })}

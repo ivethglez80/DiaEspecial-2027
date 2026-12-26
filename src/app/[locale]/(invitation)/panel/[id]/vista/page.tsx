@@ -32,11 +32,13 @@ export default async function PreviewPage({ params }: Props) {
     <>
       <PreviewBridge />
       <InvitationView key={draft.template} invitation={draftToInvitation(draft, sample)} />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-50"
-        style={{ backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(mark)}")` }}
-      />
+      {draft.payment !== "paid" && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-50"
+          style={{ backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(mark)}")` }}
+        />
+      )}
     </>
   );
 }

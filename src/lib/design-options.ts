@@ -10,7 +10,10 @@ import { apiGet } from "./server-api";
 export async function getDesignOptions(locale: Locale, draft?: Draft) {
   const catalog = await apiGet<Catalog>("/catalog");
   const plans =
-    draft && !catalog.plans.some(({ id }) => id === draft.plan.id)
+    // Con un pago hecho o en revisión, el plan solo se cambia pagando otro.
+    draft && draft.payment !== "unpaid"
+      ? [draft.plan]
+      : draft && !catalog.plans.some(({ id }) => id === draft.plan.id)
       ? [draft.plan, ...catalog.plans]
       : catalog.plans;
   const keys = new Set(draft ? [...catalog.templates, draft.template] : catalog.templates);

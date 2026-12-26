@@ -14,12 +14,37 @@
     "system": "Seguir o sistema"
   },
   "Home": {
-    "title": "Uma base pronta para o seu próximo projeto",
-    "intro": "Mude o idioma e o tema acima. Datas, números e plurais se adaptam sozinhos.",
-    "dateLabel": "Data",
-    "numberLabel": "Número",
-    "pluralLabel": "Plural",
-    "items": "{count, plural, =0 {Nenhum item} one {# item} other {# itens}}"
+    "title": "O convite do seu casamento, pronto para abrir",
+    "intro": "Escolha um modelo, preencha seus dados e veja como fica. Pague só quando gostar e compartilhe pelo WhatsApp.",
+    "start": "Criar meu convite",
+    "seeTemplates": "Ver os modelos",
+    "tryIt": "Convite de exemplo: toque para abrir",
+    "how": {
+      "title": "Como funciona",
+      "choose": "Escolha",
+      "chooseText": "Um modelo, as cores, o idioma e o plano ideal para você.",
+      "fill": "Preencha",
+      "fillText": "Nomes, data, local, fotos e música. Você vê o convite enquanto monta.",
+      "share": "Compartilhe",
+      "shareText": "Você paga uma única vez, publica e envia o link aos convidados."
+    },
+    "templates": {
+      "title": "Modelos",
+      "intro": "Todos funcionam com qualquer plano e se adaptam aos cinco idiomas.",
+      "open": "Abrir um exemplo em:"
+    },
+    "plans": {
+      "title": "Planos",
+      "intro": "Um único pagamento por convite. Se depois quiser mais, paga só a diferença.",
+      "choose": "Escolher {plan}",
+      "photos": "{count, plural, one {Galeria com # foto} other {Galeria com até # fotos}}"
+    },
+    "custom": {
+      "title": "Procura um design único?",
+      "text": "Também fazemos convites sob medida. Conte sua ideia.",
+      "link": "Fale conosco pelo WhatsApp"
+    },
+    "sponsors": "Nossos parceiros"
   },
   "NotFound": {
     "title": "Página não encontrada",
@@ -72,7 +97,8 @@
     "new": "Criar convite",
     "untitled": "Convite sem nomes",
     "design": "Plano {plan}, modelo {template}",
-    "missing": "{count, plural, =0 {Completo} one {Falta completar # etapa} other {Falta completar # etapas}}"
+    "missing": "{count, plural, =0 {Completo} one {Falta completar # etapa} other {Falta completar # etapas}}",
+    "published": "Publicado"
   },
   "Admin": {
     "title": "Administração",
@@ -86,7 +112,9 @@
       "summary": "Resumo",
       "plans": "Planos",
       "templates": "Modelos",
-      "sponsors": "Patrocinadores"
+      "sponsors": "Patrocinadores",
+      "orders": "Pedidos",
+      "settings": "Ajustes"
     },
     "plans": {
       "title": "Planos",
@@ -181,6 +209,56 @@
         "logoUrl": "Cole um endereço que comece com https://.",
         "linkUrl": "O endereço precisa começar com https://.",
         "endsOn": "A data final precisa ser igual ou posterior à inicial."
+      }
+    },
+    "pendingOrders": "{count, plural, =0 {Nenhum pedido para revisar} one {# pedido para revisar} other {# pedidos para revisar}}",
+    "orders": {
+      "title": "Pedidos",
+      "toReview": "Para revisar",
+      "attentionTitle": "Para resolver",
+      "history": "Histórico",
+      "nothingToReview": "Não há comprovantes esperando.",
+      "noHistory": "Ainda não há pagamentos.",
+      "planName": "Plano {plan}.",
+      "upgradeTo": "Mudança para o plano {plan}.",
+      "method": {
+        "transfer": "Transferência.",
+        "mercadopago": "Mercado Pago."
+      },
+      "status": {
+        "pending": "Não pago",
+        "review": "Em análise",
+        "paid": "Pago",
+        "cancelled": "Substituído"
+      },
+      "attention": {
+        "orphan": "Pagou quando o convite já tinha sido excluído. Fale com o casal para devolver o dinheiro ou ajudar a criar outro.",
+        "duplicate": "Pagou duas vezes pela mesma coisa. Um dos pagamentos deve ser devolvido.",
+        "amount": "O Mercado Pago informou um valor diferente do pedido, por isso não foi liberado.",
+        "refunded": "O pagamento foi devolvido ou contestado. O convite continua liberado."
+      },
+      "viewReceipt": "Ver comprovante",
+      "approve": "Aprovar",
+      "approveTitle": "A transferência de {price} chegou?",
+      "approveText": "Confira na sua conta se o dinheiro entrou. Ao aprovar, o casal já pode publicar, e não é possível desfazer.",
+      "reject": "Rejeitar",
+      "reason": "Motivo",
+      "reasonHint": "O casal vê o motivo e pode enviar outro comprovante.",
+      "reasonMissing": "Escreva o motivo.",
+      "sendRejection": "Rejeitar comprovante",
+      "resolve": "Marcar como resolvido"
+    },
+    "settings": {
+      "title": "Ajustes",
+      "transfer": "Conta para transferências",
+      "transferHint": "Os casais a veem ao escolher esse meio. Se deixar tudo vazio, não é oferecida.",
+      "contact": "Contato",
+      "whatsappHint": "Com código do país, por exemplo 54 9 11 2233 4455. Aparece na página inicial para pedir designs sob medida.",
+      "save": "Salvar ajustes",
+      "errors": {
+        "holder": "Escreva o titular da conta.",
+        "alias": "Escreva um alias ou uma conta.",
+        "whatsapp": "Escreva o número completo, com código do país."
       }
     }
   },
@@ -284,7 +362,6 @@
     "missing": "Falta completar",
     "sectionsIntro": "Escolha o que mostrar do que seu plano inclui. Se desligar algo, o que você escreveu não se perde.",
     "complete": "Seu convite está completo.",
-    "completeHint": "Muito em breve você poderá pagar e publicar daqui.",
     "incomplete": "Falta completar:",
     "preview": "Prévia",
     "previewHint": "Até você completar seus dados, aparecem nomes, data e local de exemplo.",
@@ -355,5 +432,65 @@
       "file": "Não foi possível enviar. Precisa ser MP3 ou M4A e ter menos de 10 MB.",
       "items": "Adicione pelo menos um momento."
     }
+  },
+  "Checkout": {
+    "title": "Pague seu convite",
+    "paidTitle": "Seu convite está pago",
+    "paidHint": "Você pode mudar para um plano com mais recursos pagando a diferença.",
+    "back": "Voltar ao convite",
+    "planOf": "{name}. Plano {plan}.",
+    "noNames": "Convite sem nomes",
+    "deadline": "Será excluído em {date} se você não pagar.",
+    "pay": "Pagar",
+    "inReview": "Estamos analisando seu comprovante",
+    "inReviewHint": "Enquanto isso, seu convite não será excluído e você pode continuar editando.",
+    "rejected": "Não pudemos aprovar seu comprovante. Envie outro.",
+    "transferStep": "1. Faça a transferência",
+    "receiptStep": "2. Envie o comprovante",
+    "receiptHint": "Uma foto, uma captura ou um PDF de até 5 MB.",
+    "receiptMissing": "Escolha o arquivo do comprovante.",
+    "receiptUnreadable": "Não conseguimos ler esse arquivo. Tente uma captura ou um PDF de até 5 MB.",
+    "sendReceipt": "Enviar comprovante",
+    "sending": "Enviando…",
+    "total": "Valor",
+    "holder": "Titular",
+    "bank": "Banco",
+    "alias": "Alias",
+    "account": "CBU ou CVU",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "changeMethod": "Pagar de outra forma",
+    "nothingToPay": "Você já tem o plano mais completo.",
+    "unavailable": "Ainda não é possível pagar por aqui. Volte mais tarde.",
+    "chooseUpgrade": "Escolha seu novo plano",
+    "difference": "{price} de diferença",
+    "mercadopagoHint": "Cartão ou saldo em conta. Liberado na hora.",
+    "payAmount": "Pagar {price}",
+    "transfer": "Transferência bancária",
+    "transferHint": "Você envia o comprovante e avisamos quando for aprovado.",
+    "transferSaving": "Você economiza {price}.",
+    "transferAmount": "Transferir {price}",
+    "alreadyPaid": "Já pagou com o Mercado Pago? Pode levar alguns minutos: atualize a página."
+  },
+  "Publish": {
+    "payFirst": "Pague para publicá-lo e compartilhá-lo com seus convidados.",
+    "goToPay": "Ir para o pagamento",
+    "afterReview": "Você poderá publicá-lo quando aprovarmos seu comprovante.",
+    "address": "Endereço do seu convite",
+    "invalidAddress": "Use de 3 a 60 letras sem acentos, números ou hífens: sofia-tomas.",
+    "taken": "Esse endereço já está em uso. Tente outro.",
+    "startsNow": "Os {days} dias no ar começam a contar quando você publicar.",
+    "onlineUntil": "No ar até {date}.",
+    "endsBefore": "Termina antes do seu casamento. Você pode mudar para um plano mais longo.",
+    "willEndBefore": "Se publicar hoje, ele sai do ar antes do seu casamento. Espere um pouco ou mude para um plano mais longo.",
+    "completeFirst": "Complete o que falta para poder publicá-lo.",
+    "publish": "Publicar convite",
+    "published": "Seu convite está publicado!",
+    "whatsapp": "Compartilhar no WhatsApp",
+    "copy": "Copiar link",
+    "copied": "Link copiado",
+    "unpublish": "Deixar de mostrar",
+    "upgrade": "Mudar para um plano superior",
+    "shareText": "Convidamos você para o nosso casamento, em {date}."
   }
 }

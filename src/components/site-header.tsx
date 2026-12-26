@@ -10,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-border">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-2 gap-y-3 px-6 py-4">
-        <Link href="/" className="mr-auto font-semibold">
+        <Link href="/" className="mr-auto font-(family-name:--font-display) text-xl font-semibold">
           {t("name")}
         </Link>
         <SessionMenu />

@@ -14,12 +14,37 @@
     "system": "Según el sistema"
   },
   "Home": {
-    "title": "Una base lista para tu próximo proyecto",
-    "intro": "Cambiá el idioma y el tema desde arriba. Las fechas, los números y los plurales se adaptan solos.",
-    "dateLabel": "Fecha",
-    "numberLabel": "Número",
-    "pluralLabel": "Plural",
-    "items": "{count, plural, =0 {Ningún elemento} one {# elemento} other {# elementos}}"
+    "title": "La invitación de tu boda, lista para abrir",
+    "intro": "Elegí un modelo, completá tus datos y mirá cómo queda. La pagás recién cuando te guste y la compartís por WhatsApp.",
+    "start": "Crear mi invitación",
+    "seeTemplates": "Ver los modelos",
+    "tryIt": "Invitación de ejemplo: tocá para abrirla",
+    "how": {
+      "title": "Cómo funciona",
+      "choose": "Elegís",
+      "chooseText": "Un modelo, sus colores, el idioma y el plan que mejor te queda.",
+      "fill": "Completás",
+      "fillText": "Nombres, fecha, lugar, fotos y música. Vas viendo la invitación mientras la armás.",
+      "share": "Compartís",
+      "shareText": "La pagás una sola vez, la publicás y mandás el link a tus invitados."
+    },
+    "templates": {
+      "title": "Modelos",
+      "intro": "Todos funcionan con cualquier plan y se adaptan a los cinco idiomas.",
+      "open": "Abrir un ejemplo en:"
+    },
+    "plans": {
+      "title": "Planes",
+      "intro": "Un solo pago por invitación. Si después querés más, pagás solo la diferencia.",
+      "choose": "Elegir {plan}",
+      "photos": "{count, plural, one {Galería con # foto} other {Galería de hasta # fotos}}"
+    },
+    "custom": {
+      "title": "¿Buscás un diseño único?",
+      "text": "También hacemos invitaciones a medida. Contanos tu idea.",
+      "link": "Escribinos por WhatsApp"
+    },
+    "sponsors": "Nos acompañan"
   },
   "NotFound": {
     "title": "Página no encontrada",
@@ -72,7 +97,8 @@
     "new": "Crear invitación",
     "untitled": "Invitación sin nombres",
     "design": "Plan {plan}, modelo {template}",
-    "missing": "{count, plural, =0 {Completa} one {Falta completar # paso} other {Falta completar # pasos}}"
+    "missing": "{count, plural, =0 {Completa} one {Falta completar # paso} other {Falta completar # pasos}}",
+    "published": "Publicada"
   },
   "Admin": {
     "title": "Administración",
@@ -86,7 +112,9 @@
       "summary": "Resumen",
       "plans": "Planes",
       "templates": "Modelos",
-      "sponsors": "Sponsors"
+      "sponsors": "Sponsors",
+      "orders": "Pedidos",
+      "settings": "Ajustes"
     },
     "plans": {
       "title": "Planes",
@@ -181,6 +209,56 @@
         "logoUrl": "Pegá una dirección que empiece con https://.",
         "linkUrl": "La dirección tiene que empezar con https://.",
         "endsOn": "La fecha final tiene que ser igual o posterior a la inicial."
+      }
+    },
+    "pendingOrders": "{count, plural, =0 {Ningún pedido para revisar} one {# pedido para revisar} other {# pedidos para revisar}}",
+    "orders": {
+      "title": "Pedidos",
+      "toReview": "Para revisar",
+      "attentionTitle": "Para resolver",
+      "history": "Historial",
+      "nothingToReview": "No hay comprobantes esperando.",
+      "noHistory": "Todavía no hay pagos.",
+      "planName": "Plan {plan}.",
+      "upgradeTo": "Subida al plan {plan}.",
+      "method": {
+        "transfer": "Transferencia.",
+        "mercadopago": "Mercado Pago."
+      },
+      "status": {
+        "pending": "Sin pagar",
+        "review": "En revisión",
+        "paid": "Pagado",
+        "cancelled": "Reemplazado"
+      },
+      "attention": {
+        "orphan": "Pagó cuando la invitación ya se había borrado. Contactá a la pareja para devolverle el dinero o ayudarla a armar otra.",
+        "duplicate": "Pagó dos veces lo mismo. Corresponde devolver uno de los pagos.",
+        "amount": "Mercado Pago informó un importe distinto al del pedido, así que no se habilitó.",
+        "refunded": "El pago se devolvió o la persona lo desconoció. La invitación sigue habilitada."
+      },
+      "viewReceipt": "Ver comprobante",
+      "approve": "Aprobar",
+      "approveTitle": "¿Llegó la transferencia de {price}?",
+      "approveText": "Comprobá en tu cuenta que el dinero haya entrado. Al aprobar, la pareja ya puede publicar y no se puede deshacer.",
+      "reject": "Rechazar",
+      "reason": "Motivo",
+      "reasonHint": "Lo ve la pareja, que podrá subir otro comprobante.",
+      "reasonMissing": "Escribí el motivo.",
+      "sendRejection": "Rechazar comprobante",
+      "resolve": "Marcar como resuelto"
+    },
+    "settings": {
+      "title": "Ajustes",
+      "transfer": "Cuenta para transferencias",
+      "transferHint": "La ven las parejas al elegir ese medio. Si dejás todo vacío, no se ofrece.",
+      "contact": "Contacto",
+      "whatsappHint": "Con código de país, por ejemplo 54 9 11 2233 4455. Aparece en la página de inicio para pedir diseños a medida.",
+      "save": "Guardar ajustes",
+      "errors": {
+        "holder": "Escribí quién es titular de la cuenta.",
+        "alias": "Escribí un alias o una cuenta.",
+        "whatsapp": "Escribí el número completo, con código de país."
       }
     }
   },
@@ -284,7 +362,6 @@
     "missing": "Falta completar",
     "sectionsIntro": "Elegí qué mostrar de lo que incluye tu plan. Si apagás algo, no se pierde lo que escribiste.",
     "complete": "Tu invitación está completa.",
-    "completeHint": "Muy pronto vas a poder pagarla y publicarla desde acá.",
     "incomplete": "Te falta completar:",
     "preview": "Vista previa",
     "previewHint": "Hasta que completes tus datos, se muestran nombres, fecha y lugar de ejemplo.",
@@ -355,5 +432,65 @@
       "file": "No se pudo subir. Tiene que ser MP3 o M4A y pesar menos de 10 MB.",
       "items": "Agregá al menos un momento."
     }
+  },
+  "Checkout": {
+    "title": "Pagá tu invitación",
+    "paidTitle": "Tu invitación está paga",
+    "paidHint": "Podés subir a un plan con más funcionalidades pagando la diferencia.",
+    "back": "Volver a la invitación",
+    "planOf": "{name}. Plan {plan}.",
+    "noNames": "Invitación sin nombres",
+    "deadline": "Se borra el {date} si no la pagás.",
+    "pay": "Pagar",
+    "inReview": "Estamos revisando tu comprobante",
+    "inReviewHint": "Mientras tanto tu invitación no se borra y podés seguir editándola.",
+    "rejected": "No pudimos aprobar tu comprobante. Subí otro.",
+    "transferStep": "1. Hacé la transferencia",
+    "receiptStep": "2. Subí el comprobante",
+    "receiptHint": "Una foto, una captura o un PDF de hasta 5 MB.",
+    "receiptMissing": "Elegí el archivo del comprobante.",
+    "receiptUnreadable": "No pudimos leer ese archivo. Probá con una captura o un PDF de hasta 5 MB.",
+    "sendReceipt": "Enviar comprobante",
+    "sending": "Enviando…",
+    "total": "Importe",
+    "holder": "Titular",
+    "bank": "Banco",
+    "alias": "Alias",
+    "account": "CBU o CVU",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "changeMethod": "Pagar de otra forma",
+    "nothingToPay": "Ya tenés el plan más completo.",
+    "unavailable": "Todavía no se puede pagar desde acá. Volvé a entrar más tarde.",
+    "chooseUpgrade": "Elegí tu nuevo plan",
+    "difference": "{price} de diferencia",
+    "mercadopagoHint": "Tarjeta o dinero en cuenta. Se habilita en el momento.",
+    "payAmount": "Pagar {price}",
+    "transfer": "Transferencia bancaria",
+    "transferHint": "Subís el comprobante y te avisamos cuando lo aprobemos.",
+    "transferSaving": "Ahorrás {price}.",
+    "transferAmount": "Transferir {price}",
+    "alreadyPaid": "¿Ya pagaste con Mercado Pago? Puede tardar unos minutos: actualizá la página."
+  },
+  "Publish": {
+    "payFirst": "Pagala para publicarla y compartirla con tus invitados.",
+    "goToPay": "Ir a pagar",
+    "afterReview": "Vas a poder publicarla cuando aprobemos tu comprobante.",
+    "address": "Dirección de tu invitación",
+    "invalidAddress": "Usá entre 3 y 60 letras sin acentos, números o guiones: sofia-tomas.",
+    "taken": "Esa dirección ya está en uso. Probá con otra.",
+    "startsNow": "Los {days} días en línea empiezan a contar cuando la publiques.",
+    "onlineUntil": "En línea hasta el {date}.",
+    "endsBefore": "Termina antes de tu boda. Podés subir a un plan que dure más.",
+    "willEndBefore": "Si la publicás hoy, deja de verse antes de tu boda. Esperá unos días o subí a un plan que dure más.",
+    "completeFirst": "Completá lo que falta para poder publicarla.",
+    "publish": "Publicar invitación",
+    "published": "¡Tu invitación está publicada!",
+    "whatsapp": "Compartir por WhatsApp",
+    "copy": "Copiar link",
+    "copied": "Link copiado",
+    "unpublish": "Dejar de mostrar",
+    "upgrade": "Subir de plan",
+    "shareText": "Te invitamos a nuestra boda, el {date}."
   }
 }

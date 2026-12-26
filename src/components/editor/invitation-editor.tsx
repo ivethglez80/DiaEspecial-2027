@@ -14,6 +14,7 @@ import { PREVIEW_MESSAGE } from "@/invitations/preview-bridge";
 import { DesignForm, type DesignOptions } from "./design-form";
 import { EventForm } from "./event-form";
 import { featureForms } from "./feature-forms";
+import { PublishPanel } from "./publish-panel";
 import { SectionsForm } from "./sections-form";
 
 type Step = "design" | "event" | "sections" | FormFeature | "done";
@@ -116,30 +117,31 @@ export function InvitationEditor({
               </div>
             );
           })}
-          {step === "done" &&
-            (missing.length === 0 ? (
-              <>
+          {step === "done" && (
+            <>
+              {missing.length === 0 ? (
                 <p>{t("complete")}</p>
-                <p className="mt-1 text-muted">{t("completeHint")}</p>
-              </>
-            ) : (
-              <>
-                <p>{t("incomplete")}</p>
-                <ul className="mt-3 space-y-1">
-                  {missing.map((key) => (
-                    <li key={key}>
-                      <button
-                        type="button"
-                        onClick={() => open(key as Step)}
-                        className="min-h-11 cursor-pointer underline underline-offset-4"
-                      >
-                        {titleOf(key as Step)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ))}
+              ) : (
+                <>
+                  <p>{t("incomplete")}</p>
+                  <ul className="mt-3 space-y-1">
+                    {missing.map((key) => (
+                      <li key={key}>
+                        <button
+                          type="button"
+                          onClick={() => open(key as Step)}
+                          className="min-h-11 cursor-pointer underline underline-offset-4"
+                        >
+                          {titleOf(key as Step)}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <PublishPanel draft={draft} isComplete={missing.length === 0} />
+            </>
+          )}
         </div>
       </div>
 

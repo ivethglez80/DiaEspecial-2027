@@ -5,7 +5,7 @@ import { cache } from "react";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { apiUrl } from "./api-url";
-import { homeFor, type Role } from "./roles";
+import { homeFor, RETURN_PARAM, type Role } from "./roles";
 
 export type User = { id: string; name: string; email: string; role: Role };
 
@@ -37,9 +37,19 @@ const getUser = cache(async (): Promise<User | null> => {
  * no en un layout, porque los layouts no se vuelven a ejecutar al navegar.
  * El back vuelve a comprobar los permisos en cada pedido.
  */
-export async function requireUser(locale: Locale, role?: Role): Promise<User> {
+export async function requireUser(
+  locale: Locale,
+  role?: Role,
+  /** A dónde volver después de ingresar: ver `safeReturnPath`. */
+  returnTo?: string,
+): Promise<User> {
   const user = await getUser();
-  if (!user) return redirect({ href: "/ingresar", locale });
+  if (!user) return redirect({
+      href: returnTo
+        ? { pathname: "/ingresar", query: { [RETURN_PARAM]: returnTo } }
+        : "/ingresar",
+      locale,
+    });
   if (role && user.role !== role)
     return redirect({ href: homeFor(user.role), locale });
   return user;

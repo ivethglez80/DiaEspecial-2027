@@ -14,12 +14,37 @@
     "system": "Come il sistema"
   },
   "Home": {
-    "title": "Una base pronta per il tuo prossimo progetto",
-    "intro": "Cambia la lingua e il tema qui sopra. Date, numeri e plurali si adattano da soli.",
-    "dateLabel": "Data",
-    "numberLabel": "Numero",
-    "pluralLabel": "Plurale",
-    "items": "{count, plural, =0 {Nessun elemento} one {# elemento} other {# elementi}}"
+    "title": "L’invito del tuo matrimonio, pronto da aprire",
+    "intro": "Scegli un modello, inserisci i tuoi dati e guarda il risultato. Paghi solo quando ti piace e lo condividi su WhatsApp.",
+    "start": "Crea il mio invito",
+    "seeTemplates": "Guarda i modelli",
+    "tryIt": "Invito di esempio: tocca per aprirlo",
+    "how": {
+      "title": "Come funziona",
+      "choose": "Scegli",
+      "chooseText": "Un modello, i colori, la lingua e il piano più adatto a te.",
+      "fill": "Completa",
+      "fillText": "Nomi, data, luogo, foto e musica. Vedi l’invito mentre lo componi.",
+      "share": "Condividi",
+      "shareText": "Paghi una sola volta, lo pubblichi e mandi il link agli invitati."
+    },
+    "templates": {
+      "title": "Modelli",
+      "intro": "Funzionano tutti con qualsiasi piano e si adattano alle cinque lingue.",
+      "open": "Apri un esempio in:"
+    },
+    "plans": {
+      "title": "Piani",
+      "intro": "Un solo pagamento per invito. Se poi vuoi di più, paghi solo la differenza.",
+      "choose": "Scegli {plan}",
+      "photos": "{count, plural, one {Galleria con # foto} other {Galleria fino a # foto}}"
+    },
+    "custom": {
+      "title": "Cerchi un design unico?",
+      "text": "Creiamo anche inviti su misura. Raccontaci la tua idea.",
+      "link": "Scrivici su WhatsApp"
+    },
+    "sponsors": "I nostri partner"
   },
   "NotFound": {
     "title": "Pagina non trovata",
@@ -72,7 +97,8 @@
     "new": "Crea invito",
     "untitled": "Invito senza nomi",
     "design": "Piano {plan}, modello {template}",
-    "missing": "{count, plural, =0 {Completo} one {# passaggio da completare} other {# passaggi da completare}}"
+    "missing": "{count, plural, =0 {Completo} one {# passaggio da completare} other {# passaggi da completare}}",
+    "published": "Pubblicato"
   },
   "Admin": {
     "title": "Amministrazione",
@@ -86,7 +112,9 @@
       "summary": "Riepilogo",
       "plans": "Piani",
       "templates": "Modelli",
-      "sponsors": "Sponsor"
+      "sponsors": "Sponsor",
+      "orders": "Ordini",
+      "settings": "Impostazioni"
     },
     "plans": {
       "title": "Piani",
@@ -181,6 +209,56 @@
         "logoUrl": "Incolla un indirizzo che inizi con https://.",
         "linkUrl": "L’indirizzo deve iniziare con https://.",
         "endsOn": "La data finale deve essere uguale o successiva a quella iniziale."
+      }
+    },
+    "pendingOrders": "{count, plural, =0 {Nessun ordine da controllare} one {# ordine da controllare} other {# ordini da controllare}}",
+    "orders": {
+      "title": "Ordini",
+      "toReview": "Da controllare",
+      "attentionTitle": "Da risolvere",
+      "history": "Storico",
+      "nothingToReview": "Non ci sono ricevute in attesa.",
+      "noHistory": "Non ci sono ancora pagamenti.",
+      "planName": "Piano {plan}.",
+      "upgradeTo": "Passaggio al piano {plan}.",
+      "method": {
+        "transfer": "Bonifico.",
+        "mercadopago": "Mercado Pago."
+      },
+      "status": {
+        "pending": "Non pagato",
+        "review": "In revisione",
+        "paid": "Pagato",
+        "cancelled": "Sostituito"
+      },
+      "attention": {
+        "orphan": "Ha pagato quando l’invito era già stato eliminato. Contatta la coppia per rimborsarla o aiutarla a crearne un altro.",
+        "duplicate": "Ha pagato due volte la stessa cosa. Uno dei pagamenti va rimborsato.",
+        "amount": "Mercado Pago ha segnalato un importo diverso da quello dell’ordine, quindi non è stato attivato.",
+        "refunded": "Il pagamento è stato rimborsato o contestato. L’invito è ancora attivo."
+      },
+      "viewReceipt": "Vedi ricevuta",
+      "approve": "Approva",
+      "approveTitle": "È arrivato il bonifico di {price}?",
+      "approveText": "Controlla sul tuo conto che il denaro sia arrivato. Dopo l’approvazione la coppia può pubblicare e non si può annullare.",
+      "reject": "Rifiuta",
+      "reason": "Motivo",
+      "reasonHint": "Lo vede la coppia, che potrà caricare un’altra ricevuta.",
+      "reasonMissing": "Scrivi il motivo.",
+      "sendRejection": "Rifiuta ricevuta",
+      "resolve": "Segna come risolto"
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "transfer": "Conto per i bonifici",
+      "transferHint": "Le coppie lo vedono quando scelgono questo metodo. Se lasci tutto vuoto, non viene offerto.",
+      "contact": "Contatto",
+      "whatsappHint": "Con prefisso internazionale, per esempio 54 9 11 2233 4455. Appare nella pagina iniziale per chiedere design su misura.",
+      "save": "Salva impostazioni",
+      "errors": {
+        "holder": "Scrivi l’intestatario del conto.",
+        "alias": "Scrivi un alias o un conto.",
+        "whatsapp": "Scrivi il numero completo, con prefisso internazionale."
       }
     }
   },
@@ -284,7 +362,6 @@
     "missing": "Da completare",
     "sectionsIntro": "Scegli cosa mostrare tra ciò che include il tuo piano. Se disattivi qualcosa, quello che hai scritto non si perde.",
     "complete": "Il tuo invito è completo.",
-    "completeHint": "Molto presto potrai pagarlo e pubblicarlo da qui.",
     "incomplete": "Ti resta da completare:",
     "preview": "Anteprima",
     "previewHint": "Finché non completi i tuoi dati, si mostrano nomi, data e luogo di esempio.",
@@ -355,5 +432,65 @@
       "file": "Non è stato possibile caricarla. Deve essere MP3 o M4A e pesare meno di 10 MB.",
       "items": "Aggiungi almeno un momento."
     }
+  },
+  "Checkout": {
+    "title": "Paga il tuo invito",
+    "paidTitle": "Il tuo invito è pagato",
+    "paidHint": "Puoi passare a un piano con più funzionalità pagando la differenza.",
+    "back": "Torna all’invito",
+    "planOf": "{name}. Piano {plan}.",
+    "noNames": "Invito senza nomi",
+    "deadline": "Verrà eliminato il {date} se non lo paghi.",
+    "pay": "Paga",
+    "inReview": "Stiamo controllando la tua ricevuta",
+    "inReviewHint": "Nel frattempo il tuo invito non verrà eliminato e puoi continuare a modificarlo.",
+    "rejected": "Non abbiamo potuto approvare la tua ricevuta. Caricane un’altra.",
+    "transferStep": "1. Fai il bonifico",
+    "receiptStep": "2. Carica la ricevuta",
+    "receiptHint": "Una foto, uno screenshot o un PDF fino a 5 MB.",
+    "receiptMissing": "Scegli il file della ricevuta.",
+    "receiptUnreadable": "Non siamo riusciti a leggere il file. Prova con uno screenshot o un PDF fino a 5 MB.",
+    "sendReceipt": "Invia ricevuta",
+    "sending": "Invio…",
+    "total": "Importo",
+    "holder": "Intestatario",
+    "bank": "Banca",
+    "alias": "Alias",
+    "account": "CBU o CVU",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "changeMethod": "Paga in un altro modo",
+    "nothingToPay": "Hai già il piano più completo.",
+    "unavailable": "Non è ancora possibile pagare da qui. Torna più tardi.",
+    "chooseUpgrade": "Scegli il tuo nuovo piano",
+    "difference": "{price} di differenza",
+    "mercadopagoHint": "Carta o saldo del conto. Si attiva subito.",
+    "payAmount": "Paga {price}",
+    "transfer": "Bonifico bancario",
+    "transferHint": "Carichi la ricevuta e ti avvisiamo quando è approvata.",
+    "transferSaving": "Risparmi {price}.",
+    "transferAmount": "Trasferisci {price}",
+    "alreadyPaid": "Hai già pagato con Mercado Pago? Possono volerci alcuni minuti: aggiorna la pagina."
+  },
+  "Publish": {
+    "payFirst": "Pagalo per pubblicarlo e condividerlo con i tuoi invitati.",
+    "goToPay": "Vai al pagamento",
+    "afterReview": "Potrai pubblicarlo quando avremo approvato la tua ricevuta.",
+    "address": "Indirizzo del tuo invito",
+    "invalidAddress": "Usa da 3 a 60 lettere senza accenti, numeri o trattini: sofia-tomas.",
+    "taken": "Questo indirizzo è già in uso. Provane un altro.",
+    "startsNow": "I {days} giorni online iniziano quando lo pubblichi.",
+    "onlineUntil": "Online fino al {date}.",
+    "endsBefore": "Finisce prima del tuo matrimonio. Puoi passare a un piano più lungo.",
+    "willEndBefore": "Se lo pubblichi oggi, non sarà più visibile prima del tuo matrimonio. Aspetta un po’ o passa a un piano più lungo.",
+    "completeFirst": "Completa ciò che manca per poterlo pubblicare.",
+    "publish": "Pubblica invito",
+    "published": "Il tuo invito è pubblicato!",
+    "whatsapp": "Condividi su WhatsApp",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "unpublish": "Non mostrare più",
+    "upgrade": "Passa a un piano superiore",
+    "shareText": "Ti invitiamo al nostro matrimonio, il {date}."
   }
 }

@@ -2,12 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { settingsSchema, type Settings } from "@/contract/catalog";
+import { settingsInputSchema, type Settings } from "@/contract/catalog";
 import { TextField } from "../text-field";
 import { quietButton } from "../styles";
 import { SaveErrorMessage, useSave } from "../ui";
 
-export function DiscountForm({ transferDiscountPercent }: Settings) {
+export function DiscountForm({
+  transferDiscountPercent,
+}: Pick<Settings, "transferDiscountPercent">) {
   const t = useTranslations("Admin");
   const tCommon = useTranslations("Common");
   const { save, isSaving, error } = useSave();
@@ -22,7 +24,7 @@ export function DiscountForm({ transferDiscountPercent }: Settings) {
       onSubmit={async (event) => {
         event.preventDefault();
         const value = String(new FormData(event.currentTarget).get("discount"));
-        const input = settingsSchema.safeParse({
+        const input = settingsInputSchema.safeParse({
           transferDiscountPercent: value === "" ? NaN : Number(value),
         });
         setIsInvalid(!input.success);

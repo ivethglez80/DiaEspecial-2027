@@ -18,6 +18,8 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Site" });
 
   return {
+    // Para que WhatsApp encuentre las fotos. En Vercel no hace falta.
+    metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
     title: { default: t("name"), template: `%s | ${t("name")}` },
     description: t("description"),
   };

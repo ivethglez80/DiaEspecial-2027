@@ -24,7 +24,7 @@ export default async function PlansPage({ params }: PageProps<"/[locale]/admin/p
         </Link>
       </div>
       <PlanList plans={plans} discount={settings.transferDiscountPercent} />
-      <DiscountForm {...settings} />
+      <DiscountForm transferDiscountPercent={settings.transferDiscountPercent} />
     </main>
   );
 }

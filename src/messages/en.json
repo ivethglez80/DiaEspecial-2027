@@ -14,12 +14,37 @@
     "system": "Match system"
   },
   "Home": {
-    "title": "A ready-made base for your next project",
-    "intro": "Change the language and theme above. Dates, numbers and plurals adapt on their own.",
-    "dateLabel": "Date",
-    "numberLabel": "Number",
-    "pluralLabel": "Plural",
-    "items": "{count, plural, =0 {No items} one {# item} other {# items}}"
+    "title": "Your wedding invitation, ready to open",
+    "intro": "Choose a design, fill in your details and see how it looks. Pay only once you like it, then share it on WhatsApp.",
+    "start": "Create my invitation",
+    "seeTemplates": "See the designs",
+    "tryIt": "Sample invitation: tap to open it",
+    "how": {
+      "title": "How it works",
+      "choose": "Choose",
+      "chooseText": "A design, its colors, the language and the plan that suits you.",
+      "fill": "Fill in",
+      "fillText": "Names, date, place, photos and music. You see the invitation as you build it.",
+      "share": "Share",
+      "shareText": "You pay once, publish it and send the link to your guests."
+    },
+    "templates": {
+      "title": "Designs",
+      "intro": "They all work with any plan and adapt to the five languages.",
+      "open": "Open a sample in:"
+    },
+    "plans": {
+      "title": "Plans",
+      "intro": "A single payment per invitation. If you want more later, you pay only the difference.",
+      "choose": "Choose {plan}",
+      "photos": "{count, plural, one {Gallery with # photo} other {Gallery with up to # photos}}"
+    },
+    "custom": {
+      "title": "Looking for a one-of-a-kind design?",
+      "text": "We also make custom invitations. Tell us your idea.",
+      "link": "Message us on WhatsApp"
+    },
+    "sponsors": "Our partners"
   },
   "NotFound": {
     "title": "Page not found",
@@ -72,7 +97,8 @@
     "new": "Create invitation",
     "untitled": "Invitation without names",
     "design": "{plan} plan, {template} design",
-    "missing": "{count, plural, =0 {Complete} one {# step to complete} other {# steps to complete}}"
+    "missing": "{count, plural, =0 {Complete} one {# step to complete} other {# steps to complete}}",
+    "published": "Published"
   },
   "Admin": {
     "title": "Administration",
@@ -86,7 +112,9 @@
       "summary": "Overview",
       "plans": "Plans",
       "templates": "Designs",
-      "sponsors": "Sponsors"
+      "sponsors": "Sponsors",
+      "orders": "Orders",
+      "settings": "Settings"
     },
     "plans": {
       "title": "Plans",
@@ -181,6 +209,56 @@
         "logoUrl": "Paste an address that starts with https://.",
         "linkUrl": "The address must start with https://.",
         "endsOn": "The end date must be the same as or later than the start date."
+      }
+    },
+    "pendingOrders": "{count, plural, =0 {No orders to review} one {# order to review} other {# orders to review}}",
+    "orders": {
+      "title": "Orders",
+      "toReview": "To review",
+      "attentionTitle": "To resolve",
+      "history": "History",
+      "nothingToReview": "There are no receipts waiting.",
+      "noHistory": "There are no payments yet.",
+      "planName": "{plan} plan.",
+      "upgradeTo": "Upgrade to the {plan} plan.",
+      "method": {
+        "transfer": "Bank transfer.",
+        "mercadopago": "Mercado Pago."
+      },
+      "status": {
+        "pending": "Unpaid",
+        "review": "In review",
+        "paid": "Paid",
+        "cancelled": "Replaced"
+      },
+      "attention": {
+        "orphan": "They paid after the invitation had been deleted. Contact the couple to refund them or help them create another.",
+        "duplicate": "They paid for the same thing twice. One of the payments should be refunded.",
+        "amount": "Mercado Pago reported a different amount from the order, so it was not activated.",
+        "refunded": "The payment was refunded or disputed. The invitation is still active."
+      },
+      "viewReceipt": "View receipt",
+      "approve": "Approve",
+      "approveTitle": "Did the {price} transfer arrive?",
+      "approveText": "Check in your account that the money has arrived. Once approved, the couple can publish, and this can’t be undone.",
+      "reject": "Reject",
+      "reason": "Reason",
+      "reasonHint": "The couple sees it and can upload another receipt.",
+      "reasonMissing": "Enter the reason.",
+      "sendRejection": "Reject receipt",
+      "resolve": "Mark as resolved"
+    },
+    "settings": {
+      "title": "Settings",
+      "transfer": "Account for transfers",
+      "transferHint": "Couples see it when they choose that method. If you leave everything empty, it isn’t offered.",
+      "contact": "Contact",
+      "whatsappHint": "With country code, for example 54 9 11 2233 4455. Shown on the home page to request custom designs.",
+      "save": "Save settings",
+      "errors": {
+        "holder": "Enter the account holder.",
+        "alias": "Enter an alias or an account.",
+        "whatsapp": "Enter the full number, with country code."
       }
     }
   },
@@ -284,7 +362,6 @@
     "missing": "To be completed",
     "sectionsIntro": "Choose what to show from what your plan includes. If you turn something off, what you wrote is kept.",
     "complete": "Your invitation is complete.",
-    "completeHint": "Very soon you will be able to pay for it and publish it from here.",
     "incomplete": "You still need to complete:",
     "preview": "Preview",
     "previewHint": "Until you complete your details, sample names, date and place are shown.",
@@ -355,5 +432,65 @@
       "file": "It could not be uploaded. It must be MP3 or M4A and under 10 MB.",
       "items": "Add at least one moment."
     }
+  },
+  "Checkout": {
+    "title": "Pay for your invitation",
+    "paidTitle": "Your invitation is paid for",
+    "paidHint": "You can move up to a plan with more features by paying the difference.",
+    "back": "Back to the invitation",
+    "planOf": "{name}. {plan} plan.",
+    "noNames": "Invitation without names",
+    "deadline": "It will be deleted on {date} if you don’t pay for it.",
+    "pay": "Pay",
+    "inReview": "We are reviewing your receipt",
+    "inReviewHint": "Meanwhile your invitation won’t be deleted and you can keep editing it.",
+    "rejected": "We could not approve your receipt. Upload another one.",
+    "transferStep": "1. Make the transfer",
+    "receiptStep": "2. Upload the receipt",
+    "receiptHint": "A photo, a screenshot or a PDF up to 5 MB.",
+    "receiptMissing": "Choose the receipt file.",
+    "receiptUnreadable": "We could not read that file. Try a screenshot or a PDF up to 5 MB.",
+    "sendReceipt": "Send receipt",
+    "sending": "Sending…",
+    "total": "Amount",
+    "holder": "Account holder",
+    "bank": "Bank",
+    "alias": "Alias",
+    "account": "CBU or CVU",
+    "copy": "Copy",
+    "copied": "Copied",
+    "changeMethod": "Pay another way",
+    "nothingToPay": "You already have the most complete plan.",
+    "unavailable": "Payment isn’t available here yet. Come back later.",
+    "chooseUpgrade": "Choose your new plan",
+    "difference": "{price} difference",
+    "mercadopagoHint": "Card or account balance. Activated right away.",
+    "payAmount": "Pay {price}",
+    "transfer": "Bank transfer",
+    "transferHint": "You upload the receipt and we let you know once it’s approved.",
+    "transferSaving": "You save {price}.",
+    "transferAmount": "Transfer {price}",
+    "alreadyPaid": "Already paid with Mercado Pago? It can take a few minutes: refresh the page."
+  },
+  "Publish": {
+    "payFirst": "Pay for it to publish it and share it with your guests.",
+    "goToPay": "Go to payment",
+    "afterReview": "You will be able to publish it once we approve your receipt.",
+    "address": "Address of your invitation",
+    "invalidAddress": "Use 3 to 60 unaccented letters, numbers or hyphens: sofia-tomas.",
+    "taken": "That address is already in use. Try another one.",
+    "startsNow": "The {days} days online start counting when you publish it.",
+    "onlineUntil": "Online until {date}.",
+    "endsBefore": "It ends before your wedding. You can move up to a longer plan.",
+    "willEndBefore": "If you publish it today, it will go offline before your wedding. Wait a while or move up to a longer plan.",
+    "completeFirst": "Complete what is missing so you can publish it.",
+    "publish": "Publish invitation",
+    "published": "Your invitation is published!",
+    "whatsapp": "Share on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "unpublish": "Stop showing it",
+    "upgrade": "Upgrade plan",
+    "shareText": "We invite you to our wedding on {date}."
   }
 }
