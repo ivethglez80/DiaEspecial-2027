@@ -18,6 +18,12 @@ npm run dev
 
 Abrir http://localhost:3000
 
+## Conexión con el back
+
+Copiar `.env.example` como `.env.local`. `API_URL` es la dirección de [DiaEspecial-2027-back](https://github.com/ivethglez80/DiaEspecial-2027-back), que tiene que estar corriendo.
+
+En el código se llama siempre a `/api/...`: este sitio lo reenvía al back. Para comprobarlo, abrir http://localhost:3000/api/health
+
 ## Al usarla en un proyecto nuevo
 
 1. Cambiar `name` en `package.json`.
