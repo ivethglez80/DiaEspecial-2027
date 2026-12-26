@@ -23,6 +23,9 @@ export function fitName(
   return `min(${max}cqw, ${(width / Math.max(units, 1)).toFixed(2)}cqw)`;
 }
 
+/** Las fotos que subió la pareja ya vienen achicadas; las de ejemplo, no. */
+export const isUploaded = (url: string) => /^(\/api\/|https:)/.test(url);
+
 /** Día, mes y año del evento en el lugar donde se celebra. */
 export function eventDay({ eventAt, timezone }: Invitation) {
   const parts = new Intl.DateTimeFormat("en", {

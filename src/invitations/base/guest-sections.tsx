@@ -39,8 +39,8 @@ function Failure({ code, known }: { code: string | null; known?: Record<string, 
 /** Aviso para quien no puede participar: muestra, o sin el link de su grupo. */
 function Notice() {
   const t = useTranslations("Invitation.guest");
-  const { isSample, isOutsider } = useGuest();
-  if (!isSample && !isOutsider) return null;
+  const { isSample, isOutsider, isCopy } = useGuest();
+  if (isCopy || (!isSample && !isOutsider)) return null;
   return <p className="mt-4">{t(isSample ? "sample" : "groupOnly")}</p>;
 }
 
@@ -197,7 +197,7 @@ export function Quiz() {
 
 export function Songs() {
   const t = useTranslations("Invitation.songs");
-  const { extras, isSample, isOutsider } = useGuest();
+  const { extras, isSample, isOutsider, isCopy } = useGuest();
   const { run, isBusy, failure } = useAction();
   if (!extras.songs) return null;
   const { isOpen, items } = extras.songs;
@@ -213,7 +213,7 @@ export function Songs() {
 
   return (
     <Section title={t("title")}>
-      <p className="mt-3 text-pretty">{isOpen ? t("intro") : t("closed")}</p>
+      {!isCopy && <p className="mt-3 text-pretty">{isOpen ? t("intro") : t("closed")}</p>}
       <Notice />
       {isOpen && !isOutsider && (
         <form onSubmit={submit} className="mt-6 space-y-4 text-left">

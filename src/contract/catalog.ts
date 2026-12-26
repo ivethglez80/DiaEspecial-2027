@@ -32,6 +32,8 @@ export const REQUIRED_EMAILS = [
 
 export const GUEST_MODES = ["general", "personalized"] as const;
 
+/** Días que se pueden asegurar las fotos de los invitados. */
+export const MAX_PHOTO_DAYS = 365;
 type Limit = { min: number; max: number; initial: number };
 /** Topes que el superadmin fija en cada plan. */
 export const featureLimits: Partial<Record<FeatureKey, Record<string, Limit>>> = {
@@ -41,8 +43,8 @@ export const featureLimits: Partial<Record<FeatureKey, Record<string, Limit>>> =
   guestPhotos: {
     /** Por grupo. */
     photos: { min: 1, max: 100, initial: 20 },
-    /** Días después de la boda hasta que se borran. */
-    days: { min: 5, max: 365, initial: 30 },
+    /** Días después de la boda en que se asegura que siguen guardadas. */
+    days: { min: 5, max: MAX_PHOTO_DAYS, initial: 30 },
   },
   /** Idiomas además del propio. */
   translation: { languages: { min: 1, max: LOCALES.length - 1, initial: LOCALES.length - 1 } },
@@ -85,7 +87,9 @@ export type Plan = PlanInput & { id: string };
 const httpsUrl = z.url({ protocol: /^https$/ }).max(500);
 
 /** Un logo ya subido: nunca un archivo de otro sitio. */
-const logoUrl = z.string().regex(/^\/api\/files\/[\w-]+\.(jpg|png|webp)$/);
+const logoUrl = z
+  .string()
+  .regex(/^(\/api\/files|https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/v1\/[\w-]+)\/sponsors\/[\w-]+\.(jpg|png|webp)$/);
 
 export const sponsorInputSchema = z
   .object({

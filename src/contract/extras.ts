@@ -19,7 +19,7 @@ export const giftInputSchema = z.object({
   description: line(300).optional(),
   link: z.url({ protocol: /^https$/ }).max(500).optional(),
   /** Una imagen propia, subida antes. */
-  imageUrl: z.string().max(200).optional(),
+  imageUrl: z.string().max(500).optional(),
 });
 export type GiftInput = z.infer<typeof giftInputSchema>;
 /** Lo que ve la pareja. */

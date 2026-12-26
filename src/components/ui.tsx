@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { apiSend, type ApiError } from "@/lib/api-client";
 import { quietButton } from "./styles";
@@ -144,14 +144,21 @@ export function DeleteButton({
   path,
   after,
   conflict,
+  label,
+  title,
 }: {
   name: string;
   /** Qué se pierde. */
   text: string;
   path: string;
-  after: string;
+  /** A dónde ir después. Sin esto, se queda en la página. */
+  after?: string;
   conflict?: string;
+  /** Qué dice el botón, si no es "Eliminar". */
+  label?: string;
+  title?: string;
 }) {
+  const titleId = useId();
   const t = useTranslations("Common");
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -160,15 +167,15 @@ export function DeleteButton({
   return (
     <>
       <button type="button" onClick={() => dialog.current?.showModal()} className={`${quietButton} text-danger`}>
-        {t("delete")}
+        {label ?? t("delete")}
       </button>
       <dialog
         ref={dialog}
-        aria-labelledby="delete-title"
+        aria-labelledby={titleId}
         className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl border border-border bg-background p-6 text-foreground backdrop:bg-black/50"
       >
-        <h2 id="delete-title" className="text-lg font-semibold wrap-anywhere">
-          {t("deleteTitle", { name })}
+        <h2 id={titleId} className="text-lg font-semibold wrap-anywhere">
+          {title ?? t("deleteTitle", { name })}
         </h2>
         <p className="mt-2 mb-6 text-muted">{text}</p>
         <SaveErrorMessage error={error} conflict={conflict} />
@@ -180,11 +187,13 @@ export function DeleteButton({
             type="button"
             disabled={isSaving}
             onClick={async () => {
-              if (await save("DELETE", path)) router.push(after);
+              if (!(await save("DELETE", path))) return;
+              dialog.current?.close();
+              if (after) router.push(after);
             }}
             className="inline-flex h-11 cursor-pointer items-center rounded-lg bg-danger px-5 font-medium text-background disabled:opacity-60"
           >
-            {t("delete")}
+            {label ?? t("delete")}
           </button>
         </div>
       </dialog>

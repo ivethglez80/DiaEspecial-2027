@@ -22,6 +22,8 @@ type Guest = {
   extras: Extras;
   /** Es una muestra: no envía nada. */
   isSample: boolean;
+  /** Es una copia para guardar: tampoco muestra formularios. */
+  isCopy: boolean;
   /** Entró por el link general de una invitación con links por grupo. */
   isOutsider: boolean;
   /** Identifica a su grupo. Vacío: todavía no sabemos quién es. */
@@ -43,7 +45,7 @@ export function useGuest() {
 export function GuestProvider({ access, children }: { access: ExtrasAccess; children: ReactNode }) {
   const t = useTranslations("Invitation.guest");
   const locale = useLocale();
-  const { slug, token: ownToken, needsGroupLink } = access;
+  const { slug, token: ownToken, needsGroupLink, isCopy = false } = access;
   const [token, setToken] = useState(ownToken ?? null);
   const [loaded, setLoaded] = useState<Extras | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
@@ -123,8 +125,9 @@ export function GuestProvider({ access, children }: { access: ExtrasAccess; chil
     <GuestContext
       value={{
         extras: loaded ?? access,
-        isSample: !slug,
-        isOutsider: needsGroupLink && !ownToken,
+        isSample: !slug && !isCopy,
+        isCopy,
+        isOutsider: isCopy || (needsGroupLink && !ownToken),
         token,
         identify,
         act,

@@ -7,8 +7,8 @@ export const generateMetadata = adminMetadata("title");
 
 export default async function AdminPage({ params }: PageProps<"/[locale]/admin">) {
   const { t } = await adminPage(params);
-  const [{ clients, orders }, plans, templates, sponsors] = await Promise.all([
-    apiGet<{ clients: number; orders: number }>("/admin/summary"),
+  const [{ clients, orders, expired }, plans, templates, sponsors] = await Promise.all([
+    apiGet<{ clients: number; orders: number; expired: number }>("/admin/summary"),
     apiGet<Plan[]>("/admin/plans"),
     apiGet<TemplateState[]>("/admin/templates"),
     apiGet<Sponsor[]>("/admin/sponsors"),
@@ -16,6 +16,8 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
   const active = (list: { isActive: boolean }[]) => list.filter(({ isActive }) => isActive).length;
   const rows = [
     { href: "/admin/pedidos", text: t("pendingOrders", { count: orders }) },
+    { href: "/admin/clientes", text: t("clients", { count: clients }) },
+    ...(expired > 0 ? [{ href: "/admin/clientes?vencidas=1", text: t("expiredFiles", { count: expired }) }] : []),
     { href: "/admin/planes", text: t("activePlans", { count: active(plans) }) },
     { href: "/admin/modelos", text: t("activeTemplates", { count: active(templates) }) },
     { href: "/admin/sponsors", text: t("activeSponsors", { count: active(sponsors) }) },
@@ -24,7 +26,6 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-      <p className="mt-3 text-muted">{t("clients", { count: clients })}</p>
       <ul className="mt-8 divide-y divide-border border-y border-border">
         {rows.map(({ href, text }) => (
           <li key={href}>

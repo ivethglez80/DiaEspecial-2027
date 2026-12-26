@@ -139,3 +139,30 @@ html:has(.inv-envelope[data-state="closed"]) {
   outline: 2px solid var(--inv-ink);
   outline-offset: 3px;
 }
+
+/* Copia para guardar en PDF: mide lo mismo en la pantalla que en la hoja. */
+.inv-copy {
+  width: 480px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.inv-copy .inv {
+  min-height: 0;
+  print-color-adjust: exact;
+}
+.inv-copy * {
+  animation: none !important;
+  transition: none !important;
+}
+/* En papel no se puede deslizar: las fotos van todas a la vista. */
+.inv-copy .inv-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.inv-copy .inv-gallery > li {
+  width: auto;
+}
+.inv-copy li,
+.inv-copy img {
+  break-inside: avoid;
+}

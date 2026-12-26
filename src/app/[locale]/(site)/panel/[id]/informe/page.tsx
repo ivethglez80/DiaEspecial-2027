@@ -154,9 +154,9 @@ export default async function ReportPage({ params }: Props) {
             {photos.isPurged
               ? t("photosPurged")
               : `${t("photoCount", { count: photos.count })} ${
-                  photos.count && photos.purgeAt
+                  photos.count && photos.downloadUntil
                     ? t("photosUntil", {
-                        date: format.dateTime(new Date(photos.purgeAt), { dateStyle: "long", timeZone: draft.timezone }),
+                        date: format.dateTime(new Date(photos.downloadUntil), { dateStyle: "long", timeZone: draft.timezone }),
                       })
                     : ""
                 }`}

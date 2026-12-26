@@ -135,7 +135,7 @@
   },
   "Admin": {
     "title": "Administração",
-    "clients": "{count, plural, =0 {Ainda não há clientes cadastrados.} one {# cliente cadastrado.} other {# clientes cadastrados.}}",
+    "clients": "{count, plural, =0 {Ainda não há clientes cadastrados} one {# cliente cadastrado} other {# clientes cadastrados}}",
     "activePlans": "{count, plural, =0 {Nenhum plano visível} one {# plano visível} other {# planos visíveis}}",
     "activeTemplates": "{count, plural, =0 {Nenhum modelo ativo} one {# modelo ativo} other {# modelos ativos}}",
     "activeSponsors": "{count, plural, =0 {Nenhum patrocinador ativo} one {# patrocinador ativo} other {# patrocinadores ativos}}",
@@ -149,7 +149,8 @@
       "orders": "Pedidos",
       "settings": "Ajustes",
       "emails": "Emails",
-      "metrics": "Métricas"
+      "metrics": "Métricas",
+      "clients": "Clientes"
     },
     "plans": {
       "title": "Planos",
@@ -197,7 +198,7 @@
         },
         "guestPhotos": {
           "photos": "Fotos por grupo",
-          "days": "Dias guardadas após o casamento"
+          "days": "Dias garantidos depois do casamento"
         },
         "translation": {
           "languages": "Idiomas além do original"
@@ -222,7 +223,7 @@
       "draftExpiring": "Aviso antes de excluir um rascunho não pago",
       "paymentStatus": "Situação do pagamento",
       "finalReport": "Relatório final para o casal",
-      "photosExpiring": "Aviso antes de excluir as fotos",
+      "photosExpiring": "Último aviso para baixar as fotos",
       "receiptReceived": "Comprovante recebido",
       "paymentApproved": "Pagamento aprovado",
       "paymentRejected": "Comprovante recusado",
@@ -370,6 +371,49 @@
       "noSales": "Ainda não há vendas neste período.",
       "noSponsors": "Não há patrocinadores cadastrados.",
       "privacy": "A receita é o que foi recebido, sem os reembolsos. As visitas são aproximadas: são contadas sem cookies nem dados pessoais, e as suas não contam."
+    },
+    "clientList": {
+      "title": "Clientes",
+      "search": "Nome, email ou casal",
+      "searchButton": "Buscar",
+      "found": "{count, plural, one {# cliente} other {# clientes}}",
+      "empty": "Ainda não há clientes.",
+      "noResults": "Ninguém corresponde a essa busca.",
+      "showAll": "Ver todos",
+      "pages": "Páginas",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "pageOf": "Página {page} de {pages}",
+      "since": "Cadastro em {date}.",
+      "paid": "Pagou {price} no total.",
+      "folder": "Pasta no Cloudinary:",
+      "noInvitations": "Não tem convites.",
+      "unnamed": "Ainda sem nomes",
+      "plan": "Plano {plan}.",
+      "wedding": "Casamento em {date}.",
+      "status": {
+        "unpaid": "Sem pagar",
+        "review": "Em análise",
+        "paid": "Pago",
+        "published": "Publicado",
+        "expired": "Vencido"
+      },
+      "onlyExpired": "Com convites vencidos que ainda guardam arquivos",
+      "files": "{couple, plural, one {# arquivo do casal} other {# arquivos do casal}} e {guests, plural, one {# foto de convidados} other {# fotos de convidados}}.",
+      "deleteFiles": "Apagar arquivos",
+      "deleteFilesText": "As fotos e a música do convite, e as fotos que os convidados enviaram, são apagadas para sempre. Os comprovantes de pagamento são mantidos. Baixe antes o ZIP se quiser guardá-los.",
+      "photosPromised": "Atenção: o casal tinha prazo até {date} para baixar as fotos dos convidados.",
+      "notExpired": "O convite não está mais vencido, então nada foi apagado.",
+      "deleteFilesTitle": "Apagar os arquivos de {name}?",
+      "nothingToDelete": "Não há mais arquivos para apagar.",
+      "downloadFiles": "Baixar tudo (ZIP)",
+      "openCopy": "Cópia em PDF"
+    },
+    "expiredFiles": "{count, plural, one {# convite vencido com arquivos para apagar} other {# convites vencidos com arquivos para apagar}}",
+    "copy": {
+      "save": "Salvar em PDF",
+      "loading": "Preparando a cópia…",
+      "help": "Escolha “Salvar como PDF” como destino. Funciona melhor no Chrome ou Edge em um computador."
     }
   },
   "Error": {
@@ -994,8 +1038,8 @@
     "intro": "Seus convidados enviam pelo convite, a partir do dia do casamento. As que você ocultar deixam de aparecer lá, mas continuam no seu download.",
     "off": "Ative \"Fotos dos convidados\" nas seções do convite para recebê-las.",
     "notIncluded": "Seu plano não inclui as fotos dos convidados.",
-    "until": "Ficam guardadas até {date}. Depois são excluídas: baixe antes.",
-    "purged": "O prazo terminou e as fotos já foram excluídas.",
+    "until": "Você pode baixá-las até {date}. Depois disso, não podemos garantir que continuem guardadas.",
+    "purged": "As fotos já foram excluídas.",
     "empty": "Ainda não há fotos. Elas aparecem aqui conforme são enviadas.",
     "download": "{count, plural, one {Baixar a foto} other {Baixar as # fotos}}",
     "by": "Foto de {name}",
@@ -1052,8 +1096,8 @@
     "noAnswers": "Ninguém respondeu a esta pergunta.",
     "photos": "Fotos dos convidados",
     "photoCount": "{count, plural, =0 {Ainda não enviaram nenhuma.} one {Enviaram # foto.} other {Enviaram # fotos.}}",
-    "photosUntil": "Ficam guardadas até {date}.",
-    "photosPurged": "O prazo terminou e já foram excluídas.",
+    "photosUntil": "Ficam guardadas pelo menos até {date}.",
+    "photosPurged": "Não estão mais guardadas.",
     "seePhotos": "Ver as fotos",
     "gifts": "Presentes",
     "giftFree": "Não reservado",

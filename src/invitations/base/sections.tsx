@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
 import { getFeature, type FeatureContent } from "@/contract/invitation";
-import { calendarLinks, clockTime } from "../format";
+import { calendarLinks, clockTime, isUploaded } from "../format";
 import type { SectionProps, Sections } from "../types";
 import { CopyButton } from "@/components/copy-button";
 import { CountdownClock } from "./countdown-clock";
@@ -183,7 +183,7 @@ export function Gallery({ content }: SectionProps<FeatureContent<"gallery">>) {
       <ul
         tabIndex={0}
         aria-label={t("galleryTitle")}
-        className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-(--inv-pad) px-(--inv-pad) pb-4"
+        className="inv-gallery mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-(--inv-pad) px-(--inv-pad) pb-4"
       >
         {content.photos.map((photo, index) => (
           <li key={index} className="w-[68cqw] shrink-0 snap-start">
@@ -193,7 +193,7 @@ export function Gallery({ content }: SectionProps<FeatureContent<"gallery">>) {
               width={photo.width}
               height={photo.height}
               // Las que sube la pareja ya vienen achicadas.
-              unoptimized={photo.url.startsWith("/api/")}
+              unoptimized={isUploaded(photo.url)}
               sizes="(max-width: 480px) 68vw, 326px"
               className="aspect-3/4 w-full object-cover"
             />

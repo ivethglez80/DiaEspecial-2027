@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
 import type { FeatureContent, Invitation } from "@/contract/invitation";
-import { clockTime, mapLink } from "../format";
+import { clockTime, isUploaded, mapLink } from "../format";
 import type { SectionProps } from "../types";
 
 // Secciones que no todas las bodas usan. Igual que las demás, toman colores,
@@ -89,7 +89,7 @@ export function Party({ content }: SectionProps<FeatureContent<"party">>) {
                 alt=""
                 width={400}
                 height={400}
-                unoptimized={photo.startsWith("/api/")}
+                unoptimized={isUploaded(photo)}
                 className="mb-2 aspect-square w-full object-cover"
               />
             )}

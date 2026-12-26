@@ -16,7 +16,12 @@ export type RsvpAccess = Rsvp & { slug: string | null; token?: string };
 export type AlbumAccess = Album & { slug: string | null; token?: string };
 
 /** Regalos, quiz, canciones y firmas. */
-export type ExtrasAccess = Extras & { slug: string | null; token?: string };
+export type ExtrasAccess = Extras & {
+  slug: string | null;
+  token?: string;
+  /** Una copia para guardar: se ve lo que hay, sin formularios ni avisos. */
+  isCopy?: boolean;
+};
 
 export type SectionProps<Content = undefined> = {
   invitation: Invitation;

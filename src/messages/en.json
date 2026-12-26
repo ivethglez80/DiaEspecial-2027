@@ -135,7 +135,7 @@
   },
   "Admin": {
     "title": "Administration",
-    "clients": "{count, plural, =0 {No customers have signed up yet.} one {# registered customer.} other {# registered customers.}}",
+    "clients": "{count, plural, =0 {No customers have signed up yet} one {# registered customer} other {# registered customers}}",
     "activePlans": "{count, plural, =0 {No visible plans} one {# visible plan} other {# visible plans}}",
     "activeTemplates": "{count, plural, =0 {No active designs} one {# active design} other {# active designs}}",
     "activeSponsors": "{count, plural, =0 {No active sponsors} one {# active sponsor} other {# active sponsors}}",
@@ -149,7 +149,8 @@
       "orders": "Orders",
       "settings": "Settings",
       "emails": "Emails",
-      "metrics": "Metrics"
+      "metrics": "Metrics",
+      "clients": "Clients"
     },
     "plans": {
       "title": "Plans",
@@ -197,7 +198,7 @@
         },
         "guestPhotos": {
           "photos": "Photos per group",
-          "days": "Days kept after the wedding"
+          "days": "Days guaranteed after the wedding"
         },
         "translation": {
           "languages": "Languages besides the original"
@@ -222,7 +223,7 @@
       "draftExpiring": "Notice before deleting an unpaid draft",
       "paymentStatus": "Payment status",
       "finalReport": "Final report for the couple",
-      "photosExpiring": "Notice before deleting the photos",
+      "photosExpiring": "Last notice to download the photos",
       "receiptReceived": "Receipt received",
       "paymentApproved": "Payment approved",
       "paymentRejected": "Receipt rejected",
@@ -370,6 +371,49 @@
       "noSales": "No sales in this period yet.",
       "noSponsors": "There are no sponsors.",
       "privacy": "Income is what was collected, minus refunds. Visits are approximate: they’re counted without cookies or personal data, and yours don’t count."
+    },
+    "clientList": {
+      "title": "Clients",
+      "search": "Name, email or couple",
+      "searchButton": "Search",
+      "found": "{count, plural, one {# client} other {# clients}}",
+      "empty": "There are no clients yet.",
+      "noResults": "No one matches that search.",
+      "showAll": "Show all",
+      "pages": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "since": "Signed up on {date}.",
+      "paid": "Paid {price} in total.",
+      "folder": "Cloudinary folder:",
+      "noInvitations": "No invitations.",
+      "unnamed": "No names yet",
+      "plan": "{plan} plan.",
+      "wedding": "Wedding on {date}.",
+      "status": {
+        "unpaid": "Unpaid",
+        "review": "Under review",
+        "paid": "Paid",
+        "published": "Published",
+        "expired": "Expired"
+      },
+      "onlyExpired": "With expired invitations that still keep files",
+      "files": "{couple, plural, one {# file from the couple} other {# files from the couple}} and {guests, plural, one {# guest photo} other {# guest photos}}.",
+      "deleteFiles": "Delete files",
+      "deleteFilesText": "The invitation’s photos and music, and the photos its guests uploaded, are deleted for good. Payment receipts are kept. Download the ZIP first if you want to keep them.",
+      "photosPromised": "Careful: the couple had until {date} to download their guests’ photos.",
+      "notExpired": "The invitation is no longer expired, so nothing was deleted.",
+      "deleteFilesTitle": "Delete the files of {name}?",
+      "nothingToDelete": "There are no files left to delete.",
+      "downloadFiles": "Download everything (ZIP)",
+      "openCopy": "PDF copy"
+    },
+    "expiredFiles": "{count, plural, one {# expired invitation with files to delete} other {# expired invitations with files to delete}}",
+    "copy": {
+      "save": "Save as PDF",
+      "loading": "Preparing the copy…",
+      "help": "Choose “Save as PDF” as the destination. It works best in Chrome or Edge on a computer."
     }
   },
   "Error": {
@@ -994,8 +1038,8 @@
     "intro": "Your guests add them from the invitation, starting on the wedding day. Photos you hide no longer show there, but stay in your download.",
     "off": "Turn on \"Guest photos\" in your invitation’s sections to receive them.",
     "notIncluded": "Your plan does not include guest photos.",
-    "until": "They are kept until {date}. After that they are deleted, so download them first.",
-    "purged": "The time is up and the photos have been deleted.",
+    "until": "You can download them until {date}. After that we can’t promise they will still be available.",
+    "purged": "The photos have been deleted.",
     "empty": "No photos yet. They show up here as guests add them.",
     "download": "{count, plural, one {Download the photo} other {Download all # photos}}",
     "by": "Photo by {name}",
@@ -1052,8 +1096,8 @@
     "noAnswers": "No one answered this question.",
     "photos": "Guest photos",
     "photoCount": "{count, plural, =0 {None added yet.} one {# photo added.} other {# photos added.}}",
-    "photosUntil": "They are kept until {date}.",
-    "photosPurged": "The time is up and they have been deleted.",
+    "photosUntil": "They are kept at least until {date}.",
+    "photosPurged": "They are no longer stored.",
     "seePhotos": "See the photos",
     "gifts": "Gifts",
     "giftFree": "Not reserved",

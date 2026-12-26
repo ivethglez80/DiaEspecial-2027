@@ -11,7 +11,7 @@ export async function adminPage(params: Promise<{ locale: string }>) {
   return { locale, t: await getTranslations({ locale, namespace: "Admin" }) };
 }
 
-type TitleKey = "title" | "metrics.title" | "plans.title" | "plans.new" | "plans.edit" | "templates.title" | "orders.title" | "settings.title" | "emails.title" | "sponsors.title" | "sponsors.new" | "sponsors.edit";
+type TitleKey = "title" | "clientList.title" | "metrics.title" | "plans.title" | "plans.new" | "plans.edit" | "templates.title" | "orders.title" | "settings.title" | "emails.title" | "sponsors.title" | "sponsors.new" | "sponsors.edit";
 
 export const adminMetadata =
   (key: TitleKey) =>

@@ -135,7 +135,7 @@
   },
   "Admin": {
     "title": "Amministrazione",
-    "clients": "{count, plural, =0 {Non ci sono ancora clienti registrati.} one {# cliente registrato.} other {# clienti registrati.}}",
+    "clients": "{count, plural, =0 {Non ci sono ancora clienti registrati} one {# cliente registrato} other {# clienti registrati}}",
     "activePlans": "{count, plural, =0 {Nessun piano visibile} one {# piano visibile} other {# piani visibili}}",
     "activeTemplates": "{count, plural, =0 {Nessun modello attivo} one {# modello attivo} other {# modelli attivi}}",
     "activeSponsors": "{count, plural, =0 {Nessuno sponsor attivo} one {# sponsor attivo} other {# sponsor attivi}}",
@@ -149,7 +149,8 @@
       "orders": "Ordini",
       "settings": "Impostazioni",
       "emails": "Email",
-      "metrics": "Metriche"
+      "metrics": "Metriche",
+      "clients": "Clienti"
     },
     "plans": {
       "title": "Piani",
@@ -197,7 +198,7 @@
         },
         "guestPhotos": {
           "photos": "Foto per gruppo",
-          "days": "Giorni di conservazione dopo il matrimonio"
+          "days": "Giorni garantiti dopo il matrimonio"
         },
         "translation": {
           "languages": "Lingue oltre all’originale"
@@ -222,7 +223,7 @@
       "draftExpiring": "Avviso prima di eliminare una bozza non pagata",
       "paymentStatus": "Stato del pagamento",
       "finalReport": "Resoconto finale per la coppia",
-      "photosExpiring": "Avviso prima di eliminare le foto",
+      "photosExpiring": "Ultimo avviso per scaricare le foto",
       "receiptReceived": "Ricevuta arrivata",
       "paymentApproved": "Pagamento approvato",
       "paymentRejected": "Ricevuta rifiutata",
@@ -370,6 +371,49 @@
       "noSales": "Ancora nessuna vendita in questo periodo.",
       "noSponsors": "Non ci sono sponsor.",
       "privacy": "Le entrate sono quanto incassato, senza i rimborsi. Le visite sono approssimative: si contano senza cookie né dati personali, e le tue non contano."
+    },
+    "clientList": {
+      "title": "Clienti",
+      "search": "Nome, email o coppia",
+      "searchButton": "Cerca",
+      "found": "{count, plural, one {# cliente} other {# clienti}}",
+      "empty": "Non ci sono ancora clienti.",
+      "noResults": "Nessuno corrisponde a questa ricerca.",
+      "showAll": "Mostra tutti",
+      "pages": "Pagine",
+      "previous": "Precedente",
+      "next": "Successiva",
+      "pageOf": "Pagina {page} di {pages}",
+      "since": "Iscrizione: {date}.",
+      "paid": "Ha pagato {price} in totale.",
+      "folder": "Cartella su Cloudinary:",
+      "noInvitations": "Non ha inviti.",
+      "unnamed": "Ancora senza nomi",
+      "plan": "Piano {plan}.",
+      "wedding": "Matrimonio: {date}.",
+      "status": {
+        "unpaid": "Da pagare",
+        "review": "In verifica",
+        "paid": "Pagato",
+        "published": "Pubblicato",
+        "expired": "Scaduto"
+      },
+      "onlyExpired": "Con inviti scaduti che conservano ancora file",
+      "files": "{couple, plural, one {# file della coppia} other {# file della coppia}} e {guests, plural, one {# foto degli invitati} other {# foto degli invitati}}.",
+      "deleteFiles": "Elimina i file",
+      "deleteFilesText": "Le foto e la musica dell’invito, e le foto caricate dagli invitati, si eliminano per sempre. Le ricevute di pagamento si conservano. Scarica prima lo ZIP se vuoi conservarli.",
+      "photosPromised": "Attenzione: la coppia aveva tempo fino al {date} per scaricare le foto degli invitati.",
+      "notExpired": "L’invito non è più scaduto, quindi non è stato eliminato nulla.",
+      "deleteFilesTitle": "Eliminare i file di {name}?",
+      "nothingToDelete": "Non ci sono altri file da eliminare.",
+      "downloadFiles": "Scarica tutto (ZIP)",
+      "openCopy": "Copia in PDF"
+    },
+    "expiredFiles": "{count, plural, one {# invito scaduto con file da eliminare} other {# inviti scaduti con file da eliminare}}",
+    "copy": {
+      "save": "Salva in PDF",
+      "loading": "Preparazione della copia…",
+      "help": "Scegli “Salva come PDF” come destinazione. Funziona meglio con Chrome o Edge da un computer."
     }
   },
   "Error": {
@@ -994,8 +1038,8 @@
     "intro": "I tuoi invitati le caricano dall’invito, dal giorno del matrimonio. Quelle che nascondi non si vedono più lì, ma restano nel tuo download.",
     "off": "Attiva \"Foto degli invitati\" nelle sezioni dell’invito per riceverle.",
     "notIncluded": "Il tuo piano non include le foto degli invitati.",
-    "until": "Restano disponibili fino a {date}. Poi vengono eliminate: scaricale prima.",
-    "purged": "Il termine è scaduto e le foto sono state eliminate.",
+    "until": "Puoi scaricarle fino a {date}. Dopo non possiamo garantire che siano ancora disponibili.",
+    "purged": "Le foto sono state eliminate.",
     "empty": "Ancora nessuna foto. Compaiono qui man mano che vengono caricate.",
     "download": "{count, plural, one {Scarica la foto} other {Scarica le # foto}}",
     "by": "Foto di {name}",
@@ -1052,8 +1096,8 @@
     "noAnswers": "Nessuno ha risposto a questa domanda.",
     "photos": "Foto degli invitati",
     "photoCount": "{count, plural, =0 {Ancora nessuna caricata.} one {# foto caricata.} other {# foto caricate.}}",
-    "photosUntil": "Restano disponibili fino a {date}.",
-    "photosPurged": "Il termine è scaduto e sono state eliminate.",
+    "photosUntil": "Restano disponibili almeno fino a {date}.",
+    "photosPurged": "Non sono più conservate.",
     "seePhotos": "Vedi le foto",
     "gifts": "Regali",
     "giftFree": "Non prenotato",

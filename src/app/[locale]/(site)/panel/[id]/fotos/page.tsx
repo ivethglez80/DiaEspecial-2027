@@ -21,14 +21,14 @@ export default async function PhotosPage({ params }: Props) {
   const locale = rest.locale as Locale;
   await requireUser(locale, "client", `/panel/${id}/fotos`);
   const path = `/invitations/${encodeURIComponent(id)}`;
-  const [draft, { photos, purgeAt, isPurged }] = await Promise.all([
+  const [draft, { photos, downloadUntil, isPurged }] = await Promise.all([
     apiGet<Draft>(path),
     apiGet<PhotoList>(`${path}/photos`),
   ]);
   const t = await getTranslations({ locale, namespace: "Photos" });
   const format = await getFormatter({ locale });
   const { included, enabled } = draftFeature(draft, "guestPhotos");
-  const date = purgeAt && format.dateTime(new Date(purgeAt), { dateStyle: "long", timeZone: draft.timezone });
+  const date = downloadUntil && format.dateTime(new Date(downloadUntil), { dateStyle: "long", timeZone: draft.timezone });
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">

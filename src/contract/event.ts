@@ -9,7 +9,7 @@ export const MAX_ALBUM_BYTES = 3 * 1024 ** 3;
 
 /** Lo que necesita la página para mostrar las fotos de los invitados. */
 export type Album = {
-  /** Se abre el día de la boda y se cierra al borrarse las fotos. */
+  /** Se abre el día de la boda y se cierra al terminar el plazo del plan. */
   status: "before" | "open" | "closed";
   /** Cuántas puede subir cada grupo. */
   maxPhotos: number;
@@ -28,8 +28,8 @@ export type AlbumPhoto = {
 export type CouplePhoto = { id: string; url: string; author: string; isHidden: boolean };
 export type PhotoList = {
   photos: CouplePhoto[];
-  /** Cuándo se borran. Vacío: falta la fecha de la boda. */
-  purgeAt: string | null;
+  /** Hasta cuándo se asegura que estén. Vacío: falta la fecha de la boda. */
+  downloadUntil: string | null;
   /** Ya se borraron. */
   isPurged: boolean;
 };
@@ -63,7 +63,7 @@ export type Report = {
     texts: { author: string; text: string }[];
   })[];
   /** Vacío: el plan no las incluye. */
-  photos: { count: number; purgeAt: string | null; isPurged: boolean } | null;
+  photos: { count: number; downloadUntil: string | null; isPurged: boolean } | null;
   /** Vacío: no hay quiz. */
   quiz: {
     questions: (QuizQuestion & { totals: Record<string, number> })[];
