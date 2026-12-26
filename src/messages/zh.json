@@ -107,6 +107,22 @@
       "done": "密码已更改，现在可以使用新密码登录。",
       "expired": "此链接已过期或已被使用。",
       "again": "重新获取链接"
+    },
+    "confirm": {
+      "title": "确认您的邮箱",
+      "intro": "我们已向 {email} 发送链接。请在付款前打开，以便您收到请柬的相关通知。如果没有看到，请查看垃圾邮件。",
+      "sent": "我们已发送新链接，24 小时内有效。",
+      "taken": "该邮箱已注册，请使用其他邮箱。",
+      "resend": "重新发送链接",
+      "change": "更正邮箱",
+      "save": "保存并发送链接",
+      "cancel": "取消",
+      "doneTitle": "您的邮箱已确认",
+      "done": "您现在可以随时为请柬付款。",
+      "continue": "前往我的面板",
+      "expiredTitle": "此链接已失效",
+      "expired": "链接已过期，或属于您之后更换的邮箱。请登录账户重新获取。",
+      "signIn": "登录"
     }
   },
   "Panel": {
@@ -227,6 +243,7 @@
       "receiptReceived": "已收到付款凭证",
       "paymentApproved": "付款已确认",
       "paymentRejected": "付款凭证未通过",
+      "confirmEmail": "确认邮箱",
       "resetPassword": "重置密码",
       "adminReceipt": "新付款凭证通知"
     },

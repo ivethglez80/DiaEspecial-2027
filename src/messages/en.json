@@ -107,6 +107,22 @@
       "done": "Your password has changed. You can now sign in with the new one.",
       "expired": "This link has expired or was already used.",
       "again": "Request another link"
+    },
+    "confirm": {
+      "title": "Confirm your email",
+      "intro": "We sent a link to {email}. Open it before paying, so you get the notices about your invitation. If you can’t find it, check your spam folder.",
+      "sent": "We sent you a new link. It works for 24 hours.",
+      "taken": "There’s already an account with that email. Use another one.",
+      "resend": "Send another link",
+      "change": "Correct the email",
+      "save": "Save and send link",
+      "cancel": "Cancel",
+      "doneTitle": "Your email is confirmed",
+      "done": "You can now pay for your invitation whenever you like.",
+      "continue": "Go to my panel",
+      "expiredTitle": "This link no longer works",
+      "expired": "It has expired, or it belongs to an email you later changed. Sign in to your account to request another one.",
+      "signIn": "Sign in"
     }
   },
   "Panel": {
@@ -227,6 +243,7 @@
       "receiptReceived": "Receipt received",
       "paymentApproved": "Payment approved",
       "paymentRejected": "Receipt rejected",
+      "confirmEmail": "Email confirmation",
       "resetPassword": "Password reset",
       "adminReceipt": "New receipt notice"
     },

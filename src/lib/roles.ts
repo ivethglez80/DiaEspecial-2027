@@ -4,6 +4,9 @@ export type Role = "client" | "superadmin";
 export const homeFor = (role: string | null | undefined) =>
   role === "superadmin" ? "/admin" : "/panel";
 
+/** A dónde lleva el link del email que confirma la cuenta. */
+export const confirmPath = (locale: string) => `/${locale}/confirmar`;
+
 export const RETURN_PARAM = "volver";
 
 /** Solo páginas conocidas: un link ajeno no puede elegir a dónde se va. */

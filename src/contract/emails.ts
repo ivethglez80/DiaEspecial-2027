@@ -15,6 +15,7 @@ export const EMAIL_VARIABLES = {
   paymentApproved: ["pareja"],
   paymentRejected: ["pareja", "motivo"],
   draftExpiring: ["pareja"],
+  confirmEmail: [],
   resetPassword: [],
 } as const satisfies Record<string, readonly string[]>;
 export type EmailType = keyof typeof EMAIL_VARIABLES;

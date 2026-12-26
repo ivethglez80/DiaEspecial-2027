@@ -107,6 +107,22 @@
       "done": "Sua senha foi alterada. Você já pode entrar com a nova.",
       "expired": "Este link expirou ou já foi usado.",
       "again": "Pedir outro link"
+    },
+    "confirm": {
+      "title": "Confirme seu e-mail",
+      "intro": "Enviamos um link para {email}. Abra-o antes de pagar, para receber os avisos do seu convite. Se não encontrar, confira o spam.",
+      "sent": "Enviamos um novo link. Ele vale por 24 horas.",
+      "taken": "Já existe uma conta com esse e-mail. Use outro.",
+      "resend": "Enviar outro link",
+      "change": "Corrigir o e-mail",
+      "save": "Salvar e enviar link",
+      "cancel": "Cancelar",
+      "doneTitle": "Seu e-mail está confirmado",
+      "done": "Agora você pode pagar seu convite quando quiser.",
+      "continue": "Ir para meu painel",
+      "expiredTitle": "Este link não funciona mais",
+      "expired": "Ele expirou ou é de um e-mail que você trocou depois. Entre na sua conta para pedir outro.",
+      "signIn": "Entrar"
     }
   },
   "Panel": {
@@ -227,6 +243,7 @@
       "receiptReceived": "Comprovante recebido",
       "paymentApproved": "Pagamento aprovado",
       "paymentRejected": "Comprovante recusado",
+      "confirmEmail": "Confirmação do e-mail",
       "resetPassword": "Trocar a senha",
       "adminReceipt": "Aviso de novo comprovante"
     },

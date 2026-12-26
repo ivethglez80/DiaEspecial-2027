@@ -7,7 +7,15 @@ import type { Locale } from "@/i18n/routing";
 import { apiUrl } from "./api-url";
 import { homeFor, RETURN_PARAM, type Role } from "./roles";
 
-export type User = { id: string; name: string; email: string; role: Role };
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  emailVerified: boolean;
+  /** Hasta que lo confirme no puede pagar. */
+  mustConfirmEmail: boolean;
+  role: Role;
+};
 
 /** Llama al back desde el servidor con la sesión del visitante. */
 async function request(path: string) {
@@ -24,7 +32,7 @@ export async function apiGet<T>(path: string): Promise<T> {
   return res.json();
 }
 
-const getUser = cache(async (): Promise<User | null> => {
+export const getUser = cache(async (): Promise<User | null> => {
   const res = await request("/me");
   if (res.status === 401) return null;
   // Un back caído no es lo mismo que no tener sesión.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ConfirmEmail } from "@/components/auth/confirm-email";
 import { CheckoutPanel } from "@/components/checkout/checkout-panel";
 import { DraftStatus } from "@/components/checkout/draft-status";
 import { localize } from "@/contract/catalog";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CheckoutPage({ params }: Props) {
   const { id, ...rest } = await params;
   const locale = rest.locale as Locale;
-  await requireUser(locale, "client");
+  const user = await requireUser(locale, "client");
   const t = await getTranslations({ locale, namespace: "Checkout" });
   const { draft, checkout } = await apiGet<{ draft: Draft; checkout: Checkout }>(
     `/invitations/${encodeURIComponent(id)}/checkout`,
@@ -48,13 +49,17 @@ export default async function CheckoutPage({ params }: Props) {
           draft.payment === "unpaid" && <DraftStatus draft={draft} showLink={false} />
         )}
         <div className="mt-8">
-          {/* `key`: al cambiar el pedido, arranca de cero. */}
-          <CheckoutPanel
-            key={`${checkout.order?.id}-${checkout.order?.status}`}
-            invitationId={draft.id}
-            checkout={checkout}
-            isUpgrade={isPaid}
-          />
+          {user.mustConfirmEmail && !checkout.order ? (
+            <ConfirmEmail email={user.email} />
+          ) : (
+            // `key`: al cambiar el pedido, arranca de cero.
+            <CheckoutPanel
+              key={`${checkout.order?.id}-${checkout.order?.status}`}
+              invitationId={draft.id}
+              checkout={checkout}
+              isUpgrade={isPaid}
+            />
+          )}
         </div>
       </div>
     </main>

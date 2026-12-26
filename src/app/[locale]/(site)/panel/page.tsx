@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ConfirmEmail } from "@/components/auth/confirm-email";
 import { DraftStatus } from "@/components/checkout/draft-status";
 import { primaryButton } from "@/components/styles";
 import { localize } from "@/contract/catalog";
@@ -33,6 +34,7 @@ export default async function PanelPage({
       <h1 className="text-3xl font-semibold tracking-tight text-balance wrap-anywhere">
         {t("greeting", { name: user.name })}
       </h1>
+      {user.mustConfirmEmail && <ConfirmEmail email={user.email} className="mt-8" />}
       <section className="mt-10 border-t border-border pt-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-lg font-semibold">{t("invitations")}</h2>

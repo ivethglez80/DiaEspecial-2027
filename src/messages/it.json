@@ -107,6 +107,22 @@
       "done": "La tua password è cambiata. Ora puoi accedere con quella nuova.",
       "expired": "Questo link è scaduto o è già stato usato.",
       "again": "Richiedi un altro link"
+    },
+    "confirm": {
+      "title": "Conferma la tua email",
+      "intro": "Ti abbiamo mandato un link a {email}. Aprilo prima di pagare, così riceverai gli avvisi sul tuo invito. Se non lo trovi, controlla lo spam.",
+      "sent": "Ti abbiamo mandato un nuovo link. Vale per 24 ore.",
+      "taken": "Esiste già un account con questa email. Usane un’altra.",
+      "resend": "Manda un altro link",
+      "change": "Correggi l’email",
+      "save": "Salva e manda il link",
+      "cancel": "Annulla",
+      "doneTitle": "La tua email è confermata",
+      "done": "Ora puoi pagare il tuo invito quando vuoi.",
+      "continue": "Vai al mio pannello",
+      "expiredTitle": "Questo link non funziona più",
+      "expired": "È scaduto o appartiene a un’email che hai cambiato dopo. Accedi al tuo account per chiederne un altro.",
+      "signIn": "Accedi"
     }
   },
   "Panel": {
@@ -227,6 +243,7 @@
       "receiptReceived": "Ricevuta arrivata",
       "paymentApproved": "Pagamento approvato",
       "paymentRejected": "Ricevuta rifiutata",
+      "confirmEmail": "Conferma dell’email",
       "resetPassword": "Cambio della password",
       "adminReceipt": "Avviso di nuova ricevuta"
     },

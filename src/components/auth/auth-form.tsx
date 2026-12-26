@@ -1,10 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
-import { homeFor } from "@/lib/roles";
+import { confirmPath, homeFor } from "@/lib/roles";
 import { TextField } from "../text-field";
 import {
   PASSWORD_MAX,
@@ -24,6 +24,7 @@ export function AuthForm({
   returnTo?: string;
 }) {
   const t = useTranslations("Auth");
+  const locale = useLocale();
   const router = useRouter();
   const { data: session } = authClient.useSession();
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -66,7 +67,7 @@ export function AuthForm({
       const { email, password, name } = values;
       const { error } =
         mode === "signUp"
-          ? await authClient.signUp.email({ name, email, password })
+          ? await authClient.signUp.email({ name, email, password, callbackURL: confirmPath(locale) })
           : await authClient.signIn.email({ email, password });
       if (!error) return; // Sigue en "enviando" hasta que cambia de página.
       setFormError(toFormError(error));

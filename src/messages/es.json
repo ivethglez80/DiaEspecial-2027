@@ -107,6 +107,22 @@
       "done": "Tu contraseña cambió. Ya podés ingresar con la nueva.",
       "expired": "Este link venció o ya se usó.",
       "again": "Pedir otro link"
+    },
+    "confirm": {
+      "title": "Confirmá tu email",
+      "intro": "Te mandamos un link a {email}. Abrilo antes de pagar, así te llegan los avisos de tu invitación. Si no lo ves, revisá el correo no deseado.",
+      "sent": "Te mandamos un link nuevo. Sirve durante 24 horas.",
+      "taken": "Ya hay una cuenta con ese email. Usá otro.",
+      "resend": "Mandar otro link",
+      "change": "Corregir el email",
+      "save": "Guardar y mandar link",
+      "cancel": "Cancelar",
+      "doneTitle": "Tu email está confirmado",
+      "done": "Ya podés pagar tu invitación cuando quieras.",
+      "continue": "Ir a mi panel",
+      "expiredTitle": "Este link ya no sirve",
+      "expired": "Venció o es de un email que después cambiaste. Ingresá a tu cuenta para pedir otro.",
+      "signIn": "Ingresar"
     }
   },
   "Panel": {
@@ -227,6 +243,7 @@
       "receiptReceived": "Comprobante recibido",
       "paymentApproved": "Pago aprobado",
       "paymentRejected": "Comprobante rechazado",
+      "confirmEmail": "Confirmar el email",
       "resetPassword": "Cambiar la contraseña",
       "adminReceipt": "Aviso de comprobante nuevo"
     },
