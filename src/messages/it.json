@@ -79,5 +79,60 @@
     "title": "Qualcosa è andato storto",
     "message": "Non siamo riusciti a caricare questa pagina. Riprova tra poco.",
     "retry": "Riprova"
+  },
+  "Invitation": {
+    "heroIntro": "Ti invitiamo al nostro matrimonio",
+    "dateTitle": "Il grande giorno",
+    "calendarTitle": "Salva la data nel tuo calendario",
+    "calendarEvent": "Matrimonio di {one} e {two}",
+    "calendarFile": "Altro calendario",
+    "venueTitle": "Dove",
+    "venueMap": "Come arrivare",
+    "scheduleTitle": "Il programma",
+    "dressCodeTitle": "Come vestirsi",
+    "dressCodeColors": "Colori consigliati",
+    "galleryTitle": "Le nostre foto",
+    "closing": "Ti aspettiamo!",
+    "open": "Tocca per aprire",
+    "openLabel": "Apri l’invito di {one} e {two}",
+    "musicPlay": "Riproduci la musica: {title}",
+    "musicPause": "Metti in pausa la musica",
+    "countdown": {
+      "title": "Quanto manca",
+      "arrived": "Il giorno è arrivato!",
+      "days": "{count, plural, one {giorno} other {giorni}}",
+      "hours": "{count, plural, one {ora} other {ore}}",
+      "minutes": "{count, plural, one {minuto} other {minuti}}",
+      "seconds": "{count, plural, one {secondo} other {secondi}}"
+    },
+    "bank": {
+      "title": "Regali",
+      "holder": "Intestatario",
+      "bank": "Banca",
+      "alias": "Alias",
+      "account": "Conto",
+      "copy": "Copia",
+      "copied": "Copiato"
+    }
+  },
+  "Demo": {
+    "title": "Prova i modelli",
+    "intro": "Cambia quello che vuoi e guarda subito l’invito. I dati sono di esempio.",
+    "template": "Modello",
+    "palette": "Colori",
+    "language": "Lingua dell’invito",
+    "features": "Funzionalità",
+    "preview": "Anteprima dell’invito",
+    "fullScreen": "Apri a schermo intero",
+    "feature": {
+      "envelope": "Busta da aprire",
+      "music": "Musica",
+      "countdown": "Conto alla rovescia",
+      "calendar": "Aggiungi al calendario",
+      "schedule": "Programma",
+      "dressCode": "Come vestirsi",
+      "gallery": "Galleria fotografica",
+      "bank": "Dati per i regali"
+    }
   }
 }

@@ -1,0 +1,76 @@
+import type { ComponentType, ReactNode } from "react";
+import type {
+  FeatureContent,
+  FeatureKey,
+  Invitation,
+  InvitationLocale,
+} from "@/contract/invitation";
+
+export type SectionProps<Content = undefined> = {
+  invitation: Invitation;
+  content: Content;
+};
+
+/** Partes que tiene toda invitación, sin importar el plan. */
+export type CoreKey = "hero" | "message" | "date" | "venue" | "closing";
+/** El sobre envuelve la página y la música flota: no van en el recorrido. */
+export type OverlayKey = "envelope" | "music";
+export type FlowFeatureKey = Exclude<FeatureKey, OverlayKey>;
+export type SectionKey = CoreKey | FlowFeatureKey;
+
+export type Sections = {
+  [K in CoreKey]: ComponentType<SectionProps>;
+} & {
+  [K in Exclude<FeatureKey, "envelope">]: ComponentType<
+    SectionProps<FeatureContent<K>>
+  >;
+} & {
+  envelope: ComponentType<
+    SectionProps<FeatureContent<"envelope">> & { children: ReactNode }
+  >;
+};
+
+export type Template = {
+  /**
+   * Orden de la página. Las funcionalidades que falten se agregan solas antes
+   * del cierre, así un modelo viejo muestra también las nuevas.
+   */
+  order: SectionKey[];
+  /** Solo las secciones con diseño propio; el resto usa las de `base`. */
+  sections: Partial<Sections>;
+  /** Fuentes y estilos propios del modelo. */
+  className: string;
+  columnClassName?: string;
+};
+
+type Localized = Record<InvitationLocale, string>;
+
+export type Palette = {
+  key: string;
+  name: Localized;
+  colors: {
+    /** Fondo de la página. */
+    paper: string;
+    /** Texto. Necesita buen contraste sobre `paper` y sobre `soft`. */
+    ink: string;
+    /** Bloques y botones destacados. */
+    accent: string;
+    /** Texto sobre `accent`. */
+    onAccent: string;
+    /** Tarjetas y bloques suaves. */
+    soft: string;
+    /** Líneas y detalles. */
+    line: string;
+    /** Segundo color de adorno, legible sobre `accent`. */
+    metal: string;
+  };
+};
+
+/** Lo que se muestra en el catálogo. No carga el diseño. */
+export type TemplateManifest = {
+  key: string;
+  name: string;
+  description: Localized;
+  /** La primera es la predeterminada. */
+  palettes: [Palette, ...Palette[]];
+};

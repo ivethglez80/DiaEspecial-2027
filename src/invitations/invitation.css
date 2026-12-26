@@ -1,0 +1,94 @@
+/* Estilos comunes a todos los modelos. Cada paleta define las variables
+   --inv-*; cada modelo, sus fuentes (--inv-display y --inv-body). */
+.inv {
+  --inv-pad: 9cqw;
+  --inv-title-size: 2rem;
+  color-scheme: light;
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--inv-paper);
+  color: var(--inv-ink);
+  font-family: var(--inv-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.inv-column {
+  position: relative;
+  container-type: inline-size;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.inv-section {
+  position: relative;
+  padding: 3.5rem var(--inv-pad);
+}
+.inv-title {
+  font-family: var(--inv-display);
+  font-size: var(--inv-title-size);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.inv-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--inv-radius, 0.5rem);
+  background: var(--inv-accent);
+  color: var(--inv-on-accent);
+  text-align: center;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.inv-button[data-variant="quiet"] {
+  background: transparent;
+  color: var(--inv-ink);
+  box-shadow: inset 0 0 0 1px var(--inv-line);
+}
+.inv-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: var(--inv-justify, start);
+}
+.inv :focus-visible {
+  outline: 2px solid var(--inv-ink);
+  outline-offset: 3px;
+}
+
+/* Dibujos de una sola tinta: la imagen es la máscara y el color lo pone la
+   paleta, así el mismo archivo sirve para todas. */
+.inv-drawing {
+  background-color: currentColor;
+  mask: var(--drawing) center / contain no-repeat;
+}
+
+/* Sobre: tapa la página hasta que se abre. */
+.inv-envelope {
+  position: fixed;
+  /* Unos píxeles de más: con medidas decimales se asomaba la página. */
+  inset: 0 0 -4px;
+  z-index: 40;
+  overflow: hidden;
+}
+html:has(.inv-envelope[data-state="closed"]) {
+  overflow: hidden;
+}
+.inv-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--inv-paper);
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.inv-envelope[data-state="opening"] .inv-cover {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .inv *,
+  .inv-envelope * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

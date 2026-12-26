@@ -79,5 +79,60 @@
     "title": "Algo no salió bien",
     "message": "No pudimos cargar esta página. Probá de nuevo en un momento.",
     "retry": "Probar de nuevo"
+  },
+  "Invitation": {
+    "heroIntro": "Te invitamos a nuestra boda",
+    "dateTitle": "El gran día",
+    "calendarTitle": "Guardá la fecha en tu calendario",
+    "calendarEvent": "Boda de {one} y {two}",
+    "calendarFile": "Otro calendario",
+    "venueTitle": "Dónde",
+    "venueMap": "Cómo llegar",
+    "scheduleTitle": "El programa",
+    "dressCodeTitle": "Cómo vestirse",
+    "dressCodeColors": "Colores sugeridos",
+    "galleryTitle": "Nuestras fotos",
+    "closing": "¡Te esperamos!",
+    "open": "Tocá para abrir",
+    "openLabel": "Abrir la invitación de {one} y {two}",
+    "musicPlay": "Reproducir música: {title}",
+    "musicPause": "Pausar la música",
+    "countdown": {
+      "title": "Cuánto falta",
+      "arrived": "¡Llegó el día!",
+      "days": "{count, plural, one {día} other {días}}",
+      "hours": "{count, plural, one {hora} other {horas}}",
+      "minutes": "{count, plural, one {minuto} other {minutos}}",
+      "seconds": "{count, plural, one {segundo} other {segundos}}"
+    },
+    "bank": {
+      "title": "Regalos",
+      "holder": "Titular",
+      "bank": "Banco",
+      "alias": "Alias",
+      "account": "Cuenta",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    }
+  },
+  "Demo": {
+    "title": "Probá los modelos",
+    "intro": "Cambiá lo que quieras y mirá la invitación en el momento. Los datos son de ejemplo.",
+    "template": "Modelo",
+    "palette": "Colores",
+    "language": "Idioma de la invitación",
+    "features": "Funcionalidades",
+    "preview": "Vista previa de la invitación",
+    "fullScreen": "Abrir en pantalla completa",
+    "feature": {
+      "envelope": "Sobre para abrir",
+      "music": "Música",
+      "countdown": "Cuenta regresiva",
+      "calendar": "Agregar al calendario",
+      "schedule": "Programa",
+      "dressCode": "Cómo vestirse",
+      "gallery": "Galería de fotos",
+      "bank": "Datos para regalos"
+    }
   }
 }

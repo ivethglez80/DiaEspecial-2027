@@ -79,5 +79,60 @@
     "title": "Algo deu errado",
     "message": "Não conseguimos carregar esta página. Tente de novo em instantes.",
     "retry": "Tentar de novo"
+  },
+  "Invitation": {
+    "heroIntro": "Convidamos você para o nosso casamento",
+    "dateTitle": "O grande dia",
+    "calendarTitle": "Salve a data no seu calendário",
+    "calendarEvent": "Casamento de {one} e {two}",
+    "calendarFile": "Outro calendário",
+    "venueTitle": "Onde",
+    "venueMap": "Como chegar",
+    "scheduleTitle": "A programação",
+    "dressCodeTitle": "Traje",
+    "dressCodeColors": "Cores sugeridas",
+    "galleryTitle": "Nossas fotos",
+    "closing": "Esperamos você!",
+    "open": "Toque para abrir",
+    "openLabel": "Abrir o convite de {one} e {two}",
+    "musicPlay": "Tocar música: {title}",
+    "musicPause": "Pausar a música",
+    "countdown": {
+      "title": "Quanto falta",
+      "arrived": "Chegou o dia!",
+      "days": "{count, plural, one {dia} other {dias}}",
+      "hours": "{count, plural, one {hora} other {horas}}",
+      "minutes": "{count, plural, one {minuto} other {minutos}}",
+      "seconds": "{count, plural, one {segundo} other {segundos}}"
+    },
+    "bank": {
+      "title": "Presentes",
+      "holder": "Titular",
+      "bank": "Banco",
+      "alias": "Alias",
+      "account": "Conta",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    }
+  },
+  "Demo": {
+    "title": "Experimente os modelos",
+    "intro": "Mude o que quiser e veja o convite na hora. Os dados são de exemplo.",
+    "template": "Modelo",
+    "palette": "Cores",
+    "language": "Idioma do convite",
+    "features": "Recursos",
+    "preview": "Prévia do convite",
+    "fullScreen": "Abrir em tela cheia",
+    "feature": {
+      "envelope": "Envelope para abrir",
+      "music": "Música",
+      "countdown": "Contagem regressiva",
+      "calendar": "Adicionar ao calendário",
+      "schedule": "Programação",
+      "dressCode": "Traje",
+      "gallery": "Galeria de fotos",
+      "bank": "Dados para presentes"
+    }
   }
 }

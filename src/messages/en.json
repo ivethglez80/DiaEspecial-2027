@@ -79,5 +79,60 @@
     "title": "Something went wrong",
     "message": "We couldn’t load this page. Try again in a moment.",
     "retry": "Try again"
+  },
+  "Invitation": {
+    "heroIntro": "You are invited to our wedding",
+    "dateTitle": "The big day",
+    "calendarTitle": "Save the date in your calendar",
+    "calendarEvent": "{one} and {two}’s wedding",
+    "calendarFile": "Another calendar",
+    "venueTitle": "Where",
+    "venueMap": "Get directions",
+    "scheduleTitle": "Our evening",
+    "dressCodeTitle": "Dress code",
+    "dressCodeColors": "Suggested colors",
+    "galleryTitle": "Our photos",
+    "closing": "We can’t wait to see you!",
+    "open": "Tap to open",
+    "openLabel": "Open {one} and {two}’s invitation",
+    "musicPlay": "Play music: {title}",
+    "musicPause": "Pause music",
+    "countdown": {
+      "title": "Counting down",
+      "arrived": "The day is here!",
+      "days": "{count, plural, one {day} other {days}}",
+      "hours": "{count, plural, one {hour} other {hours}}",
+      "minutes": "{count, plural, one {minute} other {minutes}}",
+      "seconds": "{count, plural, one {second} other {seconds}}"
+    },
+    "bank": {
+      "title": "Gifts",
+      "holder": "Account holder",
+      "bank": "Bank",
+      "alias": "Alias",
+      "account": "Account",
+      "copy": "Copy",
+      "copied": "Copied"
+    }
+  },
+  "Demo": {
+    "title": "Try the designs",
+    "intro": "Change anything and see the invitation right away. The details are examples.",
+    "template": "Design",
+    "palette": "Colors",
+    "language": "Invitation language",
+    "features": "Features",
+    "preview": "Invitation preview",
+    "fullScreen": "Open full screen",
+    "feature": {
+      "envelope": "Envelope to open",
+      "music": "Music",
+      "countdown": "Countdown",
+      "calendar": "Add to calendar",
+      "schedule": "Schedule",
+      "dressCode": "Dress code",
+      "gallery": "Photo gallery",
+      "bank": "Gift details"
+    }
   }
 }

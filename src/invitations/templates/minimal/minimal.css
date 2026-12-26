@@ -1,0 +1,75 @@
+.mn {
+  --inv-display: var(--font-familjen), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --inv-body: var(--inv-display);
+  --inv-radius: 999px;
+  --inv-title-size: 1.75rem;
+  --inv-pad: 7cqw;
+}
+.mn .inv-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Los dos círculos. En la portada y en el sobre quedan en el mismo lugar, así
+   al abrirse no hay salto. */
+.mn-stage {
+  position: relative;
+  height: 142cqw;
+}
+.mn-disc {
+  position: absolute;
+  width: 80cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  transition: transform 1s cubic-bezier(0.6, 0, 0.15, 1);
+}
+.mn-disc[data-disc="one"] {
+  top: 6cqw;
+  left: -5cqw;
+  background: var(--inv-soft);
+}
+.mn-disc[data-disc="two"] {
+  top: 56cqw;
+  right: -5cqw;
+  background: var(--inv-metal);
+}
+.mn-name {
+  position: absolute;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.mn-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--inv-paper);
+  transition: opacity 0.35s ease-out 1s;
+}
+.mn-cover-column {
+  container-type: inline-size;
+  width: min(100%, 480px);
+  height: 100%;
+  margin-inline: auto;
+}
+.mn-cover-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: opacity 0.25s;
+}
+.inv-envelope[data-state="closed"] .mn-disc[data-disc="one"] {
+  transform: translate(-28cqw, -38cqw);
+}
+.inv-envelope[data-state="closed"] .mn-disc[data-disc="two"] {
+  transform: translate(28cqw, max(38cqw, 100dvh - 100cqw));
+}
+.inv-envelope[data-state="opening"] .mn-cover,
+.inv-envelope[data-state="opening"] .mn-cover-text {
+  opacity: 0;
+}

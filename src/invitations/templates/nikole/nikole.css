@@ -1,0 +1,76 @@
+.nk {
+  --inv-display: var(--font-parisienne), "Kaiti SC", STKaiti, KaiTi, "Songti SC", "Noto Serif SC", SimSun, cursive;
+  --inv-body: var(--font-cormorant), "Songti SC", "Noto Serif SC", SimSun, serif;
+  --inv-title-size: 2.6rem;
+  --inv-justify: center;
+  text-align: center;
+  font-size: 1.3125rem;
+  font-weight: 500;
+}
+.nk,
+.nk-paper {
+  background-image: url("/templates/nikole/paper.webp");
+  background-size: 480px;
+  background-blend-mode: multiply;
+}
+.nk-paper {
+  background-color: var(--inv-soft);
+  box-shadow: 0 1.25rem 2.5rem -1rem rgb(40 20 20 / 0.45);
+}
+
+/* Sobre */
+.nk-flap {
+  position: absolute;
+  inset-inline: 0;
+  height: 112%;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 0 10px rgb(60 40 40 / 0.35));
+  transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1) 0.35s;
+}
+.nk-flap[data-side="bottom"] {
+  bottom: 0;
+  background-image: url("/templates/nikole/flap-bottom.webp");
+}
+.nk-flap[data-side="top"] {
+  top: 0;
+  background-image: url("/templates/nikole/flap-top.webp");
+}
+.nk-envelope-text {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50%;
+  display: grid;
+  place-content: center;
+  container-type: inline-size;
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+.nk-seal {
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  width: 8.5rem;
+  translate: -50% -50%;
+  filter: drop-shadow(0 6px 8px rgb(40 20 0 / 0.4));
+  transition:
+    scale 0.45s ease-in,
+    opacity 0.45s ease-in;
+}
+.nk-hint {
+  position: absolute;
+  inset: auto 1rem 12%;
+  transition: opacity 0.3s;
+}
+.inv-envelope[data-state="opening"] .nk-flap[data-side="top"] {
+  transform: translateY(-100%);
+}
+.inv-envelope[data-state="opening"] .nk-flap[data-side="bottom"] {
+  transform: translateY(100%);
+}
+.inv-envelope[data-state="opening"] .nk-seal {
+  scale: 1.25;
+  opacity: 0;
+}
+.inv-envelope[data-state="opening"] .nk-hint {
+  opacity: 0;
+}

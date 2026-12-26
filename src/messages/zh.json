@@ -79,5 +79,60 @@
     "title": "出了点问题",
     "message": "无法加载此页面，请稍后再试。",
     "retry": "重试"
+  },
+  "Invitation": {
+    "heroIntro": "诚邀您参加我们的婚礼",
+    "dateTitle": "大喜之日",
+    "calendarTitle": "将日期添加到日历",
+    "calendarEvent": "{one}与{two}的婚礼",
+    "calendarFile": "其他日历",
+    "venueTitle": "婚礼地点",
+    "venueMap": "查看路线",
+    "scheduleTitle": "婚礼流程",
+    "dressCodeTitle": "着装建议",
+    "dressCodeColors": "建议颜色",
+    "galleryTitle": "我们的照片",
+    "closing": "期待您的到来！",
+    "open": "点击打开",
+    "openLabel": "打开{one}与{two}的请柬",
+    "musicPlay": "播放音乐：{title}",
+    "musicPause": "暂停音乐",
+    "countdown": {
+      "title": "倒计时",
+      "arrived": "大喜之日到了！",
+      "days": "天",
+      "hours": "小时",
+      "minutes": "分钟",
+      "seconds": "秒"
+    },
+    "bank": {
+      "title": "礼金",
+      "holder": "户名",
+      "bank": "银行",
+      "alias": "别名",
+      "account": "账号",
+      "copy": "复制",
+      "copied": "已复制"
+    }
+  },
+  "Demo": {
+    "title": "体验请柬模板",
+    "intro": "随意更改，即时查看效果。内容均为示例。",
+    "template": "模板",
+    "palette": "颜色",
+    "language": "请柬语言",
+    "features": "功能",
+    "preview": "请柬预览",
+    "fullScreen": "全屏打开",
+    "feature": {
+      "envelope": "信封开启动画",
+      "music": "音乐",
+      "countdown": "倒计时",
+      "calendar": "添加到日历",
+      "schedule": "婚礼流程",
+      "dressCode": "着装建议",
+      "gallery": "照片集",
+      "bank": "礼金信息"
+    }
   }
 }

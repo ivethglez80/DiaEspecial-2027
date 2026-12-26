@@ -63,3 +63,19 @@ En componentes `async`, usar `await getTranslations("Home")` de `next-intl/serve
 | `npm run build` | Compila para producción |
 | `npm run lint` | Revisa el código |
 | `npm run check:i18n` | Avisa si falta algún texto en un idioma |
+
+## Invitaciones
+
+Modelo + funcionalidades + datos = invitación. Se prueban en `/es/demo`.
+
+- `src/contract`: qué datos tiene cada funcionalidad. Es una copia: el original
+  está en el back. Se actualiza con `npm run sync:contract`.
+- `src/invitations/base`: versión sencilla de cada sección.
+- `src/invitations/templates`: los modelos. Cada uno define solo las secciones
+  con diseño propio; el resto sale de `base`.
+
+**Sumar un modelo:** crear su carpeta con `manifest.ts` (nombre y colores) e
+`index.tsx` (orden y secciones), y agregarlo en `templates/index.ts`.
+
+**Sumar una funcionalidad:** agregarla al contrato del back, correr
+`npm run sync:contract` y crear su sección en `base`. TypeScript avisa qué falta.
