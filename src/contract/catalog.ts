@@ -84,10 +84,13 @@ export type Plan = PlanInput & { id: string };
 
 const httpsUrl = z.url({ protocol: /^https$/ }).max(500);
 
+/** Un logo ya subido: nunca un archivo de otro sitio. */
+const logoUrl = z.string().regex(/^\/api\/files\/[\w-]+\.(jpg|png|webp)$/);
+
 export const sponsorInputSchema = z
   .object({
     name: z.string().trim().min(1).max(80),
-    logoUrl: httpsUrl,
+    logoUrl,
     linkUrl: httpsUrl.nullable(),
     /** Días completos, "2027-03-01". Vacío: sin límite. */
     startsOn: z.iso.date().nullable(),

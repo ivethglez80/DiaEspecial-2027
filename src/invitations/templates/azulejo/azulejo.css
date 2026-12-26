@@ -1,0 +1,106 @@
+.az {
+  --inv-display: var(--font-young), "Songti SC", "Noto Serif SC", SimSun, serif;
+  --inv-body: var(--font-karla), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --inv-title-size: 1.9rem;
+  --inv-radius: 0.25rem;
+  --inv-justify: center;
+  text-align: center;
+}
+
+/* Colores de la cerámica */
+.az-glaze { fill: var(--inv-paper); }
+.az-blue { fill: var(--inv-accent); }
+.az-sun { fill: var(--inv-metal); }
+.az-pale { fill: var(--inv-soft); }
+.az-grout {
+  fill: none;
+  stroke: var(--inv-line);
+  stroke-width: 1.2;
+}
+
+/* Las dos hojas arrancan en el centro: el dibujo coincide en cualquier ancho. */
+.az-door {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  transition: translate 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.35s;
+}
+.az-door[data-side="left"] {
+  left: 0;
+  scale: -1 1;
+}
+.az-door[data-side="right"] {
+  right: 0;
+}
+.az-plaque {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(17rem, 78vw);
+  container-type: inline-size;
+  padding: 4.5rem 1.25rem 2.25rem;
+  translate: -50% -50%;
+  border-radius: 999px 999px 0 0;
+  background: var(--inv-paper);
+  box-shadow:
+    0 0 0 0.4rem var(--inv-metal),
+    0 0 0 0.65rem var(--inv-accent);
+  text-align: center;
+  transition: opacity 0.35s;
+}
+.inv-envelope[data-state="opening"] .az-plaque {
+  opacity: 0;
+}
+.inv-envelope[data-state="opening"] .az-door[data-side="left"] {
+  translate: -101%;
+}
+.inv-envelope[data-state="opening"] .az-door[data-side="right"] {
+  translate: 101%;
+}
+
+.az-wall {
+  position: relative;
+  height: 160cqw;
+  overflow: hidden;
+}
+.az-arch {
+  position: absolute;
+  inset: 20cqw 12cqw 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5cqw;
+  padding: 24cqw 5cqw 8cqw;
+  border-radius: 38cqw 38cqw 0 0;
+  background: var(--inv-paper);
+  box-shadow:
+    0 0 0 1.8cqw var(--inv-metal),
+    0 0 0 3cqw var(--inv-accent);
+}
+.az-names {
+  font-family: var(--inv-display);
+  line-height: 1.15;
+}
+.az-block {
+  background: var(--inv-accent);
+  color: var(--inv-on-accent);
+}
+.az-digit {
+  display: grid;
+  width: 27cqw;
+  aspect-ratio: 4 / 5;
+  place-content: center;
+  border: 1.4cqw solid var(--inv-accent);
+  outline: 0.7cqw solid var(--inv-metal);
+  outline-offset: -3.4cqw;
+  color: var(--inv-accent);
+  font-family: var(--inv-display);
+  font-size: 17cqw;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+/* Las fotos también van en arco. */
+.az img[class*="aspect-"] {
+  border-radius: 50cqw 50cqw 0 0;
+}

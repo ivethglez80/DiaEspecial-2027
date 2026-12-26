@@ -148,7 +148,8 @@
       "sponsors": "Sponsors",
       "orders": "Pedidos",
       "settings": "Ajustes",
-      "emails": "Emails"
+      "emails": "Emails",
+      "metrics": "Métricas"
     },
     "plans": {
       "title": "Planes",
@@ -244,9 +245,8 @@
       "until": "Hasta el {to}",
       "always": "Sin fecha límite",
       "name": "Nombre",
-      "logo": "Dirección del logo",
-      "logoHint": "Pegá la dirección de la imagen. Tiene que empezar con https://.",
-      "logoMissing": "No se encuentra la imagen",
+      "logo": "Logo",
+      "logoHint": "PNG, JPG o WebP. Se muestra sobre fondo blanco.",
       "link": "Sitio web (opcional)",
       "startsOn": "Desde (opcional)",
       "endsOn": "Hasta (opcional)",
@@ -255,10 +255,14 @@
       "save": "Guardar sponsor",
       "errors": {
         "name": "Escribí el nombre.",
-        "logoUrl": "Pegá una dirección que empiece con https://.",
+        "logoUrl": "Subí el logo.",
         "linkUrl": "La dirección tiene que empezar con https://.",
         "endsOn": "La fecha final tiene que ser igual o posterior a la inicial."
-      }
+      },
+      "logoAdd": "Subir logo",
+      "logoChange": "Cambiar logo",
+      "logoUploading": "Subiendo…",
+      "logoFailed": "No se pudo subir. Probá con otra imagen."
     },
     "pendingOrders": "{count, plural, =0 {Ningún pedido para revisar} one {# pedido para revisar} other {# pedidos para revisar}}",
     "orders": {
@@ -334,6 +338,38 @@
       "reminderHint": "Les llega a quienes confirmaron, a las 10 de la mañana del lugar de la boda.",
       "reminderError": "Escribí un número entre 1 y 30.",
       "reminderSave": "Guardar días"
+    },
+    "metrics": {
+      "title": "Métricas",
+      "months": "Ingresos de los últimos doce meses",
+      "month": "Mes",
+      "income": "Ingresos",
+      "period": "Período",
+      "lastDays": "Últimos {days} días",
+      "previous": "{price} en el período anterior",
+      "salesLabel": "Ventas",
+      "salesHint": "Incluye las subidas de plan.",
+      "average": "Promedio por venta",
+      "sales": "{count, plural, one {# venta} other {# ventas}}",
+      "funnel": {
+        "title": "De la visita a la compra",
+        "visits": "Visitas a la página de inicio",
+        "clients": "Cuentas nuevas",
+        "drafts": "Invitaciones empezadas",
+        "paid": "Invitaciones pagadas"
+      },
+      "ofPrevious": "{percent} del paso anterior",
+      "plans": "Planes vendidos",
+      "templates": "Modelos elegidos al pagar",
+      "methods": "Medios de pago",
+      "method": {
+        "transfer": "Transferencia",
+        "mercadopago": "Mercado Pago"
+      },
+      "sponsors": "Clics en sponsors",
+      "noSales": "Todavía no hay ventas en este período.",
+      "noSponsors": "No hay sponsors cargados.",
+      "privacy": "Los ingresos son lo cobrado, sin lo devuelto. Las visitas son aproximadas: se cuentan sin cookies ni datos de las personas, y las tuyas no suman."
     }
   },
   "Error": {

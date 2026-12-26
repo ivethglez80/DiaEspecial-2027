@@ -90,7 +90,8 @@ canciones y firmas) en `base/guest-sections.tsx`. Lo que carga la pareja para
 ellas, en `/panel/[id]/regalos`, `/quiz`, `/mensajes` y `/traduccion`.
 
 Cada modelo necesita su captura en `public/templates/<clave>/cover.webp`, de
-780 × 1400: es la que usa la página de inicio.
+780 × 1400: es la que usa la página de inicio. Los de fondo oscuro, como
+`constelacion`, también cambian `color-scheme` y `--inv-error` en su CSS.
 
 **Sumar una funcionalidad:** agregarla al contrato del back, correr
 `npm run sync:contract` y crear su sección en `base`. TypeScript avisa qué falta.

@@ -148,7 +148,8 @@
       "sponsors": "Patrocinadores",
       "orders": "Pedidos",
       "settings": "Ajustes",
-      "emails": "Emails"
+      "emails": "Emails",
+      "metrics": "Métricas"
     },
     "plans": {
       "title": "Planos",
@@ -244,9 +245,8 @@
       "until": "Até {to}",
       "always": "Sem data limite",
       "name": "Nome",
-      "logo": "Endereço do logo",
-      "logoHint": "Cole o endereço da imagem. Precisa começar com https://.",
-      "logoMissing": "A imagem não foi encontrada",
+      "logo": "Logo",
+      "logoHint": "PNG, JPG ou WebP. Aparece sobre fundo branco.",
       "link": "Site (opcional)",
       "startsOn": "De (opcional)",
       "endsOn": "Até (opcional)",
@@ -255,10 +255,14 @@
       "save": "Salvar patrocinador",
       "errors": {
         "name": "Escreva o nome.",
-        "logoUrl": "Cole um endereço que comece com https://.",
+        "logoUrl": "Envie o logo.",
         "linkUrl": "O endereço precisa começar com https://.",
         "endsOn": "A data final precisa ser igual ou posterior à inicial."
-      }
+      },
+      "logoAdd": "Enviar logo",
+      "logoChange": "Trocar logo",
+      "logoUploading": "Enviando…",
+      "logoFailed": "Não foi possível enviar. Tente outra imagem."
     },
     "pendingOrders": "{count, plural, =0 {Nenhum pedido para revisar} one {# pedido para revisar} other {# pedidos para revisar}}",
     "orders": {
@@ -334,6 +338,38 @@
       "reminderHint": "Chega a quem confirmou, às 10h no horário do local do casamento.",
       "reminderError": "Digite um número entre 1 e 30.",
       "reminderSave": "Salvar dias"
+    },
+    "metrics": {
+      "title": "Métricas",
+      "months": "Receita dos últimos doze meses",
+      "month": "Mês",
+      "income": "Receita",
+      "period": "Período",
+      "lastDays": "Últimos {days} dias",
+      "previous": "{price} no período anterior",
+      "salesLabel": "Vendas",
+      "salesHint": "Inclui as mudanças para um plano maior.",
+      "average": "Média por venda",
+      "sales": "{count, plural, one {# venda} other {# vendas}}",
+      "funnel": {
+        "title": "Da visita à compra",
+        "visits": "Visitas à página inicial",
+        "clients": "Contas novas",
+        "drafts": "Convites iniciados",
+        "paid": "Convites pagos"
+      },
+      "ofPrevious": "{percent} da etapa anterior",
+      "plans": "Planos vendidos",
+      "templates": "Modelos escolhidos ao pagar",
+      "methods": "Meios de pagamento",
+      "method": {
+        "transfer": "Transferência",
+        "mercadopago": "Mercado Pago"
+      },
+      "sponsors": "Cliques em patrocinadores",
+      "noSales": "Ainda não há vendas neste período.",
+      "noSponsors": "Não há patrocinadores cadastrados.",
+      "privacy": "A receita é o que foi recebido, sem os reembolsos. As visitas são aproximadas: são contadas sem cookies nem dados pessoais, e as suas não contam."
     }
   },
   "Error": {

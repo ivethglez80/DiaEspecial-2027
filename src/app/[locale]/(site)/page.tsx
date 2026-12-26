@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/home/hero";
 import { PlanTable } from "@/components/home/plan-table";
 import { TemplateGallery } from "@/components/home/template-gallery";
+import { SponsorLink, VisitCounter } from "@/components/home/visit";
 import type { Catalog } from "@/contract/catalog";
 import type { Locale } from "@/i18n/routing";
 import { findManifest } from "@/invitations/templates";
@@ -26,6 +27,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <main className="flex-1 pb-20">
+      <VisitCounter />
       <Hero template={templates[0]} locale={locale} />
 
       <section className={`${column} pt-20`}>
@@ -80,14 +82,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <h2 className="text-2xl font-semibold">{t("sponsors")}</h2>
           <ul className="mt-6 flex flex-wrap items-center gap-x-10 gap-y-6">
             {catalog.sponsors.map(({ id, name, logoUrl, linkUrl }) => {
-              // eslint-disable-next-line @next/next/no-img-element -- la dirección la carga el superadmin
+              // eslint-disable-next-line @next/next/no-img-element -- es chico y ya viene achicado
               const logo = <img src={logoUrl} alt={name} loading="lazy" className="h-14 w-auto max-w-44 rounded-md bg-white object-contain p-2" />;
               return (
                 <li key={id}>
                   {linkUrl ? (
-                    <a href={linkUrl} target="_blank" rel="noopener sponsored">
+                    <SponsorLink id={id} href={linkUrl}>
                       {logo}
-                    </a>
+                    </SponsorLink>
                   ) : (
                     logo
                   )}

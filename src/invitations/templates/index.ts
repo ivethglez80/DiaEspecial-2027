@@ -1,4 +1,6 @@
 import type { Template, TemplateManifest } from "../types";
+import { manifest as azulejo } from "./azulejo/manifest";
+import { manifest as constelacion } from "./constelacion/manifest";
 import { manifest as minimal } from "./minimal/manifest";
 import { manifest as nikole } from "./nikole/manifest";
 
@@ -9,11 +11,15 @@ import { manifest as nikole } from "./nikole/manifest";
 export const manifests: [TemplateManifest, ...TemplateManifest[]] = [
   nikole,
   minimal,
+  azulejo,
+  constelacion,
 ];
 
 const loaders: Record<string, () => Promise<{ template: Template }>> = {
   nikole: () => import("./nikole"),
   minimal: () => import("./minimal"),
+  azulejo: () => import("./azulejo"),
+  constelacion: () => import("./constelacion"),
 };
 
 export const findManifest = (key: string) =>

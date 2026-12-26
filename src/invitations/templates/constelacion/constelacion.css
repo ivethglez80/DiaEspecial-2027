@@ -1,0 +1,88 @@
+.co {
+  --inv-display: var(--font-marcellus), "Songti SC", "Noto Serif SC", SimSun, serif;
+  --inv-body: var(--font-alegreya), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --inv-title-size: 2rem;
+  --inv-radius: 999px;
+  --inv-pad: 8cqw;
+  --inv-error: #ffb4a6;
+  color-scheme: dark;
+  font-size: 1.25rem;
+}
+/* Dos cielos de distinto ancho: juntos no se nota que se repiten. */
+.co,
+.co-cover {
+  --star: color-mix(in srgb, var(--inv-ink) 50%, transparent);
+  --far: color-mix(in srgb, var(--inv-line) 55%, transparent);
+  background-color: var(--inv-paper);
+  background-image:
+    radial-gradient(circle at 18% 22%, var(--star) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 71% 64%, var(--star) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 42% 88%, var(--far) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 88% 12%, var(--far) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 30% 51%, var(--far) 0.7px, transparent 1.3px);
+  background-size: 173px 211px, 229px 181px, 137px 263px, 191px 157px, 251px 233px;
+}
+.co .inv-field {
+  background: color-mix(in srgb, var(--inv-soft) 70%, transparent);
+}
+.co [role="img"] > span {
+  border-color: rgb(255 255 255 / 0.45);
+}
+
+.co-lines path {
+  fill: none;
+  stroke: var(--inv-line);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.co-stars {
+  fill: var(--inv-accent);
+}
+.co-stage {
+  position: relative;
+  height: 150cqw;
+}
+.co-name {
+  position: absolute;
+  font-family: var(--inv-display);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.co-big {
+  font-family: var(--inv-display);
+  font-size: min(10cqw, 2.9rem);
+  line-height: 1.15;
+}
+
+/* Cerrado se ven solo las estrellas; al abrir se dibuja la constelación y
+   recién después se ve la página, que tiene lo mismo en el mismo lugar. */
+.co-cover {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease-out 1.6s;
+}
+.co-cover-column {
+  container-type: inline-size;
+  width: min(100%, 480px);
+  height: 100%;
+  margin-inline: auto;
+}
+.co-cover .co-stage .co-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: none;
+  stroke-width: 0.35;
+  transition: stroke-dashoffset 1.4s ease-in-out;
+}
+.co-open {
+  position: absolute;
+  inset: auto 0 max(1.25rem, 5dvh);
+  text-align: center;
+  transition: opacity 0.25s;
+}
+.inv-envelope[data-state="opening"] .co-stage .co-draw {
+  stroke-dashoffset: 0;
+}
+.inv-envelope[data-state="opening"] :is(.co-cover, .co-open) {
+  opacity: 0;
+}

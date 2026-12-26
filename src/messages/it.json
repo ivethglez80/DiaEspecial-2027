@@ -148,7 +148,8 @@
       "sponsors": "Sponsor",
       "orders": "Ordini",
       "settings": "Impostazioni",
-      "emails": "Email"
+      "emails": "Email",
+      "metrics": "Metriche"
     },
     "plans": {
       "title": "Piani",
@@ -244,9 +245,8 @@
       "until": "Fino al {to}",
       "always": "Senza scadenza",
       "name": "Nome",
-      "logo": "Indirizzo del logo",
-      "logoHint": "Incolla l’indirizzo dell’immagine. Deve iniziare con https://.",
-      "logoMissing": "L’immagine non si trova",
+      "logo": "Logo",
+      "logoHint": "PNG, JPG o WebP. Si mostra su sfondo bianco.",
       "link": "Sito web (facoltativo)",
       "startsOn": "Dal (facoltativo)",
       "endsOn": "Al (facoltativo)",
@@ -255,10 +255,14 @@
       "save": "Salva sponsor",
       "errors": {
         "name": "Scrivi il nome.",
-        "logoUrl": "Incolla un indirizzo che inizi con https://.",
+        "logoUrl": "Carica il logo.",
         "linkUrl": "L’indirizzo deve iniziare con https://.",
         "endsOn": "La data finale deve essere uguale o successiva a quella iniziale."
-      }
+      },
+      "logoAdd": "Carica logo",
+      "logoChange": "Cambia logo",
+      "logoUploading": "Caricamento…",
+      "logoFailed": "Non è stato possibile caricarlo. Prova con un’altra immagine."
     },
     "pendingOrders": "{count, plural, =0 {Nessun ordine da controllare} one {# ordine da controllare} other {# ordini da controllare}}",
     "orders": {
@@ -334,6 +338,38 @@
       "reminderHint": "Arriva a chi ha confermato, alle 10 del mattino nel luogo del matrimonio.",
       "reminderError": "Scrivi un numero tra 1 e 30.",
       "reminderSave": "Salva giorni"
+    },
+    "metrics": {
+      "title": "Metriche",
+      "months": "Entrate degli ultimi dodici mesi",
+      "month": "Mese",
+      "income": "Entrate",
+      "period": "Periodo",
+      "lastDays": "Ultimi {days} giorni",
+      "previous": "{price} nel periodo precedente",
+      "salesLabel": "Vendite",
+      "salesHint": "Comprende i passaggi a un piano superiore.",
+      "average": "Media per vendita",
+      "sales": "{count, plural, one {# vendita} other {# vendite}}",
+      "funnel": {
+        "title": "Dalla visita all’acquisto",
+        "visits": "Visite alla pagina iniziale",
+        "clients": "Nuovi account",
+        "drafts": "Inviti iniziati",
+        "paid": "Inviti pagati"
+      },
+      "ofPrevious": "{percent} del passo precedente",
+      "plans": "Piani venduti",
+      "templates": "Modelli scelti al pagamento",
+      "methods": "Metodi di pagamento",
+      "method": {
+        "transfer": "Bonifico",
+        "mercadopago": "Mercado Pago"
+      },
+      "sponsors": "Clic sugli sponsor",
+      "noSales": "Ancora nessuna vendita in questo periodo.",
+      "noSponsors": "Non ci sono sponsor.",
+      "privacy": "Le entrate sono quanto incassato, senza i rimborsi. Le visite sono approssimative: si contano senza cookie né dati personali, e le tue non contano."
     }
   },
   "Error": {

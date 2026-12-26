@@ -148,7 +148,8 @@
       "sponsors": "Sponsors",
       "orders": "Orders",
       "settings": "Settings",
-      "emails": "Emails"
+      "emails": "Emails",
+      "metrics": "Metrics"
     },
     "plans": {
       "title": "Plans",
@@ -244,9 +245,8 @@
       "until": "Until {to}",
       "always": "No end date",
       "name": "Name",
-      "logo": "Logo address",
-      "logoHint": "Paste the image address. It must start with https://.",
-      "logoMissing": "The image can’t be found",
+      "logo": "Logo",
+      "logoHint": "PNG, JPG or WebP. It’s shown on a white background.",
       "link": "Website (optional)",
       "startsOn": "From (optional)",
       "endsOn": "Until (optional)",
@@ -255,10 +255,14 @@
       "save": "Save sponsor",
       "errors": {
         "name": "Enter the name.",
-        "logoUrl": "Paste an address that starts with https://.",
+        "logoUrl": "Upload the logo.",
         "linkUrl": "The address must start with https://.",
         "endsOn": "The end date must be the same as or later than the start date."
-      }
+      },
+      "logoAdd": "Upload logo",
+      "logoChange": "Change logo",
+      "logoUploading": "Uploading…",
+      "logoFailed": "It couldn’t be uploaded. Try another image."
     },
     "pendingOrders": "{count, plural, =0 {No orders to review} one {# order to review} other {# orders to review}}",
     "orders": {
@@ -334,6 +338,38 @@
       "reminderHint": "Goes to guests who confirmed, at 10 am in the wedding’s time zone.",
       "reminderError": "Enter a number from 1 to 30.",
       "reminderSave": "Save days"
+    },
+    "metrics": {
+      "title": "Metrics",
+      "months": "Income over the last twelve months",
+      "month": "Month",
+      "income": "Income",
+      "period": "Period",
+      "lastDays": "Last {days} days",
+      "previous": "{price} in the previous period",
+      "salesLabel": "Sales",
+      "salesHint": "Includes plan upgrades.",
+      "average": "Average per sale",
+      "sales": "{count, plural, one {# sale} other {# sales}}",
+      "funnel": {
+        "title": "From visit to purchase",
+        "visits": "Home page visits",
+        "clients": "New accounts",
+        "drafts": "Invitations started",
+        "paid": "Invitations paid"
+      },
+      "ofPrevious": "{percent} of the previous step",
+      "plans": "Plans sold",
+      "templates": "Designs chosen when paying",
+      "methods": "Payment methods",
+      "method": {
+        "transfer": "Bank transfer",
+        "mercadopago": "Mercado Pago"
+      },
+      "sponsors": "Sponsor clicks",
+      "noSales": "No sales in this period yet.",
+      "noSponsors": "There are no sponsors.",
+      "privacy": "Income is what was collected, minus refunds. Visits are approximate: they’re counted without cookies or personal data, and yours don’t count."
     }
   },
   "Error": {

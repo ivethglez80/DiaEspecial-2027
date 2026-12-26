@@ -26,7 +26,7 @@ export function SponsorList({ sponsors, visible }: { sponsors: Sponsor[]; visibl
       <ul className="divide-y divide-border border-y border-border">
         {sponsors.map((sponsor, index) => (
           <li key={sponsor.id} className="flex flex-wrap items-center gap-4 py-4">
-            <SponsorLogo url={sponsor.logoUrl} name="" />
+            <SponsorLogo url={sponsor.logoUrl} />
             <div className="min-w-0 flex-1 basis-48">
               <p className="flex flex-wrap items-center gap-2">
                 <Link href={`/admin/sponsors/${sponsor.id}`} className="text-lg font-semibold wrap-anywhere underline-offset-4 hover:underline">

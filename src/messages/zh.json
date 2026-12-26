@@ -148,7 +148,8 @@
       "sponsors": "赞助商",
       "orders": "订单",
       "settings": "设置",
-      "emails": "邮件"
+      "emails": "邮件",
+      "metrics": "数据"
     },
     "plans": {
       "title": "套餐",
@@ -244,9 +245,8 @@
       "until": "至 {to} 止",
       "always": "无截止日期",
       "name": "名称",
-      "logo": "标志图片地址",
-      "logoHint": "请粘贴图片地址，必须以 https:// 开头。",
-      "logoMissing": "找不到图片",
+      "logo": "标志",
+      "logoHint": "PNG、JPG 或 WebP，显示在白色背景上。",
       "link": "网站（可选）",
       "startsOn": "开始日期（可选）",
       "endsOn": "结束日期（可选）",
@@ -255,10 +255,14 @@
       "save": "保存赞助商",
       "errors": {
         "name": "请填写名称。",
-        "logoUrl": "请粘贴以 https:// 开头的地址。",
+        "logoUrl": "请上传标志。",
         "linkUrl": "地址必须以 https:// 开头。",
         "endsOn": "结束日期不能早于开始日期。"
-      }
+      },
+      "logoAdd": "上传标志",
+      "logoChange": "更换标志",
+      "logoUploading": "正在上传…",
+      "logoFailed": "上传失败，请换一张图片重试。"
     },
     "pendingOrders": "{count, plural, =0 {没有待审核的订单} other {# 个待审核订单}}",
     "orders": {
@@ -334,6 +338,38 @@
       "reminderHint": "在婚礼当地时间上午10点发送给已确认的宾客。",
       "reminderError": "请输入1到30之间的数字。",
       "reminderSave": "保存天数"
+    },
+    "metrics": {
+      "title": "数据",
+      "months": "近十二个月收入",
+      "month": "月份",
+      "income": "收入",
+      "period": "时间段",
+      "lastDays": "最近 {days} 天",
+      "previous": "上一时间段为 {price}",
+      "salesLabel": "销售",
+      "salesHint": "包含套餐升级。",
+      "average": "平均每单",
+      "sales": "{count} 单",
+      "funnel": {
+        "title": "从访问到购买",
+        "visits": "首页访问",
+        "clients": "新账户",
+        "drafts": "已开始的请柬",
+        "paid": "已付款的请柬"
+      },
+      "ofPrevious": "占上一步的 {percent}",
+      "plans": "已售套餐",
+      "templates": "付款时选择的模板",
+      "methods": "付款方式",
+      "method": {
+        "transfer": "银行转账",
+        "mercadopago": "Mercado Pago"
+      },
+      "sponsors": "赞助商点击",
+      "noSales": "此时间段内还没有销售。",
+      "noSponsors": "还没有赞助商。",
+      "privacy": "收入为实收金额，不含退款。访问量为近似值：统计时不使用 Cookie，也不收集个人信息，您自己的访问不计入。"
     }
   },
   "Error": {
