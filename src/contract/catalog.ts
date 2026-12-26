@@ -36,6 +36,8 @@ type Limit = { min: number; max: number; initial: number };
 /** Topes que el superadmin fija en cada plan. */
 export const featureLimits: Partial<Record<FeatureKey, Record<string, Limit>>> = {
   gallery: { photos: { min: 1, max: 40, initial: 10 } },
+  /** Preguntas a medida. Con 0 solo se pregunta quiénes vienen. */
+  rsvp: { questions: { min: 0, max: 20, initial: 10 } },
 };
 
 const limitsSchema = (key: FeatureKey) =>
@@ -118,6 +120,8 @@ export const settingsSchema = z.object({
   transfer: transferAccountSchema.nullable(),
   /** Número internacional, solo dígitos: "5491122334455". */
   whatsapp: z.string().regex(/^\d{8,15}$/).nullable(),
+  /** Tope de Resend. Los avisos de pagos y de cuenta salen igual. */
+  maxDailyEmails: z.number().int().min(1).max(100_000),
 });
 /** Se guarda de a partes. */
 export const settingsInputSchema = settingsSchema.partial();

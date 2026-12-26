@@ -37,7 +37,8 @@
       "title": "Planos",
       "intro": "Um único pagamento por convite. Se depois quiser mais, paga só a diferença.",
       "choose": "Escolher {plan}",
-      "photos": "{count, plural, one {Galeria com # foto} other {Galeria com até # fotos}}"
+      "photos": "{count, plural, one {Galeria com # foto} other {Galeria com até # fotos}}",
+      "questions": "{count, plural, =0 {Confirmar presença} one {Confirmar presença, com # pergunta personalizada} other {Confirmar presença, com até # perguntas personalizadas}}"
     },
     "custom": {
       "title": "Procura um design único?",
@@ -87,7 +88,23 @@
       "tooManyAttempts": "Muitas tentativas. Espere um minuto e tente de novo.",
       "unexpected": "Não conseguimos conectar. Tente de novo em instantes."
     },
-    "myPanel": "Meu painel"
+    "myPanel": "Meu painel",
+    "forgot": {
+      "link": "Esqueceu a senha?",
+      "title": "Recupere sua conta",
+      "intro": "Digite seu e-mail e enviaremos um link para escolher outra senha.",
+      "submit": "Enviar link",
+      "sent": "Se houver uma conta com esse e-mail, um link chegará em alguns minutos. Ele vale por uma hora. Confira também o spam.",
+      "back": "Voltar para entrar"
+    },
+    "reset": {
+      "title": "Escolha uma nova senha",
+      "intro": "Ao salvar, as sessões em outros dispositivos são encerradas.",
+      "submit": "Salvar senha",
+      "done": "Sua senha foi alterada. Você já pode entrar com a nova.",
+      "expired": "Este link expirou ou já foi usado.",
+      "again": "Pedir outro link"
+    }
   },
   "Panel": {
     "title": "Meu painel",
@@ -98,7 +115,13 @@
     "untitled": "Convite sem nomes",
     "design": "Plano {plan}, modelo {template}",
     "missing": "{count, plural, =0 {Completo} one {Falta completar # etapa} other {Falta completar # etapas}}",
-    "published": "Publicado"
+    "published": "Publicado",
+    "nav": {
+      "label": "Seções do convite",
+      "edit": "Convite",
+      "guests": "Convidados",
+      "questions": "Perguntas"
+    }
   },
   "Admin": {
     "title": "Administração",
@@ -114,7 +137,8 @@
       "templates": "Modelos",
       "sponsors": "Patrocinadores",
       "orders": "Pedidos",
-      "settings": "Ajustes"
+      "settings": "Ajustes",
+      "emails": "Emails"
     },
     "plans": {
       "title": "Planos",
@@ -139,7 +163,7 @@
       "guestModes": "Tipos de convite",
       "guestModesHint": "O casal escolhe um dos que você marcar.",
       "emails": "Emails para convidados",
-      "emailsHint": "Os textos e o envio chegam em uma próxima etapa.",
+      "emailsHint": "Chegam aos convidados que deixam o email. Os textos são editados em Emails. O lembrete e o de fotos chegam na próxima etapa.",
       "requiredEmails": "Estes são sempre enviados, em todos os planos:",
       "visibility": "Visibilidade",
       "isActive": "Visível para os clientes",
@@ -156,6 +180,9 @@
       "limit": {
         "gallery": {
           "photos": "Máximo de fotos"
+        },
+        "rsvp": {
+          "questions": "Perguntas personalizadas"
         }
       },
       "errors": {
@@ -177,7 +204,12 @@
       "draftExpiring": "Aviso antes de excluir um rascunho não pago",
       "paymentStatus": "Situação do pagamento",
       "finalReport": "Relatório final para o casal",
-      "photosExpiring": "Aviso antes de excluir as fotos"
+      "photosExpiring": "Aviso antes de excluir as fotos",
+      "receiptReceived": "Comprovante recebido",
+      "paymentApproved": "Pagamento aprovado",
+      "paymentRejected": "Comprovante recusado",
+      "resetPassword": "Trocar a senha",
+      "adminReceipt": "Aviso de novo comprovante"
     },
     "templates": {
       "title": "Modelos",
@@ -260,6 +292,27 @@
         "alias": "Escreva um alias ou uma conta.",
         "whatsapp": "Escreva o número completo, com código do país."
       }
+    },
+    "emails": {
+      "title": "Emails",
+      "notConfigured": "Nenhum email está sendo enviado: faltam as chaves do Resend no servidor.",
+      "texts": "Textos",
+      "textsHint": "Cada pessoa recebe o email no idioma do convite. O link é adicionado automaticamente no final.",
+      "type": "Email",
+      "language": "Idioma",
+      "subject": "Assunto",
+      "body": "Mensagem",
+      "variables": "Você pode usar estes dados, escritos exatamente assim:",
+      "invalid": "Preencha este texto. Entre chaves, só os dados da lista.",
+      "save": "Salvar texto",
+      "restore": "Voltar ao texto original",
+      "limit": "Emails por dia",
+      "limitHint": "Coloque o limite do seu plano do Resend. Ao atingi-lo, os de convidados esperam o dia seguinte; os de pagamento e senha saem mesmo assim.",
+      "limitError": "Digite um número entre 1 e 100.000.",
+      "limitSave": "Salvar limite",
+      "failed": "Não puderam ser enviados",
+      "failedHint": "Foram cinco tentativas. Confira se o endereço existe e se o Resend está bem configurado.",
+      "retry": "Tentar de novo"
     }
   },
   "Error": {
@@ -301,7 +354,47 @@
       "copy": "Copiar",
       "copied": "Copiado"
     },
-    "photo": "Foto {number}"
+    "photo": "Foto {number}",
+    "rsvp": {
+      "title": "Você vem?",
+      "deadline": "Responda até {date}.",
+      "group": "{name}: {count, plural, one {# lugar reservado.} other {# lugares reservados.}}",
+      "personalOnly": "Para confirmar, abra o link que o seu grupo recebeu.",
+      "closed": "O prazo para responder terminou.",
+      "already": "Você já respondeu neste dispositivo.",
+      "seeReply": "Ver ou mudar minha resposta",
+      "yes": "Sim, vamos",
+      "no": "Não podemos ir",
+      "name": "Seu nome e sobrenome",
+      "email": "Seu email",
+      "emailOptional": "Seu email (opcional)",
+      "emailHint": "Para avisar você sobre novidades do casamento.",
+      "who": "Quem vem?",
+      "person": "Nome e sobrenome",
+      "add": "Adicionar alguém",
+      "remove": "Remover",
+      "optional": "(opcional)",
+      "answerYes": "Sim",
+      "answerNo": "Não",
+      "message": "Uma mensagem para os noivos (opcional)",
+      "privacy": "Só {hosts} veem suas respostas, para organizar o casamento.",
+      "submit": "Enviar resposta",
+      "doneYes": "Obrigado por confirmar!",
+      "doneNo": "Obrigado por avisar. Vamos sentir sua falta.",
+      "coming": "{count, plural, one {{names} vem.} other {{names} vêm.}}",
+      "change": "Mudar resposta",
+      "keepLink": "Guarde este link caso precise mudar:",
+      "sample": "É uma prévia: a resposta não é enviada.",
+      "errors": {
+        "required": "Preencha este dado.",
+        "email": "Confira o email.",
+        "choose": "Escolha uma opção.",
+        "people": "{count, plural, one {Escolha quem vem: há # lugar.} other {Escolha quem vem: entre 1 e # pessoas.}}",
+        "closed": "Não é mais possível responder. Atualize a página.",
+        "unexpected": "Não foi possível enviar. Sua resposta continua aqui: tente de novo em um momento."
+      },
+      "you": "Você"
+    }
   },
   "Demo": {
     "title": "Experimente os modelos",
@@ -320,7 +413,8 @@
       "schedule": "Programação",
       "dressCode": "Traje",
       "gallery": "Galeria de fotos",
-      "bank": "Dados para presentes"
+      "bank": "Dados para presentes",
+      "rsvp": "Confirmar presença"
     },
     "empty": "Ainda não há modelos para mostrar."
   },
@@ -430,7 +524,16 @@
       "photos": "Adicione pelo menos uma foto.",
       "music": "Escolha a música incluída ou envie uma.",
       "file": "Não foi possível enviar. Precisa ser MP3 ou M4A e ter menos de 10 MB.",
-      "items": "Adicione pelo menos um momento."
+      "items": "Adicione pelo menos um momento.",
+      "seats": "Digite um número entre 1 e 20."
+    },
+    "rsvp": {
+      "deadline": "Responder até (opcional)",
+      "deadlineHint": "Depois desse dia não é mais possível responder nem mudar a resposta.",
+      "maxSeats": "Máximo de pessoas por resposta",
+      "maxSeatsHint": "Conta também quem responde.",
+      "note": "Observação (opcional)",
+      "links": "As perguntas e a lista de convidados têm páginas próprias, acima."
     }
   },
   "Checkout": {
@@ -491,6 +594,139 @@
     "copied": "Link copiado",
     "unpublish": "Deixar de mostrar",
     "upgrade": "Mudar para um plano superior",
-    "shareText": "Convidamos você para o nosso casamento, em {date}."
+    "shareText": "Convidamos você para o nosso casamento, em {date}.",
+    "sendToGroups": "Enviar a cada grupo"
+  },
+  "OptOut": {
+    "title": "Parar de receber emails",
+    "text": "Toque no botão para não receber mais emails sobre este casamento. Sua resposta ao convite não muda.",
+    "submit": "Não receber mais",
+    "done": "Pronto: você não receberá mais emails."
+  },
+  "Guests": {
+    "title": "Convidados",
+    "off": "Ative “Confirmar presença” nas seções do seu convite para receber respostas.",
+    "unpublished": "Os links vão funcionar quando você publicar o convite.",
+    "goPublish": "Ir para o convite",
+    "general": "Todos usam o mesmo link, e cada pessoa se inscreve ao responder.",
+    "personalized": "Cada grupo recebe seu próprio link, com seus lugares.",
+    "summary": {
+      "coming": "Vêm",
+      "declined": "Não vêm",
+      "pending": "Lugares sem resposta",
+      "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+      "groups": "{count, plural, one {# grupo} other {# grupos}}",
+      "seats": "{count, plural, one {# lugar} other {# lugares}}"
+    },
+    "add": "Adicionar grupo",
+    "addMany": "Adicionar vários",
+    "export": "Baixar Excel",
+    "search": "Buscar por nome",
+    "show": "Mostrar",
+    "filter": {
+      "all": "Todos",
+      "yes": "Vêm",
+      "no": "Não vêm",
+      "pending": "Sem resposta"
+    },
+    "emptyPersonalized": "Você ainda não adicionou convidados. Comece por uma família: “Família Pérez, 4 lugares”.",
+    "emptyGeneral": "Ninguém respondeu ainda. As respostas aparecem aqui.",
+    "noMatch": "Ninguém corresponde à busca.",
+    "status": {
+      "yes": "Vêm {count} de {max}",
+      "no": "Não vêm",
+      "pending": "Sem resposta, {max, plural, one {# lugar} other {# lugares}}"
+    },
+    "expected": "Esperados: {names}",
+    "coming": "Vêm: {names}",
+    "notComing": "Não vêm: {names}",
+    "new": "{name} (a mais)",
+    "answers": "Ver respostas",
+    "whatsapp": "Enviar por WhatsApp",
+    "copy": "Copiar link",
+    "copied": "Link copiado",
+    "edit": "Editar",
+    "deleteText": "Os dados e as respostas são excluídos e o link para de funcionar. Não é possível desfazer.",
+    "share": "Para {group}: {hosts} vão se casar! Abra o convite e confirme aqui: {link}",
+    "form": {
+      "name": "Nome do grupo",
+      "nameHint": "Por exemplo: Família Pérez. O grupo vê ao abrir o link.",
+      "seats": "Lugares",
+      "phone": "WhatsApp (opcional)",
+      "phoneHint": "Com código do país: 54 9 11 2233 4455.",
+      "email": "Email (opcional)",
+      "people": "Quem vocês esperam (opcional)",
+      "peopleHint": "O grupo marca quem vem e pode trocar uma pessoa por outra.",
+      "person": "Pessoa {number}",
+      "addPerson": "Adicionar pessoa",
+      "removePerson": "Remover pessoa {number}",
+      "save": "Salvar grupo",
+      "seatsTaken": "Já confirmaram mais pessoas do que esses lugares.",
+      "errors": {
+        "name": "Digite o nome do grupo.",
+        "seats": "Digite um número entre 1 e 20.",
+        "phone": "Digite o número completo, com código do país.",
+        "email": "Confira o email.",
+        "people": "Há mais pessoas do que lugares.",
+        "person": "Digite o nome ou remova a pessoa."
+      }
+    },
+    "many": {
+      "label": "Um grupo por linha: nome, lugares e WhatsApp",
+      "hint": "Você também pode colar essas colunas do Excel. O WhatsApp é opcional.",
+      "example": "Família Pérez, 4, 5491122334455",
+      "save": "Adicionar grupos",
+      "empty": "Digite pelo menos um grupo.",
+      "tooMany": "Adicione até {max} grupos por vez.",
+      "lines": "Confira {count, plural, one {a linha} other {as linhas}} {lines}: nome, lugares de 1 a 20 e WhatsApp completo."
+    },
+    "tooMany": "São grupos demais para um convite."
+  },
+  "Questions": {
+    "title": "Perguntas",
+    "intro": "São respondidas ao confirmar. Escreva no idioma do seu convite.",
+    "count": "{count} de {max} perguntas",
+    "notIncluded": "Seu plano só pergunta quem vem. Mude de plano para adicionar perguntas próprias.",
+    "seePlans": "Ver planos",
+    "over": "Seu plano mostra as primeiras {max}. As demais ficam salvas.",
+    "ready": "Prontas para adicionar",
+    "add": "Escrever uma pergunta",
+    "text": "Pergunta",
+    "type": "Como se responde",
+    "types": {
+      "yesNo": "Sim ou não",
+      "text": "Texto curto",
+      "choice": "Opções"
+    },
+    "scope": "Para quem é a pergunta",
+    "scopes": {
+      "person": "A cada pessoa que vem",
+      "group": "Uma vez por grupo"
+    },
+    "required": "Obrigatória",
+    "multiple": "É possível escolher mais de uma",
+    "option": "Opção {number}",
+    "addOption": "Adicionar opção",
+    "removeOption": "Remover opção {number}",
+    "save": "Salvar pergunta",
+    "edit": "Editar",
+    "deleteText": "As respostas já recebidas também são excluídas.",
+    "answered": "Já tem respostas: você pode corrigir os textos e adicionar opções, mas não mudar o tipo nem remover opções.",
+    "errors": {
+      "text": "Digite a pergunta.",
+      "options": "Preencha pelo menos duas opções.",
+      "option": "Preencha a opção ou remova-a."
+    },
+    "presets": {
+      "menu": "Qual menu você prefere?",
+      "menuClassic": "Tradicional",
+      "menuVegetarian": "Vegetariano",
+      "menuVegan": "Vegano",
+      "menuGlutenFree": "Sem glúten",
+      "allergy": "Alguma alergia ou restrição alimentar?",
+      "wheelchair": "Usa cadeira de rodas?",
+      "transport": "Precisam de transporte?",
+      "song": "Qual música não pode faltar?"
+    }
   }
 }

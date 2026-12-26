@@ -12,25 +12,27 @@ export type FieldError =
   | "passwordLong";
 export type FieldErrors = Partial<Record<Field, FieldError>>;
 
+export function emailError(email: string): FieldError | undefined {
+  if (!email) return "emailRequired";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "emailInvalid";
+}
+
+/** El largo solo importa al elegir una nueva. */
+export function passwordError(password: string, isNew: boolean): FieldError | undefined {
+  if (!password) return "passwordRequired";
+  if (isNew && password.length < PASSWORD_MIN) return "passwordShort";
+  if (isNew && password.length > PASSWORD_MAX) return "passwordLong";
+}
+
 export function validate(
   mode: "signIn" | "signUp",
   values: Record<Field, string>,
 ): FieldErrors {
-  const errors: FieldErrors = {};
-
-  if (mode === "signUp" && !values.name) errors.name = "nameRequired";
-
-  if (!values.email) errors.email = "emailRequired";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
-    errors.email = "emailInvalid";
-
-  if (!values.password) errors.password = "passwordRequired";
-  else if (mode === "signUp" && values.password.length < PASSWORD_MIN)
-    errors.password = "passwordShort";
-  else if (mode === "signUp" && values.password.length > PASSWORD_MAX)
-    errors.password = "passwordLong";
-
-  return errors;
+  return {
+    name: mode === "signUp" && !values.name ? "nameRequired" : undefined,
+    email: emailError(values.email),
+    password: passwordError(values.password, mode === "signUp"),
+  };
 }
 
 export type FormError =

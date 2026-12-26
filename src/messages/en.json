@@ -37,7 +37,8 @@
       "title": "Plans",
       "intro": "A single payment per invitation. If you want more later, you pay only the difference.",
       "choose": "Choose {plan}",
-      "photos": "{count, plural, one {Gallery with # photo} other {Gallery with up to # photos}}"
+      "photos": "{count, plural, one {Gallery with # photo} other {Gallery with up to # photos}}",
+      "questions": "{count, plural, =0 {RSVP} one {RSVP with # custom question} other {RSVP with up to # custom questions}}"
     },
     "custom": {
       "title": "Looking for a one-of-a-kind design?",
@@ -87,7 +88,23 @@
       "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
       "unexpected": "We couldn’t connect. Try again in a moment."
     },
-    "myPanel": "My panel"
+    "myPanel": "My panel",
+    "forgot": {
+      "link": "Forgot your password?",
+      "title": "Recover your account",
+      "intro": "Enter your email and we’ll send you a link to choose a new password.",
+      "submit": "Send link",
+      "sent": "If there’s an account with that email, a link will arrive in a few minutes. It works for one hour. Check your spam folder too.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "intro": "Saving it signs you out on your other devices.",
+      "submit": "Save password",
+      "done": "Your password has changed. You can now sign in with the new one.",
+      "expired": "This link has expired or was already used.",
+      "again": "Request another link"
+    }
   },
   "Panel": {
     "title": "My panel",
@@ -98,7 +115,13 @@
     "untitled": "Invitation without names",
     "design": "{plan} plan, {template} design",
     "missing": "{count, plural, =0 {Complete} one {# step to complete} other {# steps to complete}}",
-    "published": "Published"
+    "published": "Published",
+    "nav": {
+      "label": "Invitation sections",
+      "edit": "Invitation",
+      "guests": "Guests",
+      "questions": "Questions"
+    }
   },
   "Admin": {
     "title": "Administration",
@@ -114,7 +137,8 @@
       "templates": "Designs",
       "sponsors": "Sponsors",
       "orders": "Orders",
-      "settings": "Settings"
+      "settings": "Settings",
+      "emails": "Emails"
     },
     "plans": {
       "title": "Plans",
@@ -139,7 +163,7 @@
       "guestModes": "Invitation types",
       "guestModesHint": "The couple chooses one of those you select.",
       "emails": "Guest emails",
-      "emailsHint": "Their texts and delivery come in a later stage.",
+      "emailsHint": "Sent to guests who leave their email. Edit the texts under Emails. The reminder and the photo email come in the next stage.",
       "requiredEmails": "These are always sent, on every plan:",
       "visibility": "Visibility",
       "isActive": "Visible to clients",
@@ -156,6 +180,9 @@
       "limit": {
         "gallery": {
           "photos": "Maximum photos"
+        },
+        "rsvp": {
+          "questions": "Custom questions"
         }
       },
       "errors": {
@@ -177,7 +204,12 @@
       "draftExpiring": "Notice before deleting an unpaid draft",
       "paymentStatus": "Payment status",
       "finalReport": "Final report for the couple",
-      "photosExpiring": "Notice before deleting the photos"
+      "photosExpiring": "Notice before deleting the photos",
+      "receiptReceived": "Receipt received",
+      "paymentApproved": "Payment approved",
+      "paymentRejected": "Receipt rejected",
+      "resetPassword": "Password reset",
+      "adminReceipt": "New receipt notice"
     },
     "templates": {
       "title": "Designs",
@@ -260,6 +292,27 @@
         "alias": "Enter an alias or an account.",
         "whatsapp": "Enter the full number, with country code."
       }
+    },
+    "emails": {
+      "title": "Emails",
+      "notConfigured": "No emails are being sent: the Resend keys are missing on the server.",
+      "texts": "Texts",
+      "textsHint": "Each person gets the email in the invitation’s language. The link is added automatically at the end.",
+      "type": "Email",
+      "language": "Language",
+      "subject": "Subject",
+      "body": "Message",
+      "variables": "You can use these details, written exactly like this:",
+      "invalid": "Complete this text. Only the listed details can go in braces.",
+      "save": "Save text",
+      "restore": "Restore original text",
+      "limit": "Emails per day",
+      "limitHint": "Set your Resend plan’s limit. Once reached, guest emails wait until the next day; payment and password emails still go out.",
+      "limitError": "Enter a number between 1 and 100,000.",
+      "limitSave": "Save limit",
+      "failed": "Could not be sent",
+      "failedHint": "We tried five times. Check that the address exists and that Resend is set up correctly.",
+      "retry": "Try again"
     }
   },
   "Error": {
@@ -301,7 +354,47 @@
       "copy": "Copy",
       "copied": "Copied"
     },
-    "photo": "Photo {number}"
+    "photo": "Photo {number}",
+    "rsvp": {
+      "title": "Will you join us?",
+      "deadline": "Please reply by {date}.",
+      "group": "{name}: {count, plural, one {# seat reserved.} other {# seats reserved.}}",
+      "personalOnly": "To reply, open the link your group received.",
+      "closed": "The time to reply has ended.",
+      "already": "You already replied from this device.",
+      "seeReply": "See or change my reply",
+      "yes": "Yes, count us in",
+      "no": "We can’t make it",
+      "name": "Your full name",
+      "email": "Your email",
+      "emailOptional": "Your email (optional)",
+      "emailHint": "So we can let you know about any wedding updates.",
+      "who": "Who’s coming?",
+      "person": "Full name",
+      "add": "Add someone",
+      "remove": "Remove",
+      "optional": "(optional)",
+      "answerYes": "Yes",
+      "answerNo": "No",
+      "message": "A message for the couple (optional)",
+      "privacy": "Only {hosts} will see your answers, to plan the wedding.",
+      "submit": "Send reply",
+      "doneYes": "Thank you for confirming!",
+      "doneNo": "Thank you for letting us know. We’ll miss you.",
+      "coming": "{count, plural, one {{names} is coming.} other {{names} are coming.}}",
+      "change": "Change reply",
+      "keepLink": "Keep this link in case you need to change it:",
+      "sample": "This is a preview: the reply isn’t sent.",
+      "errors": {
+        "required": "Please fill this in.",
+        "email": "Check the email.",
+        "choose": "Choose an option.",
+        "people": "{count, plural, one {Choose who’s coming: there is # seat.} other {Choose who’s coming: between 1 and # people.}}",
+        "closed": "Replies are closed. Refresh the page.",
+        "unexpected": "It couldn’t be sent. Your reply is still here: try again in a moment."
+      },
+      "you": "You"
+    }
   },
   "Demo": {
     "title": "Try the designs",
@@ -320,7 +413,8 @@
       "schedule": "Schedule",
       "dressCode": "Dress code",
       "gallery": "Photo gallery",
-      "bank": "Gift details"
+      "bank": "Gift details",
+      "rsvp": "RSVP"
     },
     "empty": "There are no designs to show yet."
   },
@@ -430,7 +524,16 @@
       "photos": "Add at least one photo.",
       "music": "Choose the included song or upload one.",
       "file": "It could not be uploaded. It must be MP3 or M4A and under 10 MB.",
-      "items": "Add at least one moment."
+      "items": "Add at least one moment.",
+      "seats": "Enter a number between 1 and 20."
+    },
+    "rsvp": {
+      "deadline": "Reply by (optional)",
+      "deadlineHint": "After that day, guests can no longer reply or change their reply.",
+      "maxSeats": "Maximum people per reply",
+      "maxSeatsHint": "Includes the person replying.",
+      "note": "Note (optional)",
+      "links": "Questions and the guest list have their own pages, above."
     }
   },
   "Checkout": {
@@ -491,6 +594,139 @@
     "copied": "Link copied",
     "unpublish": "Stop showing it",
     "upgrade": "Upgrade plan",
-    "shareText": "We invite you to our wedding on {date}."
+    "shareText": "We invite you to our wedding on {date}.",
+    "sendToGroups": "Send to each group"
+  },
+  "OptOut": {
+    "title": "Stop receiving emails",
+    "text": "Press the button to stop getting emails about this wedding. Your reply to the invitation stays the same.",
+    "submit": "Stop emails",
+    "done": "Done: you won’t receive any more emails."
+  },
+  "Guests": {
+    "title": "Guests",
+    "off": "Turn on “RSVP” in your invitation’s sections to receive replies.",
+    "unpublished": "The links will work once you publish your invitation.",
+    "goPublish": "Go to the invitation",
+    "general": "Everyone uses the same link, and each person signs up when replying.",
+    "personalized": "Each group gets its own link, with its seats.",
+    "summary": {
+      "coming": "Coming",
+      "declined": "Not coming",
+      "pending": "Seats awaiting reply",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "groups": "{count, plural, one {# group} other {# groups}}",
+      "seats": "{count, plural, one {# seat} other {# seats}}"
+    },
+    "add": "Add group",
+    "addMany": "Add several",
+    "export": "Download Excel",
+    "search": "Search by name",
+    "show": "Show",
+    "filter": {
+      "all": "All",
+      "yes": "Coming",
+      "no": "Not coming",
+      "pending": "No reply yet"
+    },
+    "emptyPersonalized": "You haven’t added any guests yet. Start with a family: “The Pérez family, 4 seats”.",
+    "emptyGeneral": "No one has replied yet. Replies will appear here.",
+    "noMatch": "No one matches your search.",
+    "status": {
+      "yes": "{count} of {max} coming",
+      "no": "Not coming",
+      "pending": "No reply yet, {max, plural, one {# seat} other {# seats}}"
+    },
+    "expected": "Expected: {names}",
+    "coming": "Coming: {names}",
+    "notComing": "Not coming: {names}",
+    "new": "{name} (added)",
+    "answers": "See answers",
+    "whatsapp": "Send on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "edit": "Edit",
+    "deleteText": "Their details and answers are deleted and their link stops working. This can’t be undone.",
+    "share": "For {group}: {hosts} are getting married! Open the invitation and reply here: {link}",
+    "form": {
+      "name": "Group name",
+      "nameHint": "For example: The Pérez family. The group sees it when opening their link.",
+      "seats": "Seats",
+      "phone": "WhatsApp (optional)",
+      "phoneHint": "With country code: 54 9 11 2233 4455.",
+      "email": "Email (optional)",
+      "people": "Who you expect (optional)",
+      "peopleHint": "The group marks who’s coming and can swap someone in.",
+      "person": "Person {number}",
+      "addPerson": "Add person",
+      "removePerson": "Remove person {number}",
+      "save": "Save group",
+      "seatsTaken": "More people have already confirmed than those seats allow.",
+      "errors": {
+        "name": "Enter the group name.",
+        "seats": "Enter a number between 1 and 20.",
+        "phone": "Enter the full number, with country code.",
+        "email": "Check the email.",
+        "people": "There are more people than seats.",
+        "person": "Enter the name or remove the person."
+      }
+    },
+    "many": {
+      "label": "One group per line: name, seats and WhatsApp",
+      "hint": "You can also paste those columns from Excel. WhatsApp is optional.",
+      "example": "The Pérez family, 4, 5491122334455",
+      "save": "Add groups",
+      "empty": "Enter at least one group.",
+      "tooMany": "Add up to {max} groups at a time.",
+      "lines": "Check {count, plural, one {line} other {lines}} {lines}: name, seats from 1 to 20 and full WhatsApp number."
+    },
+    "tooMany": "That’s too many groups for one invitation."
+  },
+  "Questions": {
+    "title": "Questions",
+    "intro": "Guests answer them when they reply. Write them in your invitation’s language.",
+    "count": "{count} of {max} questions",
+    "notIncluded": "Your plan only asks who’s coming. Upgrade to add your own questions.",
+    "seePlans": "See plans",
+    "over": "Your plan shows the first {max}. The rest are kept.",
+    "ready": "Ready to add",
+    "add": "Write a question",
+    "text": "Question",
+    "type": "Answer type",
+    "types": {
+      "yesNo": "Yes or no",
+      "text": "Short text",
+      "choice": "Options"
+    },
+    "scope": "Who answers",
+    "scopes": {
+      "person": "Each person coming",
+      "group": "Once per group"
+    },
+    "required": "Required",
+    "multiple": "More than one can be chosen",
+    "option": "Option {number}",
+    "addOption": "Add option",
+    "removeOption": "Remove option {number}",
+    "save": "Save question",
+    "edit": "Edit",
+    "deleteText": "Any answers it has received are deleted too.",
+    "answered": "It already has answers: you can fix the wording and add options, but not change its type or remove options.",
+    "errors": {
+      "text": "Enter the question.",
+      "options": "Fill in at least two options.",
+      "option": "Fill in the option or remove it."
+    },
+    "presets": {
+      "menu": "Which menu would you like?",
+      "menuClassic": "Classic",
+      "menuVegetarian": "Vegetarian",
+      "menuVegan": "Vegan",
+      "menuGlutenFree": "Gluten-free",
+      "allergy": "Any allergies or dietary needs?",
+      "wheelchair": "Do they use a wheelchair?",
+      "transport": "Do you need transport?",
+      "song": "Which song must we play?"
+    }
   }
 }

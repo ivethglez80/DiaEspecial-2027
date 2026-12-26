@@ -37,7 +37,8 @@
       "title": "套餐",
       "intro": "每份请柬一次性付款。日后如需升级，仅需补差价。",
       "choose": "选择{plan}",
-      "photos": "照片集，最多 {count} 张"
+      "photos": "照片集，最多 {count} 张",
+      "questions": "{count, plural, =0 {确认出席} other {确认出席，最多 # 个自定义问题}}"
     },
     "custom": {
       "title": "想要独一无二的设计？",
@@ -87,7 +88,23 @@
       "tooManyAttempts": "尝试次数过多，请等一分钟后再试。",
       "unexpected": "无法连接，请稍后再试。"
     },
-    "myPanel": "我的面板"
+    "myPanel": "我的面板",
+    "forgot": {
+      "link": "忘记密码？",
+      "title": "找回您的账户",
+      "intro": "输入您的邮箱，我们会发送设置新密码的链接。",
+      "submit": "发送链接",
+      "sent": "如果该邮箱已注册，几分钟内会收到链接，一小时内有效。请同时查看垃圾邮件。",
+      "back": "返回登录"
+    },
+    "reset": {
+      "title": "设置新密码",
+      "intro": "保存后，其他设备上的登录将会退出。",
+      "submit": "保存密码",
+      "done": "密码已更改，现在可以使用新密码登录。",
+      "expired": "此链接已过期或已被使用。",
+      "again": "重新获取链接"
+    }
   },
   "Panel": {
     "title": "我的面板",
@@ -98,7 +115,13 @@
     "untitled": "未填写姓名的请柬",
     "design": "{plan}套餐，{template} 模板",
     "missing": "{count, plural, =0 {已完成} other {还有 # 个步骤待完成}}",
-    "published": "已发布"
+    "published": "已发布",
+    "nav": {
+      "label": "请柬栏目",
+      "edit": "请柬",
+      "guests": "宾客",
+      "questions": "问题"
+    }
   },
   "Admin": {
     "title": "管理后台",
@@ -114,7 +137,8 @@
       "templates": "模板",
       "sponsors": "赞助商",
       "orders": "订单",
-      "settings": "设置"
+      "settings": "设置",
+      "emails": "邮件"
     },
     "plans": {
       "title": "套餐",
@@ -139,7 +163,7 @@
       "guestModes": "请柬类型",
       "guestModesHint": "新人从您勾选的类型中选择一种。",
       "emails": "宾客邮件",
-      "emailsHint": "邮件内容和发送功能将在后续阶段推出。",
+      "emailsHint": "发送给留下邮箱的宾客。邮件内容可在“邮件”中编辑。提醒邮件和照片邮件将在下一阶段推出。",
       "requiredEmails": "以下邮件在所有套餐中始终发送：",
       "visibility": "可见性",
       "isActive": "对客户可见",
@@ -156,6 +180,9 @@
       "limit": {
         "gallery": {
           "photos": "照片数量上限"
+        },
+        "rsvp": {
+          "questions": "自定义问题数量"
         }
       },
       "errors": {
@@ -177,7 +204,12 @@
       "draftExpiring": "删除未付款草稿前的通知",
       "paymentStatus": "付款状态",
       "finalReport": "给新人的最终报告",
-      "photosExpiring": "删除照片前的通知"
+      "photosExpiring": "删除照片前的通知",
+      "receiptReceived": "已收到付款凭证",
+      "paymentApproved": "付款已确认",
+      "paymentRejected": "付款凭证未通过",
+      "resetPassword": "重置密码",
+      "adminReceipt": "新付款凭证通知"
     },
     "templates": {
       "title": "模板",
@@ -260,6 +292,27 @@
         "alias": "请填写别名或账号。",
         "whatsapp": "请填写含国家代码的完整号码。"
       }
+    },
+    "emails": {
+      "title": "邮件",
+      "notConfigured": "目前不会发送任何邮件：服务器缺少 Resend 密钥。",
+      "texts": "邮件内容",
+      "textsHint": "每位收件人会收到与请柬语言一致的邮件，链接会自动添加在末尾。",
+      "type": "邮件类型",
+      "language": "语言",
+      "subject": "主题",
+      "body": "正文",
+      "variables": "您可以使用以下变量，请按原样填写：",
+      "invalid": "请填写内容。大括号内只能使用列表中的变量。",
+      "save": "保存内容",
+      "restore": "恢复原始内容",
+      "limit": "每日邮件数量",
+      "limitHint": "填写您的 Resend 套餐上限。达到后，宾客邮件会等到第二天，付款和密码邮件照常发送。",
+      "limitError": "请输入 1 到 100,000 之间的数字。",
+      "limitSave": "保存上限",
+      "failed": "发送失败",
+      "failedHint": "已尝试五次。请检查地址是否存在以及 Resend 配置是否正确。",
+      "retry": "重试"
     }
   },
   "Error": {
@@ -301,7 +354,47 @@
       "copy": "复制",
       "copied": "已复制"
     },
-    "photo": "照片 {number}"
+    "photo": "照片 {number}",
+    "rsvp": {
+      "title": "您会出席吗？",
+      "deadline": "请在 {date} 前回复。",
+      "group": "{name}：已预留 {count} 个席位。",
+      "personalOnly": "如需确认，请打开您的专属链接。",
+      "closed": "回复已截止。",
+      "already": "您已在此设备上回复。",
+      "seeReply": "查看或更改回复",
+      "yes": "是，我们会出席",
+      "no": "很遗憾，无法出席",
+      "name": "您的姓名",
+      "email": "您的邮箱",
+      "emailOptional": "您的邮箱（可选）",
+      "emailHint": "用于通知您婚礼的最新消息。",
+      "who": "谁会出席？",
+      "person": "姓名",
+      "add": "添加一位",
+      "remove": "移除",
+      "optional": "（可选）",
+      "answerYes": "是",
+      "answerNo": "否",
+      "message": "给新人的留言（可选）",
+      "privacy": "您的回答仅供{hosts}筹备婚礼时查看。",
+      "submit": "提交回复",
+      "doneYes": "感谢您确认出席！",
+      "doneNo": "感谢告知，很遗憾您无法出席。",
+      "coming": "出席：{names}。",
+      "change": "更改回复",
+      "keepLink": "请保存此链接，以便日后更改：",
+      "sample": "这是预览，回复不会发送。",
+      "errors": {
+        "required": "请填写此项。",
+        "email": "请检查邮箱。",
+        "choose": "请选择一项。",
+        "people": "请选择出席人员：1 至 {count} 位。",
+        "closed": "已无法回复，请刷新页面。",
+        "unexpected": "发送失败，您填写的内容仍在此处，请稍后重试。"
+      },
+      "you": "您"
+    }
   },
   "Demo": {
     "title": "体验请柬模板",
@@ -320,7 +413,8 @@
       "schedule": "婚礼流程",
       "dressCode": "着装建议",
       "gallery": "照片集",
-      "bank": "礼金信息"
+      "bank": "礼金信息",
+      "rsvp": "确认出席"
     },
     "empty": "暂时没有可显示的模板。"
   },
@@ -430,7 +524,16 @@
       "photos": "请至少添加一张照片。",
       "music": "请选择已包含的歌曲或上传一首。",
       "file": "上传失败。文件必须是 MP3 或 M4A，且小于 10 MB。",
-      "items": "请至少添加一个环节。"
+      "items": "请至少添加一个环节。",
+      "seats": "请输入 1 到 20 之间的数字。"
+    },
+    "rsvp": {
+      "deadline": "回复截止日期（可选）",
+      "deadlineHint": "此日期之后将无法回复或更改回复。",
+      "maxSeats": "每份回复的最多人数",
+      "maxSeatsHint": "包括回复者本人。",
+      "note": "备注（可选）",
+      "links": "问题和宾客名单有单独的页面，请见上方。"
     }
   },
   "Checkout": {
@@ -491,6 +594,139 @@
     "copied": "链接已复制",
     "unpublish": "停止展示",
     "upgrade": "升级套餐",
-    "shareText": "诚邀您参加我们的婚礼，{date}。"
+    "shareText": "诚邀您参加我们的婚礼，{date}。",
+    "sendToGroups": "发送给各组"
+  },
+  "OptOut": {
+    "title": "停止接收邮件",
+    "text": "点击按钮，即可停止接收有关此婚礼的邮件。您对请柬的回复不会改变。",
+    "submit": "停止接收",
+    "done": "已完成，您不会再收到邮件。"
+  },
+  "Guests": {
+    "title": "宾客",
+    "off": "请在请柬版块中开启“确认出席”以接收回复。",
+    "unpublished": "发布请柬后链接才会生效。",
+    "goPublish": "前往请柬",
+    "general": "所有人使用同一个链接，每位宾客回复时登记。",
+    "personalized": "每组宾客都有专属链接和名额。",
+    "summary": {
+      "coming": "出席",
+      "declined": "不出席",
+      "pending": "待回复名额",
+      "people": "{count} 人",
+      "groups": "{count} 组",
+      "seats": "{count} 个名额"
+    },
+    "add": "添加分组",
+    "addMany": "批量添加",
+    "export": "下载 Excel",
+    "search": "按姓名搜索",
+    "show": "显示",
+    "filter": {
+      "all": "全部",
+      "yes": "出席",
+      "no": "不出席",
+      "pending": "未回复"
+    },
+    "emptyPersonalized": "您还没有添加宾客。可以先添加一家人：“佩雷斯一家，4 个名额”。",
+    "emptyGeneral": "还没有人回复，回复会显示在这里。",
+    "noMatch": "没有匹配的宾客。",
+    "status": {
+      "yes": "{max} 个名额中 {count} 人出席",
+      "no": "不出席",
+      "pending": "未回复，{max} 个名额"
+    },
+    "expected": "预计出席：{names}",
+    "coming": "出席：{names}",
+    "notComing": "不出席：{names}",
+    "new": "{name}（新增）",
+    "answers": "查看回答",
+    "whatsapp": "通过 WhatsApp 发送",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "edit": "编辑",
+    "deleteText": "其信息和回答将被删除，链接也会失效。此操作无法撤销。",
+    "share": "致{group}：{hosts}要结婚了！请打开请柬并在此确认：{link}",
+    "form": {
+      "name": "组名",
+      "nameHint": "例如：佩雷斯一家。该组打开链接时可见。",
+      "seats": "名额",
+      "phone": "WhatsApp（可选）",
+      "phoneHint": "含国家代码：54 9 11 2233 4455。",
+      "email": "邮箱（可选）",
+      "people": "预计出席的人（可选）",
+      "peopleHint": "该组可勾选出席者，也可以换人。",
+      "person": "第 {number} 位",
+      "addPerson": "添加一位",
+      "removePerson": "移除第 {number} 位",
+      "save": "保存分组",
+      "seatsTaken": "已确认的人数超过该名额。",
+      "errors": {
+        "name": "请输入组名。",
+        "seats": "请输入 1 到 20 之间的数字。",
+        "phone": "请输入含国家代码的完整号码。",
+        "email": "请检查邮箱。",
+        "people": "人数超过名额。",
+        "person": "请输入姓名或移除此人。"
+      }
+    },
+    "many": {
+      "label": "每行一组：名称、名额、WhatsApp",
+      "hint": "也可以从 Excel 粘贴这些列。WhatsApp 可不填。",
+      "example": "佩雷斯一家, 4, 5491122334455",
+      "save": "添加分组",
+      "empty": "请至少输入一组。",
+      "tooMany": "每次最多添加 {max} 组。",
+      "lines": "请检查第 {lines} 行：名称、1 至 20 的名额和完整的 WhatsApp 号码。"
+    },
+    "tooMany": "一份请柬无法容纳这么多分组。"
+  },
+  "Questions": {
+    "title": "问题",
+    "intro": "宾客确认时回答。请使用请柬的语言填写。",
+    "count": "{count} / {max} 个问题",
+    "notIncluded": "您的套餐仅询问出席人员。升级后可添加自定义问题。",
+    "seePlans": "查看套餐",
+    "over": "您的套餐只显示前 {max} 个，其余会保留。",
+    "ready": "可直接添加",
+    "add": "自己写一个问题",
+    "text": "问题内容",
+    "type": "回答方式",
+    "types": {
+      "yesNo": "是或否",
+      "text": "简短文字",
+      "choice": "选项"
+    },
+    "scope": "提问对象",
+    "scopes": {
+      "person": "每位出席者",
+      "group": "每组一次"
+    },
+    "required": "必答",
+    "multiple": "可多选",
+    "option": "选项 {number}",
+    "addOption": "添加选项",
+    "removeOption": "移除选项 {number}",
+    "save": "保存问题",
+    "edit": "编辑",
+    "deleteText": "已收到的回答也会被删除。",
+    "answered": "该问题已有回答：可以修改文字和添加选项，但不能更改类型或删除选项。",
+    "errors": {
+      "text": "请输入问题。",
+      "options": "请至少填写两个选项。",
+      "option": "请填写或移除此选项。"
+    },
+    "presets": {
+      "menu": "您想选择哪种菜单？",
+      "menuClassic": "传统",
+      "menuVegetarian": "素食",
+      "menuVegan": "纯素",
+      "menuGlutenFree": "无麸质",
+      "allergy": "有食物过敏或饮食禁忌吗？",
+      "wheelchair": "是否使用轮椅？",
+      "transport": "需要接送吗？",
+      "song": "哪首歌一定要播放？"
+    }
   }
 }

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { demoInvitation } from "@/invitations/demo";
+import { demoInvitation, sampleRsvp } from "@/invitations/demo";
 import { InvitationView } from "@/invitations/invitation-view";
 import { PreviewBridge } from "@/invitations/preview-bridge";
+import { questionPresets } from "@/invitations/question-presets";
 
 type Props = PageProps<"/[locale]/demo/vista">;
 
@@ -23,11 +24,13 @@ export default async function DemoInvitationPage({ params, searchParams }: Props
   const invitation = demoInvitation(locale, await searchParams);
   if (!invitation) notFound();
 
+  const rsvp = sampleRsvp((await questionPresets(locale)).slice(0, 2));
+
   return (
     <>
       <PreviewBridge />
       {/* `key`: al cambiar de modelo, el sobre arranca cerrado otra vez. */}
-      <InvitationView key={invitation.template} invitation={invitation} />
+      <InvitationView key={invitation.template} invitation={invitation} rsvp={rsvp} />
     </>
   );
 }

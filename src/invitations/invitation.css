@@ -3,6 +3,7 @@
 .inv {
   --inv-pad: 9cqw;
   --inv-title-size: 2rem;
+  --inv-error: #a3161a;
   color-scheme: light;
   position: relative;
   min-height: 100dvh;
@@ -91,4 +92,50 @@ html:has(.inv-envelope[data-state="closed"]) {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Formulario de confirmación */
+.inv-field {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.375rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--inv-ink) 45%, transparent);
+  border-radius: min(var(--inv-radius, 0.5rem), 0.75rem);
+  background: rgb(255 255 255 / 0.75);
+  color: inherit;
+  font: inherit;
+}
+.inv-field[aria-invalid] {
+  border: 2px solid var(--inv-error);
+}
+.inv-error {
+  color: var(--inv-error);
+  font-weight: 600;
+}
+.inv-choice {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--inv-radius, 0.5rem);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--inv-ink) 45%, transparent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.inv-choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: currentColor;
+}
+.inv-choice:has(:checked) {
+  background: var(--inv-accent);
+  box-shadow: none;
+  color: var(--inv-on-accent);
+}
+.inv-choice:has(:focus-visible) {
+  outline: 2px solid var(--inv-ink);
+  outline-offset: 3px;
 }

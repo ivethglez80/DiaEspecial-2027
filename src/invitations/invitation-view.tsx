@@ -5,6 +5,7 @@ import { getManifest, loadTemplate } from "./templates";
 import type {
   CoreKey,
   FlowFeatureKey,
+  RsvpAccess,
   SectionKey,
   SectionProps,
   Sections,
@@ -33,6 +34,7 @@ function renderSection(
   key: SectionKey,
   sections: Sections,
   invitation: Invitation,
+  rsvp?: RsvpAccess,
 ): ReactNode {
   const isCore = CORE.includes(key);
   if (key === "message" && !invitation.message) return null;
@@ -40,11 +42,11 @@ function renderSection(
   if (content === null) return null;
   // `content` siempre corresponde a `key`; TypeScript no puede seguirlo acá.
   const Section = sections[key] as ComponentType<SectionProps<unknown>>;
-  return <Section key={key} invitation={invitation} content={content} />;
+  return <Section key={key} invitation={invitation} content={content} rsvp={key === "rsvp" ? rsvp : undefined} />;
 }
 
 /** Modelo + funcionalidades + datos = invitación. */
-export async function InvitationView({ invitation }: { invitation: Invitation }) {
+export async function InvitationView({ invitation, rsvp }: { invitation: Invitation; rsvp?: RsvpAccess }) {
   const manifest = getManifest(invitation.template);
   const template: Template = await loadTemplate(manifest.key);
   const sections: Sections = { ...baseSections, ...template.sections };
@@ -57,7 +59,7 @@ export async function InvitationView({ invitation }: { invitation: Invitation })
   const page = (
     <div className={`inv-column ${template.columnClassName ?? ""}`}>
       {completeOrder(template.order).map((key) =>
-        renderSection(key, sections, invitation),
+        renderSection(key, sections, invitation, rsvp),
       )}
     </div>
   );

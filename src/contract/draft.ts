@@ -59,6 +59,7 @@ const initialContent: Partial<Record<FeatureKey, unknown>> = {
   envelope: {},
   countdown: {},
   calendar: { durationHours: 8 },
+  rsvp: { maxSeats: 4 },
 };
 
 /** Las que tienen algo para completar, además de prenderse o apagarse. */
@@ -69,6 +70,7 @@ export const FORM_FEATURES = [
   "dressCode",
   "gallery",
   "bank",
+  "rsvp",
 ] as const satisfies FeatureKey[];
 export type FormFeature = (typeof FORM_FEATURES)[number];
 

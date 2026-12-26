@@ -8,7 +8,7 @@ import {
   type Draft,
   type FormFeature,
 } from "@/contract/draft";
-import { featureContent, type FeatureContent } from "@/contract/invitation";
+import { featureContent, MAX_SEATS, type FeatureContent } from "@/contract/invitation";
 import { apiSend } from "@/lib/api-client";
 import { shrinkImage } from "@/lib/image";
 import { quietButton } from "../styles";
@@ -431,6 +431,52 @@ function BankForm({ draft, onSaved }: FeatureFormProps) {
   );
 }
 
+function RsvpForm({ draft, onSaved }: FeatureFormProps) {
+  const t = useTranslations("Editor.rsvp");
+  const saved = savedContent(draft, "rsvp");
+  const isGeneral = draft.guestMode === "general";
+  return (
+    <StepForm
+      {...featureStep(draft, "rsvp")}
+      onSaved={onSaved}
+      read={(text) => ({
+        deadline: text("deadline"),
+        // En la personalizada, los lugares son de cada grupo.
+        maxSeats: isGeneral ? Number(text("maxSeats") ?? NaN) : (saved?.maxSeats ?? 4),
+        note: text("note"),
+      })}
+    >
+      {(errorOf) => (
+        <>
+          <TextField
+            name="rsvp.deadline"
+            type="date"
+            max={draft.eventLocal?.slice(0, 10)}
+            label={t("deadline")}
+            hint={t("deadlineHint")}
+            defaultValue={saved?.deadline}
+          />
+          {isGeneral && (
+            <TextField
+              name="rsvp.maxSeats"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={MAX_SEATS}
+              label={t("maxSeats")}
+              hint={t("maxSeatsHint")}
+              defaultValue={saved?.maxSeats}
+              error={errorOf("maxSeats", "seats")}
+            />
+          )}
+          <TextField multiline name="rsvp.note" label={t("note")} maxLength={300} defaultValue={saved?.note} />
+          <p className="text-sm text-muted">{t("links")}</p>
+        </>
+      )}
+    </StepForm>
+  );
+}
+
 export const featureForms: Record<FormFeature, ComponentType<FeatureFormProps>> = {
   music: MusicForm,
   calendar: CalendarForm,
@@ -438,4 +484,5 @@ export const featureForms: Record<FormFeature, ComponentType<FeatureFormProps>> 
   dressCode: DressCodeForm,
   gallery: GalleryForm,
   bank: BankForm,
+  rsvp: RsvpForm,
 };

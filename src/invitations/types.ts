@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import type { Rsvp } from "@/contract/guests";
 import type {
   FeatureContent,
   FeatureKey,
@@ -6,9 +7,14 @@ import type {
   InvitationLocale,
 } from "@/contract/invitation";
 
+/** La confirmación y a dónde se envía. Con `slug` vacío es una muestra. */
+export type RsvpAccess = Rsvp & { slug: string | null; token?: string };
+
 export type SectionProps<Content = undefined> = {
   invitation: Invitation;
   content: Content;
+  /** Solo le llega a la sección `rsvp`. */
+  rsvp?: RsvpAccess;
 };
 
 /** Partes que tiene toda invitación, sin importar el plan. */

@@ -1,24 +1,19 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useState, useSyncExternalStore, type FormEvent } from "react";
-import type { Draft } from "@/contract/draft";
+import { useState, type FormEvent } from "react";
+import { draftFeature, type Draft } from "@/contract/draft";
 import { publishInputSchema, SLUG_MAX, suggestSlug } from "@/contract/order";
 import { Link } from "@/i18n/navigation";
+import { useOrigin } from "@/lib/use-origin";
 import { CopyButton } from "../copy-button";
 import { primaryButton, quietButton } from "../styles";
 import { TextField } from "../text-field";
 import { SaveErrorMessage, useSave } from "../ui";
 
-const useOrigin = () =>
-  useSyncExternalStore(
-    () => () => {},
-    () => window.location.origin,
-    () => "",
-  );
-
 export function PublishPanel({ draft, isComplete }: { draft: Draft; isComplete: boolean }) {
   const t = useTranslations("Publish");
+  const tGuests = useTranslations("Guests");
   const format = useFormatter();
   const origin = useOrigin();
   const { save, isSaving, error } = useSave();
@@ -54,6 +49,9 @@ export function PublishPanel({ draft, isComplete }: { draft: Draft; isComplete: 
 
   if (publication?.isPublished) {
     const url = `${origin}/${draft.locale}/i/${publication.slug}`;
+    const rsvp = draftFeature(draft, "rsvp");
+    // Con cupos, el link que sirve para confirmar es el de cada grupo.
+    const isPerGroup = draft.guestMode === "personalized" && rsvp.included && rsvp.enabled;
     const names = draft.hosts?.map(({ name }) => name).join(" & ");
     return (
       <section className="mt-6 rounded-xl bg-liner p-6">
@@ -65,15 +63,22 @@ export function PublishPanel({ draft, isComplete }: { draft: Draft; isComplete: 
         </p>
         <p className="mt-2">{t("onlineUntil", { date: day(publication.expiresAt) })}</p>
         {endsBeforeEvent && <p className="mt-2 font-medium text-danger">{t("endsBefore")}</p>}
+        {isPerGroup && <p className="mt-2">{tGuests("personalized")}</p>}
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(`${names}: ${url}`)}`}
-            target="_blank"
-            rel="noopener"
-            className={primaryButton}
-          >
-            {t("whatsapp")}
-          </a>
+          {isPerGroup ? (
+            <Link href={`/panel/${draft.id}/invitados`} className={primaryButton}>
+              {t("sendToGroups")}
+            </Link>
+          ) : (
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`${names}: ${url}`)}`}
+              target="_blank"
+              rel="noopener"
+              className={primaryButton}
+            >
+              {t("whatsapp")}
+            </a>
+          )}
           <CopyButton value={url} label={t("copy")} copiedLabel={t("copied")} />
           <button
             type="button"

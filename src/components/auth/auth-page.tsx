@@ -20,6 +20,13 @@ export function AuthPage({
       </h1>
       <p className="mt-3 text-muted">{t(`${mode}.intro`)}</p>
       <AuthForm mode={mode} returnTo={returnTo} />
+      {mode === "signIn" && (
+        <p className="mt-6 text-sm">
+          <Link href="/recuperar" className="underline underline-offset-4 hover:text-accent">
+            {t("forgot.link")}
+          </Link>
+        </p>
+      )}
       <p className="mt-6 text-sm text-muted">
         {t(`${mode}.question`)}{" "}
         <Link

@@ -9,6 +9,7 @@ const sections = [
   { href: "/admin/planes", key: "plans" },
   { href: "/admin/modelos", key: "templates" },
   { href: "/admin/sponsors", key: "sponsors" },
+  { href: "/admin/emails", key: "emails" },
   { href: "/admin/ajustes", key: "settings" },
 ] as const;
 

@@ -8,7 +8,7 @@ import { SaveErrorMessage, useSave } from "../ui";
 
 export type StepProps = { id: string; onSaved: () => void };
 export type StepErrorKey =
-  | "required" | "date" | "link" | "duration" | "alias" | "photos" | "music" | "items";
+  | "required" | "date" | "link" | "duration" | "alias" | "photos" | "music" | "items" | "seats";
 /** Texto del error de un campo, si lo tiene. */
 export type ErrorOf = (path: string, key?: StepErrorKey) => string | undefined;
 

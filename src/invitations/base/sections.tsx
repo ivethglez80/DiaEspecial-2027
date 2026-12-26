@@ -7,6 +7,7 @@ import { CopyButton } from "@/components/copy-button";
 import { CountdownClock } from "./countdown-clock";
 import { EnvelopeShell } from "./envelope-shell";
 import { MusicPlayer } from "./music-player";
+import { RsvpForm } from "./rsvp-form";
 
 // Versión sencilla de cada sección. Toma colores, fuentes y alineación del
 // modelo, y se usa cuando este no tiene una propia.
@@ -229,6 +230,38 @@ export function Bank({ content }: SectionProps<FeatureContent<"bank">>) {
   );
 }
 
+export function RsvpSection({ invitation, content, rsvp }: SectionProps<FeatureContent<"rsvp">>) {
+  const t = useTranslations("Invitation.rsvp");
+  const format = useFormatter();
+  if (!rsvp) return null;
+  const { group } = rsvp;
+  return (
+    <section className="inv-section">
+      <h2 className="inv-title">{t("title")}</h2>
+      {group && rsvp.mode === "personalized" && (
+        <p className="mt-3 text-xl">{t("group", { name: group.name, count: rsvp.maxSeats })}</p>
+      )}
+      {content.note && <p className="mt-3 text-pretty whitespace-pre-line">{content.note}</p>}
+      {content.deadline && !rsvp.isClosed && (
+        <p className="mt-3">
+          {t("deadline", {
+            date: format.dateTime(new Date(`${content.deadline}T12:00:00Z`), {
+              day: "numeric",
+              month: "long",
+              timeZone: "UTC",
+            }),
+          })}
+        </p>
+      )}
+      {!group && rsvp.mode === "personalized" ? (
+        <p className="mt-6">{t("personalOnly")}</p>
+      ) : (
+        <RsvpForm rsvp={rsvp} hosts={invitation.hosts.map(({ name }) => name).join(" & ")} />
+      )}
+    </section>
+  );
+}
+
 export function Closing({ invitation }: SectionProps) {
   const t = useTranslations("Invitation");
   const [one, two] = invitation.hosts;
@@ -290,4 +323,5 @@ export const baseSections: Sections = {
   dressCode: DressCode,
   gallery: Gallery,
   bank: Bank,
+  rsvp: RsvpSection,
 };

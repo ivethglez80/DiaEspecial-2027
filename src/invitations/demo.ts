@@ -5,8 +5,10 @@ import {
   type Invitation,
   type InvitationLocale,
 } from "@/contract/invitation";
+import type { QuestionInput } from "@/contract/guests";
 import { DEMO_PARAMS } from "./demo-path";
 import { findManifest } from "./templates";
+import type { RsvpAccess } from "./types";
 
 type Texts = {
   hosts: Invitation["hosts"];
@@ -79,6 +81,19 @@ const texts: Record<InvitationLocale, Texts> = {
   },
 };
 
+/** Confirmación de muestra: se puede completar, pero no envía nada. */
+export const sampleRsvp = (questions: QuestionInput[], maxSeats = 4): RsvpAccess => ({
+  slug: null,
+  mode: "general",
+  maxSeats,
+  isClosed: false,
+  questions: questions.map((question, index) => ({
+    id: `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`,
+    ...question,
+  })),
+  group: null,
+});
+
 /** Un sábado de octubre, siempre en el futuro. */
 function demoDate() {
   const now = new Date();
@@ -124,6 +139,7 @@ export function demoInvitation(
       holder: text.hosts.map(({ name }) => name).join(" & "),
       alias: "ejemplo.no.transferir",
     },
+    rsvp: { maxSeats: 4 },
   };
 
   return invitationSchema.parse({

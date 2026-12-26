@@ -10,6 +10,9 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 /** Archivo propio ("/fotos/1.jpg") o dirección https. */
 const fileUrl = z.string().regex(/^(\/(?!\/)|https:\/\/)\S+$/);
 
+/** Personas por grupo, como mucho. */
+export const MAX_SEATS = 20;
+
 /**
  * Lo que necesita cada funcionalidad. Sumar una clave acá obliga a crear su
  * sección en el front: TypeScript avisa si falta.
@@ -58,6 +61,13 @@ export const featureContent = {
       account: text(40).optional(),
     })
     .refine(({ alias, account }) => alias || account, { path: ["alias"] }),
+  rsvp: z.object({
+    /** Último día para responder, en el lugar de la boda. */
+    deadline: z.iso.date().optional(),
+    /** Personas por respuesta en el link general. */
+    maxSeats: z.number().int().min(1).max(MAX_SEATS),
+    note: text(300).optional(),
+  }),
 };
 
 export type FeatureKey = keyof typeof featureContent;

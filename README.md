@@ -80,6 +80,10 @@ Modelo + funcionalidades + datos = invitación. Se prueban en `/es/demo`.
 El editor de la pareja está en `/panel/[id]` (`src/components/editor`): cada paso
 valida con el mismo esquema que el back y se guarda por separado.
 
+Los invitados y las preguntas están en `/panel/[id]/invitados` y `/preguntas`. La
+confirmación (`src/invitations/base/rsvp-form.tsx`) es igual en todos los modelos;
+en la demo y en la vista previa se puede completar, pero no envía nada.
+
 Cada modelo necesita su captura en `public/templates/<clave>/cover.webp`, de
 780 × 1400: es la que usa la página de inicio.
 
