@@ -61,6 +61,23 @@
       "emailTaken": "Ya hay una cuenta con ese email. Probá ingresar.",
       "tooManyAttempts": "Hubo demasiados intentos. Esperá un minuto y probá de nuevo.",
       "unexpected": "No pudimos conectarnos. Probá de nuevo en un momento."
-    }
+    },
+    "myPanel": "Mi panel"
+  },
+  "Panel": {
+    "title": "Mi panel",
+    "greeting": "Hola, {name}",
+    "invitations": "Tus invitaciones",
+    "empty": "Todavía no tenés ninguna. Muy pronto vas a poder crear la primera desde acá."
+  },
+  "Admin": {
+    "title": "Administración",
+    "clients": "{count, plural, =0 {Todavía no hay clientes registrados.} one {# cliente registrado.} other {# clientes registrados.}}",
+    "empty": "Acá vas a manejar los planes, los modelos y los pedidos."
+  },
+  "Error": {
+    "title": "Algo no salió bien",
+    "message": "No pudimos cargar esta página. Probá de nuevo en un momento.",
+    "retry": "Probar de nuevo"
   }
 }

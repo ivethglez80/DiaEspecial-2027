@@ -1,0 +1,44 @@
+import "server-only";
+import { cookies } from "next/headers";
+import { cache } from "react";
+import { redirect } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { apiUrl } from "./api-url";
+import { homeFor, type Role } from "./roles";
+
+export type User = { id: string; name: string; email: string; role: Role };
+
+/** Llama al back desde el servidor con la sesión del visitante. */
+async function request(path: string) {
+  return fetch(`${apiUrl}/api${path}`, {
+    headers: { cookie: (await cookies()).toString() },
+    cache: "no-store",
+  });
+}
+
+export async function apiGet<T>(path: string): Promise<T> {
+  const res = await request(path);
+  if (!res.ok) throw new Error(`El back respondió ${res.status} en ${path}`);
+  return res.json();
+}
+
+const getUser = cache(async (): Promise<User | null> => {
+  const res = await request("/me");
+  if (res.status === 401) return null;
+  // Un back caído no es lo mismo que no tener sesión.
+  if (!res.ok) throw new Error(`El back respondió ${res.status} en /me`);
+  return res.json();
+});
+
+/**
+ * Exige sesión y, si se indica, un rol. Se llama en cada página protegida y
+ * no en un layout, porque los layouts no se vuelven a ejecutar al navegar.
+ * El back vuelve a comprobar los permisos en cada pedido.
+ */
+export async function requireUser(locale: Locale, role?: Role): Promise<User> {
+  const user = await getUser();
+  if (!user) return redirect({ href: "/ingresar", locale });
+  if (role && user.role !== role)
+    return redirect({ href: homeFor(user.role), locale });
+  return user;
+}

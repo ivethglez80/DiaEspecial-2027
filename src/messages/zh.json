@@ -61,6 +61,23 @@
       "emailTaken": "该邮箱已注册，请尝试登录。",
       "tooManyAttempts": "尝试次数过多，请等一分钟后再试。",
       "unexpected": "无法连接，请稍后再试。"
-    }
+    },
+    "myPanel": "我的面板"
+  },
+  "Panel": {
+    "title": "我的面板",
+    "greeting": "您好，{name}",
+    "invitations": "您的请柬",
+    "empty": "您还没有请柬。很快就可以在这里创建第一份。"
+  },
+  "Admin": {
+    "title": "管理后台",
+    "clients": "{count, plural, =0 {还没有注册客户。} other {已有 # 位注册客户。}}",
+    "empty": "您将在这里管理套餐、模板和订单。"
+  },
+  "Error": {
+    "title": "出了点问题",
+    "message": "无法加载此页面，请稍后再试。",
+    "retry": "重试"
   }
 }

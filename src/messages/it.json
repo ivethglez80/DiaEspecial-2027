@@ -61,6 +61,23 @@
       "emailTaken": "Esiste già un account con questa email. Prova ad accedere.",
       "tooManyAttempts": "Troppi tentativi. Aspetta un minuto e riprova.",
       "unexpected": "Non siamo riusciti a connetterci. Riprova tra poco."
-    }
+    },
+    "myPanel": "Il mio pannello"
+  },
+  "Panel": {
+    "title": "Il mio pannello",
+    "greeting": "Ciao, {name}",
+    "invitations": "I tuoi inviti",
+    "empty": "Non ne hai ancora. Presto potrai creare il primo da qui."
+  },
+  "Admin": {
+    "title": "Amministrazione",
+    "clients": "{count, plural, =0 {Non ci sono ancora clienti registrati.} one {# cliente registrato.} other {# clienti registrati.}}",
+    "empty": "Da qui gestirai i piani, i modelli e gli ordini."
+  },
+  "Error": {
+    "title": "Qualcosa è andato storto",
+    "message": "Non siamo riusciti a caricare questa pagina. Riprova tra poco.",
+    "retry": "Riprova"
   }
 }

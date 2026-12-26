@@ -61,6 +61,23 @@
       "emailTaken": "Já existe uma conta com esse e-mail. Tente entrar.",
       "tooManyAttempts": "Muitas tentativas. Espere um minuto e tente de novo.",
       "unexpected": "Não conseguimos conectar. Tente de novo em instantes."
-    }
+    },
+    "myPanel": "Meu painel"
+  },
+  "Panel": {
+    "title": "Meu painel",
+    "greeting": "Olá, {name}",
+    "invitations": "Seus convites",
+    "empty": "Você ainda não tem nenhum. Em breve vai poder criar o primeiro aqui."
+  },
+  "Admin": {
+    "title": "Administração",
+    "clients": "{count, plural, =0 {Ainda não há clientes cadastrados.} one {# cliente cadastrado.} other {# clientes cadastrados.}}",
+    "empty": "Aqui você vai administrar os planos, os modelos e os pedidos."
+  },
+  "Error": {
+    "title": "Algo deu errado",
+    "message": "Não conseguimos carregar esta página. Tente de novo em instantes.",
+    "retry": "Tentar de novo"
   }
 }

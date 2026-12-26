@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
+import { homeFor } from "@/lib/roles";
 import { TextField } from "./text-field";
 import {
   PASSWORD_MAX,
@@ -25,9 +26,8 @@ export function AuthForm({ mode }: { mode: "signIn" | "signUp" }) {
   const [showPassword, setShowPassword] = useState(false);
 
   // Vale tanto al terminar el formulario como al llegar con sesión iniciada.
-  // TODO: llevar al panel de cada rol cuando exista.
   useEffect(() => {
-    if (session) router.replace("/");
+    if (session) router.replace(homeFor(session.user.role));
   }, [session, router]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
