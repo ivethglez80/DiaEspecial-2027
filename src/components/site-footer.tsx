@@ -9,7 +9,7 @@ export function SiteFooter() {
         {t.rich("credit", {
           link: (chunks) => (
             <a
-              href="https://codigo27.com.ar"
+              href="https://www.codigo27.com.ar/"
               target="_blank"
               rel="noopener"
               className="text-foreground underline underline-offset-4 hover:text-accent"
