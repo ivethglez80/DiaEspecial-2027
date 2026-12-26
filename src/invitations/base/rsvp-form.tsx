@@ -13,7 +13,7 @@ import {
   type Question,
 } from "@/contract/guests";
 import { apiSend } from "@/lib/api-client";
-import { readStored, replyKey, store } from "@/lib/browser-store";
+import { participantKey, readStored, replyKey, store } from "@/lib/browser-store";
 import { useOrigin } from "@/lib/use-origin";
 import { entryPath } from "../entry-path";
 import type { RsvpAccess } from "../types";
@@ -115,9 +115,12 @@ export function RsvpForm({ rsvp, hosts }: { rsvp: RsvpAccess; hosts: string }) {
     if (slug) {
       setIsSending(true);
       const path = `/public/invitations/${slug}/replies`;
-      const result = token
-        ? await apiSend("PUT", `${path}/${token}`, parsed.data)
-        : await apiSend("POST", path, parsed.data);
+      // Si ya participó con su nombre, completa eso: regalos y fotos siguen siendo suyos.
+      const known = token ?? (isGeneral ? readStored(participantKey(slug)) : null);
+      let result = await (known
+        ? apiSend("PUT", `${path}/${known}`, parsed.data)
+        : apiSend("POST", path, parsed.data));
+      if (!token && known && !result.ok && result.error === "missing") result = await apiSend("POST", path, parsed.data);
       setIsSending(false);
       if (!result.ok) {
         setFailure(result.error === "conflict" || result.error === "missing" ? "closed" : "unexpected");
@@ -125,7 +128,11 @@ export function RsvpForm({ rsvp, hosts }: { rsvp: RsvpAccess; hosts: string }) {
       }
       token = (result.data as { token: string }).token;
       // Sin permiso para guardar, igual ve su link en pantalla.
-      if (isGeneral) store(storageKey, token);
+      if (isGeneral) {
+        store(storageKey, token);
+        // Desde acá ya respondió: otra persona en este celular empieza de cero.
+        store(participantKey(slug), null);
+      }
     }
     const names = people.filter((person) => isComing && person.isComing).map((person) => person.name);
     // Ya mismo: el formulario es mucho más alto que el agradecimiento.

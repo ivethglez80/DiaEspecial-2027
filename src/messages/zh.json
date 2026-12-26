@@ -39,7 +39,9 @@
       "choose": "选择{plan}",
       "photos": "照片集，最多 {count} 张",
       "questions": "{count, plural, =0 {确认出席} other {确认出席，最多 # 个自定义问题}}",
-      "guestPhotos": "宾客照片，婚礼后保存 {days} 天"
+      "guestPhotos": "宾客照片，婚礼后保存 {days} 天",
+      "languages": "最多可另译成 {count} 种语言",
+      "special": "特别版块：{list}"
     },
     "custom": {
       "title": "想要独一无二的设计？",
@@ -124,7 +126,11 @@
       "questions": "问题",
       "door": "签到",
       "photos": "照片",
-      "report": "报告"
+      "report": "报告",
+      "gifts": "礼物",
+      "quiz": "问答",
+      "contributions": "留言与点歌",
+      "translations": "翻译"
     }
   },
   "Admin": {
@@ -191,6 +197,9 @@
         "guestPhotos": {
           "photos": "每组照片数",
           "days": "婚礼后保存天数"
+        },
+        "translation": {
+          "languages": "原文以外的语言数"
         }
       },
       "errors": {
@@ -428,6 +437,114 @@
         "closed": "无法再上传照片。",
         "unexpected": "操作未完成，请检查网络后重试。"
       }
+    },
+    "language": "语言",
+    "ceremonyTitle": "婚礼仪式",
+    "guest": {
+      "title": "请问您是？",
+      "name": "您的姓名",
+      "continue": "继续",
+      "cancel": "取消",
+      "sample": "这是预览，内容不会发送。",
+      "groupOnly": "如需参与，请打开您的专属链接。",
+      "unexpected": "操作未完成，请检查网络后重试。"
+    },
+    "gifts": {
+      "title": "礼物清单",
+      "intro": "如果您想送我们礼物，请先预订，其他宾客会看到它已被选走。",
+      "see": "查看礼物",
+      "seeOf": "查看礼物：{name}",
+      "reserve": "预订",
+      "reserveOf": "预订：{name}",
+      "reserved": "已被预订",
+      "mine": "您已预订",
+      "release": "取消预订",
+      "taken": "刚刚被其他宾客预订，请选择另一件。",
+      "tooMany": "最多可预订 {max} 件礼物。"
+    },
+    "quiz": {
+      "title": "您有多了解我们？",
+      "score": "答对 {score} / {total} 题",
+      "right": "正确答案",
+      "yours": "您的选择",
+      "submit": "查看得分",
+      "incomplete": "请回答所有问题。"
+    },
+    "songs": {
+      "title": "您想在婚礼上听哪首歌？",
+      "intro": "将它加入婚礼歌单。",
+      "closed": "点歌已截止。",
+      "song": "歌名",
+      "artist": "歌手（可选）",
+      "add": "点歌",
+      "by": "{name} 点歌",
+      "remove": "移除",
+      "removeOf": "移除{name}",
+      "tooMany": "最多可点 {max} 首歌。"
+    },
+    "guestbook": {
+      "title": "签名簿",
+      "text": "给我们写几句话",
+      "visible": "其他宾客也能看到。",
+      "submit": "签名",
+      "remove": "删除",
+      "tooMany": "最多可留言 {max} 条。"
+    },
+    "seating": {
+      "title": "您的座位"
+    },
+    "reception": {
+      "title": "婚宴"
+    },
+    "parents": {
+      "title": "承蒙双方父母祝福",
+      "of": "{name}的父母"
+    },
+    "godparents": {
+      "title": "我们的教父教母",
+      "roles": {
+        "honor": "荣誉教父教母",
+        "velacion": "守烛教父教母",
+        "anillos": "戒指教父教母",
+        "arras": "金币教父教母",
+        "lazo": "绳结教父教母",
+        "ramo": "捧花教父教母",
+        "pastel": "蛋糕教父教母",
+        "biblia": "圣经教父教母",
+        "brindis": "祝酒教父教母"
+      }
+    },
+    "party": {
+      "title": "伴郎伴娘团",
+      "roles": {
+        "bridesmaid": "伴娘",
+        "groomsman": "伴郎",
+        "page": "花童"
+      }
+    },
+    "story": {
+      "title": "我们的故事"
+    },
+    "memorial": {
+      "title": "永远与我们同在"
+    },
+    "teaCeremony": {
+      "title": "敬茶仪式",
+      "relatives": "参加者"
+    },
+    "lodging": {
+      "title": "住宿推荐",
+      "transport": "交通安排",
+      "link": "查看网站",
+      "linkOf": "查看{name}的网站"
+    },
+    "livestream": {
+      "title": "远程观礼",
+      "intro": "如无法到场，您可以在线观看婚礼直播。",
+      "watch": "观看直播"
+    },
+    "faq": {
+      "title": "常见问题"
     }
   },
   "Demo": {
@@ -450,7 +567,23 @@
       "bank": "礼金信息",
       "rsvp": "确认出席",
       "guestPhotos": "宾客照片",
-      "checkIn": "二维码签到"
+      "checkIn": "二维码签到",
+      "reception": "仪式与宴会分场地",
+      "parents": "双方父母",
+      "godparents": "教父教母",
+      "party": "伴郎伴娘",
+      "story": "我们的故事",
+      "memorial": "缅怀",
+      "teaCeremony": "敬茶仪式",
+      "lodging": "住宿与交通",
+      "livestream": "婚礼直播",
+      "faq": "常见问题",
+      "gifts": "礼物清单",
+      "quiz": "新人小问答",
+      "songs": "点歌",
+      "guestbook": "签名簿",
+      "seating": "座位安排",
+      "translation": "多语言翻译"
     },
     "empty": "暂时没有可显示的模板。"
   },
@@ -467,6 +600,15 @@
       "invalid": "部分内容无效，请检查后重新保存。",
       "unexpected": "保存失败，请稍后重试。",
       "conflict": "现在无法执行此操作，请刷新页面后重试。"
+    },
+    "photo": {
+      "add": "添加照片",
+      "change": "更换照片",
+      "remove": "移除照片",
+      "removeOf": "移除{name}的照片",
+      "of": "{name}的照片",
+      "uploading": "正在上传…",
+      "failed": "上传失败，请重试或换一张照片。"
     }
   },
   "Editor": {
@@ -561,7 +703,8 @@
       "music": "请选择已包含的歌曲或上传一首。",
       "file": "上传失败。文件必须是 MP3 或 M4A，且小于 10 MB。",
       "items": "请至少添加一个环节。",
-      "seats": "请输入 1 到 20 之间的数字。"
+      "seats": "请输入 1 到 20 之间的数字。",
+      "one": "请至少添加一项。"
     },
     "rsvp": {
       "deadline": "回复截止日期（可选）",
@@ -571,7 +714,47 @@
       "note": "备注（可选）",
       "links": "问题和宾客名单有单独的页面，请见上方。"
     },
-    "checkInHint": "确认出席的宾客会收到二维码，到场时出示。"
+    "checkInHint": "确认出席的宾客会收到二维码，到场时出示。",
+    "hints": {
+      "quiz": "请在上方的专属页面中编写题目。",
+      "seating": "请在“宾客”中安排座位。",
+      "translation": "请在上方的专属页面中选择语言。"
+    },
+    "special": {
+      "item": "第 {number} 项",
+      "remove": "移除{name}",
+      "receptionIntro": "您在“资料”中填写的地点和时间将作为仪式的地点和时间。",
+      "parentsOf": "{name}的父母",
+      "parentsNumber": "父母（第 {number} 组）",
+      "parentsHint": "其中一项可以留空。",
+      "role": "角色",
+      "names": "姓名",
+      "name": "姓名",
+      "addGodparents": "添加教父教母",
+      "addPerson": "添加人员",
+      "addMoment": "添加时刻",
+      "addPlace": "添加住宿",
+      "addQuestion": "添加问题",
+      "title": "标题",
+      "when": "时间（可选）",
+      "whenHint": "例如：2020 年夏天。",
+      "text": "内容",
+      "namesByLine": "姓名，每行一个",
+      "message": "留言（可选）",
+      "place": "地点（可选）",
+      "relatives": "参加者（可选）",
+      "relativesHint": "例如：父母、祖父母、叔伯姑姨。",
+      "note": "说明（可选）",
+      "placeName": "住宿名称",
+      "link": "链接（可选）",
+      "transport": "交通（可选）",
+      "transportHint": "班车、停车或返程方式。",
+      "streamUrl": "直播链接",
+      "streamHint": "来自 YouTube、Zoom 或其他平台。",
+      "question": "问题",
+      "answer": "回答",
+      "giftsIntro": "请在上方的专属页面中添加礼物。至少添加一件后，此版块才会显示。"
+    }
   },
   "Checkout": {
     "title": "为请柬付款",
@@ -718,7 +901,10 @@
       "lines": "请检查第 {lines} 行：名称、1 至 20 的名额和完整的 WhatsApp 号码。"
     },
     "tooMany": "一份请柬无法容纳这么多分组。",
-    "arrived": "已到场：{names}"
+    "arrived": "已到场：{names}",
+    "table": "桌号",
+    "tableOf": "{name}的桌号",
+    "saveTable": "保存桌号"
   },
   "Questions": {
     "title": "问题",
@@ -832,6 +1018,91 @@
     "photoCount": "{count, plural, =0 {还没有上传照片。} other {已上传 # 张照片。}}",
     "photosUntil": "保存至{date}。",
     "photosPurged": "保存期已过，照片已删除。",
-    "seePhotos": "查看照片"
+    "seePhotos": "查看照片",
+    "gifts": "礼物",
+    "giftFree": "未预订",
+    "quiz": "小问答",
+    "noPlayers": "还没有人参加。",
+    "score": "{score} / {total}",
+    "rightAnswer": "{answer}（正确）"
+  },
+  "Extras": {
+    "notIncluded": "您的套餐不包含“{feature}”。",
+    "off": "宾客目前看不到：“{feature}”已关闭。",
+    "goSections": "前往版块设置",
+    "seePlans": "查看套餐"
+  },
+  "Gifts": {
+    "title": "礼物清单",
+    "intro": "宾客可预订想送的礼物，避免重复。只有您能看到预订人。",
+    "empty": "清单中还没有礼物。",
+    "add": "添加礼物",
+    "new": "新礼物",
+    "name": "礼物",
+    "description": "说明（可选）",
+    "link": "商店链接（可选）",
+    "linkHint": "宾客将自行在该网站购买。",
+    "save": "保存礼物",
+    "edit": "编辑",
+    "free": "未预订",
+    "reservedBy": "{name} 已预订",
+    "release": "取消预订",
+    "releaseOf": "取消{name}的预订",
+    "deleteText": "它将不再显示在请柬中。",
+    "deleteReserved": "已有宾客预订，删除后请告知对方。",
+    "errors": {
+      "name": "请填写礼物名称。",
+      "link": "地址必须以 https:// 开头。"
+    }
+  },
+  "Quiz": {
+    "title": "小问答",
+    "intro": "关于您二位的小问答。每组宾客只能参加一次，完成后可看到正确答案。",
+    "empty": "还没有题目。",
+    "add": "添加题目",
+    "text": "题目",
+    "answerIs": "正确答案：{answer}",
+    "optionsHint": "填写选项并标记正确答案。",
+    "option": "选项 {number}",
+    "isRight": "选项 {number} 为正确答案",
+    "addOption": "添加选项",
+    "removeOption": "移除选项 {number}",
+    "save": "保存题目",
+    "edit": "编辑",
+    "deleteText": "已收到的回答也会被删除。",
+    "answered": "已有宾客作答：可以修改文字，但不能更改选项或正确答案。",
+    "errors": {
+      "text": "请填写题目。",
+      "option": "请填写选项。",
+      "correct": "请标记正确答案。"
+    }
+  },
+  "Contributions": {
+    "title": "留言与点歌",
+    "intro": "宾客在请柬中留下的内容。",
+    "entries": "签名簿",
+    "noEntries": "还没有人签名。",
+    "songs": "点播歌曲",
+    "noSongs": "还没有人点歌。",
+    "deleteSong": "它将从歌单中移除。",
+    "hidden": "已隐藏：请柬中不可见。",
+    "hide": "隐藏",
+    "show": "显示",
+    "hideOf": "隐藏{name}的留言",
+    "showOf": "显示{name}的留言"
+  },
+  "Translations": {
+    "title": "翻译",
+    "intro": "宾客打开请柬时可选择语言。此处翻译您自己填写的内容，其余部分已有译文。",
+    "choose": "最多选择 {count} 种语言",
+    "original": "原文语言：{language}。",
+    "noTexts": "还没有需要翻译的内容。",
+    "pending": "还有 {count} 条内容未翻译。",
+    "complete": "已全部翻译。",
+    "hint": "请用该语言填写每条内容。如需帮助，可在新标签页中打开 Google 翻译，复制译文，核对后粘贴到此处。",
+    "google": "在 Google 翻译中打开",
+    "saveHint": "保存后宾客将看到此版本，留空的内容会以原文显示。",
+    "save": "保存并显示",
+    "saved": "已保存，请柬中已可见。"
   }
 }

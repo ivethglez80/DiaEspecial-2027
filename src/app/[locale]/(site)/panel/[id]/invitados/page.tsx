@@ -46,6 +46,8 @@ export default async function GuestsPage({ params }: Props) {
         {...list}
         invitationId={draft.id}
         isPersonalized={isPersonalized}
+        hasTables={"seating" in draft.plan.features}
+        canTranslate={"translation" in draft.plan.features}
         linkPath={publication && `/${draft.locale}/i/${publication.slug}/`}
         shareText={tShare("share", {
           group: "{group}",

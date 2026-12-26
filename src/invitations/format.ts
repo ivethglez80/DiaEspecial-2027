@@ -41,7 +41,7 @@ export function clockTime(time: string) {
   return new Date(`2000-01-01T${time}:00Z`);
 }
 
-export function mapLink({ venue }: Invitation) {
+export function mapLink({ venue }: Pick<Invitation, "venue">) {
   if (venue.mapUrl) return venue.mapUrl;
   const query = new URLSearchParams({
     api: "1",

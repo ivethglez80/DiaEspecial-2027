@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { getFeature } from "@/contract/invitation";
-import { demoInvitation, sampleAlbum, sampleRsvp } from "@/invitations/demo";
+import { demoInvitation, sampleAlbum, sampleExtras, sampleRsvp } from "@/invitations/demo";
 import { InvitationView } from "@/invitations/invitation-view";
 import { PreviewBridge } from "@/invitations/preview-bridge";
 import { questionPresets } from "@/invitations/question-presets";
@@ -31,7 +31,7 @@ export default async function DemoInvitationPage({ params, searchParams }: Props
     <>
       <PreviewBridge />
       {/* `key`: al cambiar de modelo, el sobre arranca cerrado otra vez. */}
-      <InvitationView key={invitation.template} invitation={invitation} rsvp={rsvp} album={sampleAlbum()} />
+      <InvitationView key={invitation.template} invitation={invitation} rsvp={rsvp} album={sampleAlbum()} extras={sampleExtras(invitation)} />
     </>
   );
 }

@@ -10,11 +10,11 @@ import { apiGet } from "@/lib/server-api";
 
 // Lo comparten el link general y el de cada grupo.
 
-/** La invitación publicada, siempre en el idioma que eligió la pareja. */
+/** La invitación publicada. En un idioma que la pareja no ofrece, va al original. */
 const getPublished = cache(async (locale: Locale, slug: string, token?: string) => {
   const path = `/public/invitations/${encodeURIComponent(slug)}`;
   const published = await apiGet<PublicInvitation>(
-    token ? `${path}/replies/${encodeURIComponent(token)}` : path,
+    `${token ? `${path}/replies/${encodeURIComponent(token)}` : path}?locale=${locale}`,
   );
   const { invitation } = published;
   if (invitation.locale !== locale)
@@ -49,12 +49,13 @@ export async function publishedMetadata(locale: Locale, slug: string, token?: st
 }
 
 export async function PublishedInvitation({ locale, slug, token }: { locale: Locale; slug: string; token?: string }) {
-  const { invitation, rsvp, album } = await getPublished(locale, slug, token);
+  const { invitation, rsvp, album, extras } = await getPublished(locale, slug, token);
   return (
     <InvitationView
       invitation={invitation}
       rsvp={rsvp ? { ...rsvp, slug, token } : undefined}
       album={album ? { ...album, slug, token } : undefined}
+      extras={{ ...extras, slug, token }}
     />
   );
 }

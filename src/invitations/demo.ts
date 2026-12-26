@@ -1,14 +1,18 @@
 import {
   FEATURE_KEYS,
+  getFeature,
   invitationSchema,
+  LOCALES,
   type FeatureKey,
   type Invitation,
   type InvitationLocale,
 } from "@/contract/invitation";
+import type { Gift, QuizQuestion } from "@/contract/extras";
 import type { QuestionInput } from "@/contract/guests";
 import { DEMO_PARAMS } from "./demo-path";
+import { demoExtras, sampleGifts, sampleQuiz } from "./demo-extras";
 import { findManifest } from "./templates";
-import type { AlbumAccess, RsvpAccess } from "./types";
+import type { AlbumAccess, ExtrasAccess, RsvpAccess } from "./types";
 
 type Texts = {
   hosts: Invitation["hosts"];
@@ -102,6 +106,36 @@ export const sampleAlbum = (maxPhotos = 20): AlbumAccess => ({
   needsGroupLink: false,
 });
 
+/**
+ * Regalos, quiz, canciones y firmas para mirar. Sin `own`, todo es de ejemplo;
+ * en la vista previa de la pareja se muestra lo que ya cargó.
+ */
+export function sampleExtras(invitation: Invitation, own?: { gifts: Gift[]; quiz: QuizQuestion[] }): ExtrasAccess {
+  const { locale } = invitation;
+  const text = demoExtras[locale];
+  const has = (key: FeatureKey) => getFeature(invitation, key) !== null;
+  const { gifts, quiz } = own ?? { gifts: sampleGifts(locale), quiz: sampleQuiz(locale) };
+  const mark = { id: "sample", isMine: false };
+  return {
+    slug: null,
+    needsGroupLink: false,
+    hasGroup: false,
+    gifts:
+      has("gifts") && gifts.length
+        ? gifts.map(({ reservedBy, ...gift }) => ({ ...gift, status: reservedBy ? "taken" : "free" }))
+        : null,
+    quiz:
+      has("quiz") && quiz.length
+        ? { questions: quiz.map(({ id, text, options }) => ({ id, text, options })), result: null }
+        : null,
+    songs: has("songs") ? { isOpen: true, items: own ? [] : [{ ...mark, ...text.song }] } : null,
+    guestbook: has("guestbook") ? (own ? [] : [{ ...mark, ...text.entry }]) : null,
+    table: has("seating") ? text.table : null,
+    // En la muestra, todos los textos existen en cada idioma.
+    locales: !own && has("translation") ? [...LOCALES] : [locale],
+  };
+}
+
 /** Un sábado de octubre, siempre en el futuro. */
 function demoDate() {
   const now = new Date();
@@ -119,6 +153,7 @@ export function demoInvitation(
   if (!manifest) return null;
   const without = String(query[DEMO_PARAMS.without] ?? "").split(".");
   const text = texts[locale];
+  const extra = demoExtras[locale];
   const times = ["16:30", "17:00", "20:00", "22:00", "23:00"];
 
   const content: Record<FeatureKey, unknown> = {
@@ -150,6 +185,29 @@ export function demoInvitation(
     rsvp: { maxSeats: 4 },
     guestPhotos: {},
     checkIn: {},
+    reception: { time: "20:00", venue: { name: extra.reception, address: "Pilar, Buenos Aires" } },
+    parents: extra.parents,
+    godparents: {
+      items: (["anillos", "velacion", "brindis"] as const).map((role, index) => ({ role, names: extra.godparents[index] })),
+    },
+    party: {
+      people: (["bridesmaid", "groomsman", "bridesmaid", "page"] as const).map((role, index) => ({
+        role,
+        name: extra.party[index],
+      })),
+    },
+    story: { items: extra.story },
+    memorial: extra.memorial,
+    teaCeremony: { time: "15:00", ...extra.tea },
+    lodging: { items: extra.lodging, transport: extra.transport },
+    livestream: { url: "https://example.com" },
+    faq: { items: extra.faq },
+    gifts: {},
+    quiz: {},
+    songs: {},
+    guestbook: {},
+    seating: {},
+    translation: { locales: [] },
   };
 
   return invitationSchema.parse({

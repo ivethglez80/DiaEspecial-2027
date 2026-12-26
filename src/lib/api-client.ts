@@ -4,7 +4,7 @@ export type ApiError =
   | "conflict"
   | "invalid"
   | "unexpected";
-type Result = { ok: true; data: unknown } | { ok: false; error: ApiError };
+type Result = { ok: true; data: unknown } | { ok: false; error: ApiError; /** El motivo que dio el back. */ code?: string };
 
 const errors: Record<number, ApiError> = {
   401: "session",
@@ -31,8 +31,12 @@ export async function apiSend(
           : { "content-type": isFile ? body.type : "application/json" },
       body: body === undefined || isFile ? body : JSON.stringify(body),
     });
-    if (!res.ok) return { ok: false, error: errors[res.status] ?? "unexpected" };
-    return { ok: true, data: res.status === 204 ? null : await res.json() };
+    if (!res.ok) {
+      const { error: code } = await res.json().catch(() => ({}));
+      return { ok: false, error: errors[res.status] ?? "unexpected", code };
+    }
+    const text = await res.text();
+    return { ok: true, data: text ? JSON.parse(text) : null };
   } catch {
     return { ok: false, error: "unexpected" };
   }

@@ -3,9 +3,12 @@
 import { useTranslations } from "next-intl";
 import { useOptimistic, useTransition } from "react";
 import { draftFeature, type Draft } from "@/contract/draft";
-import { FEATURE_KEYS } from "@/contract/invitation";
+import { FEATURE_KEYS, type FeatureKey } from "@/contract/invitation";
 import { primaryButton } from "../styles";
 import { Checkbox, SaveErrorMessage, useSave } from "../ui";
+
+/** Se arman en su propia página, no en un paso. */
+const OWN_PAGE: FeatureKey[] = ["quiz", "seating", "translation"];
 
 /** Prende y apaga lo que incluye el plan. Cada cambio se guarda solo. */
 export function SectionsForm({
@@ -33,7 +36,7 @@ export function SectionsForm({
           <Checkbox
             key={key}
             label={tFeature(key)}
-            hint={key === "checkIn" ? t("checkInHint") : undefined}
+            hint={key === "checkIn" ? t("checkInHint") : OWN_PAGE.includes(key) ? t(`hints.${key as "quiz"}`) : undefined}
             checked={enabled.includes(key)}
             disabled={isPending}
             onChange={(event) => {

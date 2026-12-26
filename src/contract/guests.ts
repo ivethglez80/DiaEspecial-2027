@@ -3,6 +3,7 @@
 import { z } from "zod";
 import type { Plan } from "./catalog.ts";
 import type { Album } from "./event.ts";
+import type { Extras } from "./extras.ts";
 import { MAX_SEATS, type Invitation } from "./invitation.ts";
 
 /** Tope de grupos por invitación, para frenar abusos del link general. */
@@ -89,9 +90,13 @@ export type GuestGroup = {
   status: RsvpStatus;
   respondedAt: string | null;
   message: string | null;
+  /** Mesa que le toca. */
+  table: string | null;
   people: Person[];
   answers: Answers;
 };
+/** `null` la saca. */
+export const tableInputSchema = z.object({ table: line(40).nullable() });
 export type GuestList = { groups: GuestGroup[]; questions: Question[] };
 
 export const replyInputSchema = z.object({
@@ -134,6 +139,7 @@ export type PublicInvitation = {
   rsvp: Rsvp | null;
   /** Vacío: no hay fotos de invitados. */
   album: Album | null;
+  extras: Extras;
 };
 
 const isEmpty = (answer: Answer | undefined) =>

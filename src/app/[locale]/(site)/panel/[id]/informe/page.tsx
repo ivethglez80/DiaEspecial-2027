@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { InvitationHeader } from "@/components/invitation-header";
+import { TranslateLink } from "@/components/extras/translate-link";
 import { quietButton } from "@/components/styles";
 import type { Draft } from "@/contract/draft";
 import type { Report } from "@/contract/event";
@@ -25,7 +26,7 @@ export default async function ReportPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "Report" });
   const tAnswer = await getTranslations({ locale, namespace: "Invitation.rsvp" });
   const format = await getFormatter({ locale });
-  const { groups, people, questions, photos } = report;
+  const { groups, people, questions, photos, quiz, gifts } = report;
 
   const rows: [string, string][] = [
     [t("coming"), t("people", { count: people.coming })],
@@ -64,6 +65,11 @@ export default async function ReportPage({ params }: Props) {
                       {texts.map((answer, index) => (
                         <li key={index} className="wrap-anywhere">
                           {answer.text} <span className="text-sm text-muted">{answer.author}</span>
+                          {"translation" in draft.plan.features && (
+                            <p>
+                              <TranslateLink text={answer.text} />
+                            </p>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -87,6 +93,57 @@ export default async function ReportPage({ params }: Props) {
               </div>
             ))}
           </div>
+        </section>
+      )}
+
+      {gifts && (
+        <section className="mt-12 max-w-2xl">
+          <h2 className="text-xl font-semibold">{t("gifts")}</h2>
+          <dl className="mt-3 divide-y divide-border border-y border-border">
+            {gifts.map(({ name, reservedBy }, index) => (
+              <div key={index} className="flex flex-wrap justify-between gap-x-6 py-3">
+                <dt className="wrap-anywhere">{name}</dt>
+                <dd className={reservedBy ? "font-semibold wrap-anywhere" : "text-muted"}>{reservedBy ?? t("giftFree")}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {quiz && (
+        <section className="mt-12 max-w-2xl">
+          <h2 className="text-xl font-semibold">{t("quiz")}</h2>
+          {quiz.players.length === 0 ? (
+            <p className="mt-2 text-muted">{t("noPlayers")}</p>
+          ) : (
+            <>
+              <ol className="mt-3 divide-y divide-border border-y border-border">
+                {quiz.players.map(({ name, score, total }, index) => (
+                  <li key={index} className="flex justify-between gap-6 py-3">
+                    <span className="wrap-anywhere">{name}</span>
+                    <span className="font-semibold whitespace-nowrap tabular-nums">{t("score", { score, total })}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 space-y-8">
+                {quiz.questions.map(({ id: questionId, text, options, correctId, totals }) => (
+                  <div key={questionId}>
+                    <h3 className="font-semibold wrap-anywhere">{text}</h3>
+                    <dl className="mt-2 divide-y divide-border border-y border-border">
+                      {options.map((option) => (
+                        <div key={option.id} className="flex justify-between gap-6 py-2">
+                          <dt className="wrap-anywhere">
+                            {option.id === correctId ? t("rightAnswer", { answer: option.text }) : option.text}
+                          </dt>
+                          <dd className="font-semibold tabular-nums">{totals[option.id] ?? 0}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </section>
       )}
 

@@ -10,6 +10,21 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 /** Archivo propio ("/fotos/1.jpg") o dirección https. */
 const fileUrl = z.string().regex(/^(\/(?!\/)|https:\/\/)\S+$/);
 
+const httpsUrl = z.url({ protocol: /^https$/ }).max(500);
+const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+
+export const venueSchema = z.object({
+  name: text(80),
+  address: text(160),
+  mapUrl: httpsUrl.optional(),
+});
+
+/** De qué son padrinos. Los textos están en el front, en los cinco idiomas. */
+export const GODPARENT_ROLES = [
+  "honor", "velacion", "anillos", "arras", "lazo", "ramo", "pastel", "biblia", "brindis",
+] as const;
+export const PARTY_ROLES = ["bridesmaid", "groomsman", "page"] as const;
+
 /** Personas por grupo, como mucho. */
 export const MAX_SEATS = 20;
 
@@ -26,7 +41,7 @@ export const featureContent = {
     items: z
       .array(
         z.object({
-          time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+          time: clock,
           title: text(80),
         }),
       )
@@ -72,6 +87,58 @@ export const featureContent = {
   guestPhotos: z.object({}),
   /** Ingreso con QR. Necesita `rsvp`. */
   checkIn: z.object({}),
+  /** El lugar principal pasa a ser la ceremonia, y este, la fiesta. */
+  reception: z.object({ time: clock, venue: venueSchema }),
+  /** De cada anfitrión, en el mismo orden. */
+  parents: z
+    .object({ one: text(120).optional(), two: text(120).optional() })
+    .refine(({ one, two }) => one || two, { path: ["one"] }),
+  godparents: z.object({
+    items: z.array(z.object({ role: z.enum(GODPARENT_ROLES), names: text(120) })).min(1).max(12),
+  }),
+  /** Cortejo. */
+  party: z.object({
+    people: z
+      .array(z.object({ name: text(60), role: z.enum(PARTY_ROLES), photo: fileUrl.optional() }))
+      .min(1)
+      .max(20),
+  }),
+  story: z.object({
+    items: z
+      .array(z.object({ title: text(80), date: text(40).optional(), text: text(500) }))
+      .min(1)
+      .max(10),
+  }),
+  memorial: z.object({ names: z.array(text(80)).min(1).max(12), message: text(300).optional() }),
+  teaCeremony: z.object({
+    time: clock,
+    place: text(120).optional(),
+    relatives: text(300).optional(),
+    note: text(300).optional(),
+  }),
+  lodging: z
+    .object({
+      items: z
+        .array(z.object({ name: text(80), note: text(200).optional(), link: httpsUrl.optional() }))
+        .max(8),
+      transport: text(500).optional(),
+    })
+    .refine(({ items, transport }) => items.length > 0 || transport, { path: ["items"] }),
+  livestream: z.object({ url: httpsUrl, note: text(200).optional() }),
+  faq: z.object({
+    items: z.array(z.object({ question: text(160), answer: text(500) })).min(1).max(15),
+  }),
+  /** Lista de regalos con reserva. Los regalos tienen su tabla. */
+  gifts: z.object({ message: text(300).optional() }),
+  quiz: z.object({}),
+  /** Los invitados piden canciones. */
+  songs: z.object({}),
+  /** Libro de firmas. */
+  guestbook: z.object({}),
+  /** Cada grupo ve su mesa. */
+  seating: z.object({}),
+  /** Idiomas a los que se traduce lo que escribe la pareja. */
+  translation: z.object({ locales: z.array(z.enum(LOCALES)).max(LOCALES.length - 1) }),
 };
 
 export type FeatureKey = keyof typeof featureContent;
@@ -95,12 +162,6 @@ export const timezoneSchema = z.string().refine((zone) => {
   } catch {
     return false;
   }
-});
-
-export const venueSchema = z.object({
-  name: text(80),
-  address: text(160),
-  mapUrl: z.url({ protocol: /^https$/ }).max(500).optional(),
 });
 
 export const messageSchema = text(400);

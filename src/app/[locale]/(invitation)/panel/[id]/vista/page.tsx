@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import type { Gift, QuizQuestion } from "@/contract/extras";
 import type { Question } from "@/contract/guests";
 import { draftToInvitation, type Draft } from "@/contract/draft";
 import type { Locale } from "@/i18n/routing";
-import { demoInvitation, sampleAlbum, sampleRsvp } from "@/invitations/demo";
+import { demoInvitation, sampleAlbum, sampleExtras, sampleRsvp } from "@/invitations/demo";
 import { getFeature } from "@/contract/invitation";
 import { DEMO_PARAMS } from "@/invitations/demo-path";
 import { InvitationView } from "@/invitations/invitation-view";
@@ -24,9 +25,11 @@ export default async function PreviewPage({ params }: Props) {
   const locale = rest.locale as Locale;
   await requireUser(locale, "client");
   const path = `/invitations/${encodeURIComponent(id)}`;
-  const [draft, questions] = await Promise.all([
+  const [draft, questions, gifts, quiz] = await Promise.all([
     apiGet<Draft>(path),
     apiGet<Question[]>(`${path}/questions/active`),
+    apiGet<Gift[]>(`${path}/gifts`),
+    apiGet<QuizQuestion[]>(`${path}/quiz`),
   ]);
   const sample = demoInvitation(locale, { [DEMO_PARAMS.template]: draft.template });
   if (!sample) notFound();
@@ -40,7 +43,13 @@ export default async function PreviewPage({ params }: Props) {
   return (
     <>
       <PreviewBridge />
-      <InvitationView key={draft.template} invitation={invitation} rsvp={rsvp} album={sampleAlbum(draft.plan.features.guestPhotos?.photos)} />
+      <InvitationView
+        key={draft.template}
+        invitation={invitation}
+        rsvp={rsvp}
+        album={sampleAlbum(draft.plan.features.guestPhotos?.photos)}
+        extras={sampleExtras(invitation, { gifts, quiz })}
+      />
       {draft.payment !== "paid" && (
         <div
           aria-hidden="true"

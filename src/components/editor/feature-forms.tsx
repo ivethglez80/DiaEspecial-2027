@@ -2,32 +2,16 @@
 
 import { useTranslations } from "next-intl";
 import { useRef, useState, type ComponentType } from "react";
-import {
-  draftFeature,
-  INCLUDED_MUSIC,
-  type Draft,
-  type FormFeature,
-} from "@/contract/draft";
-import { featureContent, MAX_SEATS, type FeatureContent } from "@/contract/invitation";
+import { INCLUDED_MUSIC, type FormFeature } from "@/contract/draft";
+import { MAX_SEATS } from "@/contract/invitation";
 import { apiSend } from "@/lib/api-client";
 import { shrinkImage } from "@/lib/image";
 import { quietButton } from "../styles";
 import { TextField } from "../text-field";
 import { MoveButtons, moveItem } from "../ui";
+import { featureStep, RemoveButton, savedContent, type FeatureFormProps } from "./feature-step";
+import { specialForms } from "./special-forms";
 import { GroupError, StepForm } from "./step-form";
-
-type FeatureFormProps = { draft: Draft; onSaved: () => void };
-
-/** Lo que comparten: ruta, esquema y forma de guardar. */
-const featureStep = (draft: Draft, key: FormFeature) => ({
-  prefix: key,
-  path: `/invitations/${draft.id}/features/${key}`,
-  schema: featureContent[key],
-  wrap: (content: unknown) => ({ enabled: true, content }),
-});
-
-const savedContent = <K extends FormFeature>(draft: Draft, key: K) =>
-  draftFeature(draft, key).content as Partial<FeatureContent<K>> | undefined;
 
 function MusicForm({ draft, onSaved }: FeatureFormProps) {
   const t = useTranslations("Editor.music");
@@ -41,7 +25,7 @@ function MusicForm({ draft, onSaved }: FeatureFormProps) {
   async function upload(file?: File) {
     if (!file) return;
     setStatus("uploading");
-    const result = await apiSend("POST", `/invitations/${draft.id}/media`, file);
+    const result = await apiSend("POST", `/invitations/${draft.id}/media?for=music`, file);
     setStatus(result.ok ? "idle" : "failed");
     if (!result.ok) return;
     setUrl((result.data as { url: string }).url);
@@ -227,18 +211,6 @@ function ScheduleForm({ draft, onSaved }: FeatureFormProps) {
   );
 }
 
-function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="min-h-11 cursor-pointer rounded-lg px-3 text-sm text-danger wrap-anywhere hover:bg-surface"
-    >
-      {label}
-    </button>
-  );
-}
-
 function DressCodeForm({ draft, onSaved }: FeatureFormProps) {
   const t = useTranslations("Editor.dressCode");
   const saved = savedContent(draft, "dressCode");
@@ -311,7 +283,7 @@ function GalleryForm({ draft, onSaved }: FeatureFormProps) {
     for (const file of files) {
       try {
         const { blob, width, height } = await shrinkImage(file);
-        const result = await apiSend("POST", `/invitations/${draft.id}/media`, blob);
+        const result = await apiSend("POST", `/invitations/${draft.id}/media?for=gallery`, blob);
         if (!result.ok) throw new Error(result.error);
         const { url } = result.data as { url: string };
         setPhotos((current) => [...current, { url, alt: "", width, height }]);
@@ -485,4 +457,5 @@ export const featureForms: Record<FormFeature, ComponentType<FeatureFormProps>> 
   gallery: GalleryForm,
   bank: BankForm,
   rsvp: RsvpForm,
+  ...specialForms,
 };

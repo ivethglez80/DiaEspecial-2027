@@ -62,7 +62,22 @@ const initialContent: Partial<Record<FeatureKey, unknown>> = {
   rsvp: { maxSeats: 4 },
   guestPhotos: {},
   checkIn: {},
+  gifts: {},
+  quiz: {},
+  songs: {},
+  guestbook: {},
+  seating: {},
+  translation: { locales: [] },
 };
+
+/** Suman trabajo o no son para todas las bodas: las prende la pareja. */
+const OFF_BY_DEFAULT: FeatureKey[] = [
+  "checkIn", "reception", "parents", "godparents", "party", "story", "memorial",
+  "teaCeremony", "lodging", "livestream", "faq", "songs", "guestbook",
+];
+/** Las que llevan imágenes o música, y cuántos archivos guarda cada una. */
+export const MEDIA_FEATURES = ["gallery", "music", "party", "gifts"] as const satisfies FeatureKey[];
+export type MediaFeature = (typeof MEDIA_FEATURES)[number];
 
 /** Las que tienen algo para completar, además de prenderse o apagarse. */
 export const FORM_FEATURES = [
@@ -73,6 +88,17 @@ export const FORM_FEATURES = [
   "gallery",
   "bank",
   "rsvp",
+  "reception",
+  "parents",
+  "godparents",
+  "party",
+  "story",
+  "memorial",
+  "teaCeremony",
+  "lodging",
+  "livestream",
+  "faq",
+  "gifts",
 ] as const satisfies FeatureKey[];
 export type FormFeature = (typeof FORM_FEATURES)[number];
 
@@ -99,8 +125,7 @@ export function draftFeature(draft: Draft, key: FeatureKey) {
   const saved = draft.features[key];
   return {
     included: key in draft.plan.features,
-    // El ingreso con QR arranca apagado: suma trabajo en la entrada.
-    enabled: saved?.enabled ?? key !== "checkIn",
+    enabled: saved?.enabled ?? !OFF_BY_DEFAULT.includes(key),
     content: saved?.content ?? initialContent[key],
   };
 }

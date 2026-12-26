@@ -39,7 +39,9 @@
       "choose": "Escolher {plan}",
       "photos": "{count, plural, one {Galeria com # foto} other {Galeria com até # fotos}}",
       "questions": "{count, plural, =0 {Confirmar presença} one {Confirmar presença, com # pergunta personalizada} other {Confirmar presença, com até # perguntas personalizadas}}",
-      "guestPhotos": "Fotos dos seus convidados, guardadas por {days} dias após o casamento"
+      "guestPhotos": "Fotos dos seus convidados, guardadas por {days} dias após o casamento",
+      "languages": "{count, plural, one {Traduzido para mais # idioma} other {Traduzido para até mais # idiomas}}",
+      "special": "Seções especiais: {list}"
     },
     "custom": {
       "title": "Procura um design único?",
@@ -124,7 +126,11 @@
       "questions": "Perguntas",
       "door": "Entrada",
       "photos": "Fotos",
-      "report": "Relatório"
+      "report": "Relatório",
+      "gifts": "Presentes",
+      "quiz": "Quiz",
+      "contributions": "Mensagens e músicas",
+      "translations": "Tradução"
     }
   },
   "Admin": {
@@ -191,6 +197,9 @@
         "guestPhotos": {
           "photos": "Fotos por grupo",
           "days": "Dias guardadas após o casamento"
+        },
+        "translation": {
+          "languages": "Idiomas além do original"
         }
       },
       "errors": {
@@ -428,6 +437,114 @@
         "closed": "Não é mais possível enviar fotos.",
         "unexpected": "Não foi possível concluir. Verifique sua conexão e tente de novo."
       }
+    },
+    "language": "Idioma",
+    "ceremonyTitle": "A cerimônia",
+    "guest": {
+      "title": "Quem é você?",
+      "name": "Seu nome e sobrenome",
+      "continue": "Continuar",
+      "cancel": "Cancelar",
+      "sample": "É uma prévia: nada disto é enviado.",
+      "groupOnly": "Para participar, abra o link que o seu grupo recebeu.",
+      "unexpected": "Não foi possível concluir. Confira sua conexão e tente de novo."
+    },
+    "gifts": {
+      "title": "Lista de presentes",
+      "intro": "Se quiser nos presentear, reserve um item e os outros convidados verão que já foi escolhido.",
+      "see": "Ver o presente",
+      "seeOf": "Ver o presente: {name}",
+      "reserve": "Reservar",
+      "reserveOf": "Reservar: {name}",
+      "reserved": "Alguém já escolheu",
+      "mine": "Reservado por você",
+      "release": "Cancelar minha reserva",
+      "taken": "Alguém acabou de reservar. Escolha outro.",
+      "tooMany": "Você pode reservar até {max} presentes."
+    },
+    "quiz": {
+      "title": "Quanto você nos conhece?",
+      "score": "Você acertou {score} de {total}",
+      "right": "correta",
+      "yours": "sua resposta",
+      "submit": "Ver minha pontuação",
+      "incomplete": "Responda a todas as perguntas."
+    },
+    "songs": {
+      "title": "Que música não pode faltar?",
+      "intro": "Adicione à playlist da festa.",
+      "closed": "A lista já está fechada.",
+      "song": "Música",
+      "artist": "Artista (opcional)",
+      "add": "Pedir música",
+      "by": "Pedida por {name}",
+      "remove": "Remover",
+      "removeOf": "Remover {name}",
+      "tooMany": "Você pode pedir até {max} músicas."
+    },
+    "guestbook": {
+      "title": "Livro de assinaturas",
+      "text": "Deixe umas palavras para nós",
+      "visible": "Os outros convidados podem ver.",
+      "submit": "Assinar",
+      "remove": "Apagar",
+      "tooMany": "Você pode deixar até {max} mensagens."
+    },
+    "seating": {
+      "title": "Sua mesa"
+    },
+    "reception": {
+      "title": "A festa"
+    },
+    "parents": {
+      "title": "Com a bênção dos nossos pais",
+      "of": "Pais de {name}"
+    },
+    "godparents": {
+      "title": "Nossos padrinhos",
+      "roles": {
+        "honor": "Padrinhos de honra",
+        "velacion": "Padrinhos de velação",
+        "anillos": "Padrinhos das alianças",
+        "arras": "Padrinhos das arras",
+        "lazo": "Padrinhos do laço",
+        "ramo": "Padrinhos do buquê",
+        "pastel": "Padrinhos do bolo",
+        "biblia": "Padrinhos da Bíblia",
+        "brindis": "Padrinhos do brinde"
+      }
+    },
+    "party": {
+      "title": "Quem nos acompanha",
+      "roles": {
+        "bridesmaid": "Madrinha",
+        "groomsman": "Padrinho",
+        "page": "Pajem ou daminha"
+      }
+    },
+    "story": {
+      "title": "Nossa história"
+    },
+    "memorial": {
+      "title": "Sempre conosco"
+    },
+    "teaCeremony": {
+      "title": "Cerimônia do chá",
+      "relatives": "Com"
+    },
+    "lodging": {
+      "title": "Onde se hospedar",
+      "transport": "Como ir e voltar",
+      "link": "Ver o site",
+      "linkOf": "Ver o site de {name}"
+    },
+    "livestream": {
+      "title": "Acompanhe de longe",
+      "intro": "Se não puder vir, você poderá ver a cerimônia ao vivo.",
+      "watch": "Ver a transmissão"
+    },
+    "faq": {
+      "title": "Perguntas frequentes"
     }
   },
   "Demo": {
@@ -450,7 +567,23 @@
       "bank": "Dados para presentes",
       "rsvp": "Confirmar presença",
       "guestPhotos": "Fotos dos convidados",
-      "checkIn": "Entrada com QR"
+      "checkIn": "Entrada com QR",
+      "reception": "Cerimônia e festa em locais diferentes",
+      "parents": "Nossos pais",
+      "godparents": "Padrinhos",
+      "party": "Cortejo",
+      "story": "Nossa história",
+      "memorial": "Em memória",
+      "teaCeremony": "Cerimônia do chá",
+      "lodging": "Hospedagem e transporte",
+      "livestream": "Transmissão ao vivo",
+      "faq": "Perguntas frequentes",
+      "gifts": "Lista de presentes",
+      "quiz": "Quiz sobre o casal",
+      "songs": "Pedidos de músicas",
+      "guestbook": "Livro de assinaturas",
+      "seating": "Mesa de cada grupo",
+      "translation": "Tradução para outros idiomas"
     },
     "empty": "Ainda não há modelos para mostrar."
   },
@@ -467,6 +600,15 @@
       "invalid": "Há dados inválidos. Revise e salve de novo.",
       "unexpected": "Não foi possível salvar. Tente de novo em um momento.",
       "conflict": "Não é possível fazer isso agora. Atualize a página e tente de novo."
+    },
+    "photo": {
+      "add": "Adicionar foto",
+      "change": "Trocar foto",
+      "remove": "Remover foto",
+      "removeOf": "Remover a foto de {name}",
+      "of": "Foto de {name}",
+      "uploading": "Enviando…",
+      "failed": "Não foi possível enviar. Tente de novo ou use outra foto."
     }
   },
   "Editor": {
@@ -561,7 +703,8 @@
       "music": "Escolha a música incluída ou envie uma.",
       "file": "Não foi possível enviar. Precisa ser MP3 ou M4A e ter menos de 10 MB.",
       "items": "Adicione pelo menos um momento.",
-      "seats": "Digite um número entre 1 e 20."
+      "seats": "Digite um número entre 1 e 20.",
+      "one": "Adicione pelo menos um."
     },
     "rsvp": {
       "deadline": "Responder até (opcional)",
@@ -571,7 +714,47 @@
       "note": "Observação (opcional)",
       "links": "As perguntas e a lista de convidados têm páginas próprias, acima."
     },
-    "checkInHint": "Quem confirma recebe um QR para mostrar na chegada."
+    "checkInHint": "Quem confirma recebe um QR para mostrar na chegada.",
+    "hints": {
+      "quiz": "As perguntas são escritas na própria página, acima.",
+      "seating": "As mesas são definidas em Convidados.",
+      "translation": "Os idiomas são escolhidos na própria página, acima."
+    },
+    "special": {
+      "item": "número {number}",
+      "remove": "Remover {name}",
+      "receptionIntro": "O local e a hora que você informou em Dados passam a ser os da cerimônia.",
+      "parentsOf": "Pais de {name}",
+      "parentsNumber": "Pais, casal {number}",
+      "parentsHint": "Você pode deixar um vazio.",
+      "role": "Papel",
+      "names": "Nomes",
+      "name": "Nome",
+      "addGodparents": "Adicionar padrinhos",
+      "addPerson": "Adicionar pessoa",
+      "addMoment": "Adicionar momento",
+      "addPlace": "Adicionar hospedagem",
+      "addQuestion": "Adicionar pergunta",
+      "title": "Título",
+      "when": "Quando (opcional)",
+      "whenHint": "Por exemplo: verão de 2020.",
+      "text": "Texto",
+      "namesByLine": "Nomes, um por linha",
+      "message": "Mensagem (opcional)",
+      "place": "Local (opcional)",
+      "relatives": "Quem participa (opcional)",
+      "relativesHint": "Por exemplo: pais, avós e tios.",
+      "note": "Observação (opcional)",
+      "placeName": "Nome do local",
+      "link": "Link (opcional)",
+      "transport": "Transporte (opcional)",
+      "transportHint": "Traslados, estacionamento ou como voltar.",
+      "streamUrl": "Link da transmissão",
+      "streamHint": "Do YouTube, Zoom ou outro serviço.",
+      "question": "Pergunta",
+      "answer": "Resposta",
+      "giftsIntro": "Os presentes são cadastrados na própria página, acima. A seção aparece quando houver pelo menos um."
+    }
   },
   "Checkout": {
     "title": "Pague seu convite",
@@ -718,7 +901,10 @@
       "lines": "Confira {count, plural, one {a linha} other {as linhas}} {lines}: nome, lugares de 1 a 20 e WhatsApp completo."
     },
     "tooMany": "São grupos demais para um convite.",
-    "arrived": "Chegaram: {names}"
+    "arrived": "Chegaram: {names}",
+    "table": "Mesa",
+    "tableOf": "Mesa de {name}",
+    "saveTable": "Salvar mesa"
   },
   "Questions": {
     "title": "Perguntas",
@@ -832,6 +1018,91 @@
     "photoCount": "{count, plural, =0 {Ainda não enviaram nenhuma.} one {Enviaram # foto.} other {Enviaram # fotos.}}",
     "photosUntil": "Ficam guardadas até {date}.",
     "photosPurged": "O prazo terminou e já foram excluídas.",
-    "seePhotos": "Ver as fotos"
+    "seePhotos": "Ver as fotos",
+    "gifts": "Presentes",
+    "giftFree": "Não reservado",
+    "quiz": "Quiz",
+    "noPlayers": "Ninguém jogou ainda.",
+    "score": "{score} de {total}",
+    "rightAnswer": "{answer} (correta)"
+  },
+  "Extras": {
+    "notIncluded": "Seu plano não inclui \"{feature}\".",
+    "off": "Seus convidados não veem: \"{feature}\" está desativado.",
+    "goSections": "Ir para as seções",
+    "seePlans": "Ver planos"
+  },
+  "Gifts": {
+    "title": "Lista de presentes",
+    "intro": "Cada convidado reserva o que quer dar, e nada se repete. Só vocês veem quem reservou cada item.",
+    "empty": "Ainda não há presentes na lista.",
+    "add": "Adicionar presente",
+    "new": "presente novo",
+    "name": "Presente",
+    "description": "Descrição (opcional)",
+    "link": "Link da loja (opcional)",
+    "linkHint": "O convidado compra lá, por conta própria.",
+    "save": "Salvar presente",
+    "edit": "Editar",
+    "free": "Não reservado",
+    "reservedBy": "Reservado por {name}",
+    "release": "Liberar",
+    "releaseOf": "Liberar a reserva de {name}",
+    "deleteText": "Deixa de aparecer no convite.",
+    "deleteReserved": "Alguém já reservou: se eliminar, avise a pessoa.",
+    "errors": {
+      "name": "Escreva qual é o presente.",
+      "link": "O endereço precisa começar com https://."
+    }
+  },
+  "Quiz": {
+    "title": "Quiz",
+    "intro": "Perguntas sobre vocês para os convidados jogarem. Cada grupo joga uma vez e vê as corretas no final.",
+    "empty": "Ainda não há perguntas.",
+    "add": "Escrever uma pergunta",
+    "text": "Pergunta",
+    "answerIs": "Correta: {answer}",
+    "optionsHint": "Escreva as opções e marque a correta.",
+    "option": "Opção {number}",
+    "isRight": "A opção {number} é a correta",
+    "addOption": "Adicionar opção",
+    "removeOption": "Remover opção {number}",
+    "save": "Salvar pergunta",
+    "edit": "Editar",
+    "deleteText": "As respostas que ela já recebeu também são apagadas.",
+    "answered": "Já foi respondida: você pode corrigir os textos, mas não mudar as opções nem a correta.",
+    "errors": {
+      "text": "Escreva a pergunta.",
+      "option": "Preencha a opção.",
+      "correct": "Marque qual é a correta."
+    }
+  },
+  "Contributions": {
+    "title": "Mensagens e músicas",
+    "intro": "O que seus convidados deixam no convite.",
+    "entries": "Livro de assinaturas",
+    "noEntries": "Ninguém assinou ainda.",
+    "songs": "Músicas pedidas",
+    "noSongs": "Ainda não pediram músicas.",
+    "deleteSong": "Será removida da lista.",
+    "hidden": "Oculta: não aparece no convite.",
+    "hide": "Ocultar",
+    "show": "Mostrar",
+    "hideOf": "Ocultar a mensagem de {name}",
+    "showOf": "Mostrar a mensagem de {name}"
+  },
+  "Translations": {
+    "title": "Tradução",
+    "intro": "Seus convidados escolhem o idioma ao abrir o convite. Aqui se traduz o que você escreveu; o resto já vem traduzido.",
+    "choose": "{count, plural, one {Escolha # idioma} other {Escolha até # idiomas}}",
+    "original": "Idioma original: {language}.",
+    "noTexts": "Você ainda não escreveu textos para traduzir.",
+    "pending": "{count, plural, one {Falta traduzir # texto.} other {Falta traduzir # textos.}}",
+    "complete": "Tudo traduzido.",
+    "hint": "Escreva cada texto neste idioma. Se precisar de ajuda, abra o Google Tradutor em outra aba: copie o resultado, revise e cole aqui.",
+    "google": "Abrir no Google Tradutor",
+    "saveHint": "Ao salvar, os convidados veem esta versão. O que ficar vazio aparece no idioma original.",
+    "save": "Salvar e mostrar",
+    "saved": "Salvo. Já aparece no convite."
   }
 }

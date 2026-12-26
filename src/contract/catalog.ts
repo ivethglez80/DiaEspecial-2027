@@ -1,7 +1,7 @@
 // Planes, modelos y sponsors: lo que define el superadmin.
 // Copia en el front: ver la nota de invitation.ts.
 import { z } from "zod";
-import { FEATURE_KEYS, type FeatureKey, type InvitationLocale } from "./invitation.ts";
+import { FEATURE_KEYS, LOCALES, type FeatureKey, type InvitationLocale } from "./invitation.ts";
 
 /** Texto por idioma. Solo el español es obligatorio. */
 const localizedText = (max: number) => {
@@ -44,6 +44,8 @@ export const featureLimits: Partial<Record<FeatureKey, Record<string, Limit>>> =
     /** Días después de la boda hasta que se borran. */
     days: { min: 5, max: 365, initial: 30 },
   },
+  /** Idiomas además del propio. */
+  translation: { languages: { min: 1, max: LOCALES.length - 1, initial: LOCALES.length - 1 } },
 };
 
 const limitsSchema = (key: FeatureKey) =>

@@ -1,6 +1,7 @@
 // El día de la boda y después: fotos, ingreso e informe.
 // Copia en el front: ver la nota de invitation.ts.
 import { z } from "zod";
+import type { QuizQuestion } from "./extras.ts";
 import type { Question } from "./guests.ts";
 
 /** Entre todos los invitados. También mantiene el ZIP en un tamaño manejable. */
@@ -22,8 +23,6 @@ export type AlbumPhoto = {
   /** Para poder borrarla. */
   isMine: boolean;
 };
-
-export const uploaderSchema = z.object({ name: z.string().trim().min(1).max(80) });
 
 /** Lo que ve la pareja. */
 export type CouplePhoto = { id: string; url: string; author: string; isHidden: boolean };
@@ -65,4 +64,12 @@ export type Report = {
   })[];
   /** Vacío: el plan no las incluye. */
   photos: { count: number; purgeAt: string | null; isPurged: boolean } | null;
+  /** Vacío: no hay quiz. */
+  quiz: {
+    questions: (QuizQuestion & { totals: Record<string, number> })[];
+    /** De quien más acertó a quien menos. */
+    players: { name: string; score: number; total: number }[];
+  } | null;
+  /** Vacío: no hay lista de regalos. */
+  gifts: { name: string; reservedBy: string | null }[] | null;
 };

@@ -1,14 +1,28 @@
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
-import type { FeatureContent } from "@/contract/invitation";
-import { calendarLinks, clockTime, mapLink } from "../format";
+import { getFeature, type FeatureContent } from "@/contract/invitation";
+import { calendarLinks, clockTime } from "../format";
 import type { SectionProps, Sections } from "../types";
 import { CopyButton } from "@/components/copy-button";
 import { CountdownClock } from "./countdown-clock";
 import { EnvelopeShell } from "./envelope-shell";
 import { MusicPlayer } from "./music-player";
 import { PhotoAlbum } from "./photo-album";
+import { Gifts, Guestbook, Quiz, Songs, Table } from "./guest-sections";
 import { RsvpForm } from "./rsvp-form";
+import {
+  Faq,
+  Godparents,
+  Livestream,
+  Lodging,
+  Memorial,
+  Parents,
+  Party,
+  Reception,
+  Story,
+  TeaCeremony,
+  VenueBlock,
+} from "./special-sections";
 
 // Versión sencilla de cada sección. Toma colores, fuentes y alineación del
 // modelo, y se usa cuando este no tiene una propia.
@@ -87,17 +101,9 @@ export function Venue({ invitation }: SectionProps) {
   const t = useTranslations("Invitation");
   return (
     <section className="inv-section">
-      <h2 className="inv-title">{t("venueTitle")}</h2>
-      <p className="mt-3 text-xl font-semibold">{invitation.venue.name}</p>
-      <p>{invitation.venue.address}</p>
-      <a
-        href={mapLink(invitation)}
-        target="_blank"
-        rel="noopener"
-        className="inv-button mt-5"
-      >
-        {t("venueMap")}
-      </a>
+      {/* Con la fiesta en otro lado, este es el lugar de la ceremonia. */}
+      <h2 className="inv-title">{t(getFeature(invitation, "reception") ? "ceremonyTitle" : "venueTitle")}</h2>
+      <VenueBlock venue={invitation.venue} />
     </section>
   );
 }
@@ -337,4 +343,19 @@ export const baseSections: Sections = {
   bank: Bank,
   rsvp: RsvpSection,
   guestPhotos: GuestPhotos,
+  reception: Reception,
+  parents: Parents,
+  godparents: Godparents,
+  party: Party,
+  story: Story,
+  memorial: Memorial,
+  teaCeremony: TeaCeremony,
+  lodging: Lodging,
+  livestream: Livestream,
+  faq: Faq,
+  gifts: Gifts,
+  quiz: Quiz,
+  songs: Songs,
+  guestbook: Guestbook,
+  seating: Table,
 };

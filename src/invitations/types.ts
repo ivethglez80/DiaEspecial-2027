@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import type { Album } from "@/contract/event";
+import type { Extras } from "@/contract/extras";
 import type { Rsvp } from "@/contract/guests";
 import type {
   FeatureContent,
@@ -14,6 +15,9 @@ export type RsvpAccess = Rsvp & { slug: string | null; token?: string };
 /** Las fotos de los invitados, con las mismas reglas. */
 export type AlbumAccess = Album & { slug: string | null; token?: string };
 
+/** Regalos, quiz, canciones y firmas. */
+export type ExtrasAccess = Extras & { slug: string | null; token?: string };
+
 export type SectionProps<Content = undefined> = {
   invitation: Invitation;
   content: Content;
@@ -27,8 +31,8 @@ export type SectionProps<Content = undefined> = {
 export type CoreKey = "hero" | "message" | "date" | "venue" | "closing";
 /** El sobre envuelve la página y la música flota: no van en el recorrido. */
 export type OverlayKey = "envelope" | "music";
-/** El QR de la entrada se muestra al confirmar, sin sección propia. */
-export type SilentKey = "checkIn";
+/** Sin sección propia: el QR se muestra al confirmar, y el idioma se elige arriba. */
+export type SilentKey = "checkIn" | "translation";
 export type FlowFeatureKey = Exclude<FeatureKey, OverlayKey | SilentKey>;
 export type SectionKey = CoreKey | FlowFeatureKey;
 

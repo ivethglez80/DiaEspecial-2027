@@ -1,9 +1,14 @@
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { localize, transferPrice, type Plan } from "@/contract/catalog";
-import { FEATURE_KEYS } from "@/contract/invitation";
+import { FEATURE_KEYS, type FeatureKey } from "@/contract/invitation";
 import { Link } from "@/i18n/navigation";
 import { formatPesos } from "@/lib/money";
 import { primaryButton, quietButton } from "../styles";
+
+/** Juntas en un renglón: de a una, la lista sería eterna. */
+const SPECIAL: FeatureKey[] = [
+  "reception", "parents", "godparents", "party", "story", "memorial", "teaCeremony", "lodging", "livestream", "faq",
+];
 
 export function PlanTable({ plans, discount }: { plans: Plan[]; discount: number }) {
   const t = useTranslations("Home.plans");
@@ -17,6 +22,8 @@ export function PlanTable({ plans, discount }: { plans: Plan[]; discount: number
     <ul className="mt-10 grid items-start gap-6 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
       {plans.map((plan) => {
         const name = localize(plan.name, locale);
+        const special = SPECIAL.filter((key) => key in plan.features);
+        const features = FEATURE_KEYS.filter((key) => key in plan.features && !special.slice(1).includes(key));
         return (
           <li
             key={plan.id}
@@ -41,7 +48,7 @@ export function PlanTable({ plans, discount }: { plans: Plan[]; discount: number
               {t("choose", { plan: name })}
             </Link>
             <ul className="mt-6 space-y-2">
-              {FEATURE_KEYS.filter((key) => key in plan.features).map((key) => (
+              {features.map((key) => (
                 <li key={key} className="flex gap-2.5">
                   <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-1.5 size-3.5 shrink-0 fill-none stroke-current stroke-2">
                     <path d="m2 9 4 4 8-10" />
@@ -52,7 +59,11 @@ export function PlanTable({ plans, discount }: { plans: Plan[]; discount: number
                       ? t("questions", { count: plan.features.rsvp?.questions ?? 0 })
                       : key === "guestPhotos"
                         ? t("guestPhotos", { days: plan.features.guestPhotos?.days ?? 0 })
-                        : tFeature(key)}
+                        : key === "translation"
+                          ? t("languages", { count: plan.features.translation?.languages ?? 0 })
+                          : key === special[0]
+                            ? t("special", { list: format.list(special.map((each) => tFeature(each))) })
+                            : tFeature(key)}
                 </li>
               ))}
             </ul>

@@ -84,6 +84,11 @@ Los invitados y las preguntas están en `/panel/[id]/invitados` y `/preguntas`. 
 confirmación (`src/invitations/base/rsvp-form.tsx`) es igual en todos los modelos;
 en la demo y en la vista previa se puede completar, pero no envía nada.
 
+Las secciones especiales (padrinos, historia, alojamiento…) están en
+`base/special-sections.tsx`, y las que usan los invitados (regalos, quiz,
+canciones y firmas) en `base/guest-sections.tsx`. Lo que carga la pareja para
+ellas, en `/panel/[id]/regalos`, `/quiz`, `/mensajes` y `/traduccion`.
+
 Cada modelo necesita su captura en `public/templates/<clave>/cover.webp`, de
 780 × 1400: es la que usa la página de inicio.
 

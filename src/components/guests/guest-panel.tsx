@@ -5,10 +5,12 @@ import { useState } from "react";
 import type { Answer, Answers, GuestGroup, GuestList, Question, RsvpStatus } from "@/contract/guests";
 import { useOrigin } from "@/lib/use-origin";
 import { CopyButton } from "../copy-button";
+import { TranslateLink } from "../extras/translate-link";
 import { primaryButton, quietButton } from "../styles";
 import { Badge, DeleteButton } from "../ui";
 import { BulkForm } from "./bulk-form";
 import { GroupForm } from "./group-form";
+import { TableField } from "./table-field";
 
 type Props = GuestList & {
   invitationId: string;
@@ -17,12 +19,16 @@ type Props = GuestList & {
   linkPath: string | null;
   /** En el idioma de la invitación, con {group} y {link} para completar. */
   shareText: string;
+  /** El plan incluye asignar mesas. */
+  hasTables: boolean;
+  /** El plan incluye traducir. */
+  canTranslate: boolean;
 };
 
 const FILTERS = ["all", "yes", "no", "pending"] as const;
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-export function GuestPanel({ groups, questions, invitationId, isPersonalized, linkPath, shareText }: Props) {
+export function GuestPanel({ groups, questions, invitationId, isPersonalized, linkPath, shareText, hasTables, canTranslate }: Props) {
   const t = useTranslations("Guests");
   const locale = useLocale();
   const path = `/invitations/${invitationId}/guests`;
@@ -136,6 +142,8 @@ export function GuestPanel({ groups, questions, invitationId, isPersonalized, li
                     invitationId={invitationId}
                     linkPath={linkPath}
                     shareText={shareText}
+                    hasTables={hasTables}
+                    canTranslate={canTranslate}
                     onEdit={() => setEditing(group.id)}
                   />
                 )}
@@ -156,8 +164,10 @@ function GroupRow({
   invitationId,
   linkPath,
   shareText,
+  hasTables,
+  canTranslate,
   onEdit,
-}: Pick<Props, "questions" | "invitationId" | "linkPath" | "shareText"> & {
+}: Pick<Props, "questions" | "invitationId" | "linkPath" | "shareText" | "hasTables" | "canTranslate"> & {
   group: GuestGroup;
   path: string;
   onEdit: () => void;
@@ -200,6 +210,8 @@ function GroupRow({
       {status === "yes" && missing.length > 0 && <p className="text-muted">{t("notComing", { names: join(missing.map((p) => p.name)) })}</p>}
       {arrived.length > 0 && <p>{t("arrived", { names: join(arrived.map((p) => p.name)) })}</p>}
       {group.message && <blockquote className="max-w-prose border-l-2 border-accent pl-3 whitespace-pre-line wrap-anywhere">{group.message}</blockquote>}
+      {group.message && canTranslate && <TranslateLink text={group.message} />}
+      {hasTables && status !== "no" && <TableField path={`${path}/${group.id}/table`} table={group.table} group={name} />}
       {(group.email || group.phone) && (
         <p className="text-sm text-muted wrap-anywhere">{[group.email, group.phone && `+${group.phone}`].filter(Boolean).join(", ")}</p>
       )}
