@@ -77,5 +77,8 @@ Modelo + funcionalidades + datos = invitación. Se prueban en `/es/demo`.
 **Sumar un modelo:** crear su carpeta con `manifest.ts` (nombre y colores) e
 `index.tsx` (orden y secciones), y agregarlo en `templates/index.ts`.
 
+El editor de la pareja está en `/panel/[id]` (`src/components/editor`): cada paso
+valida con el mismo esquema que el back y se guarda por separado.
+
 **Sumar una funcionalidad:** agregarla al contrato del back, correr
 `npm run sync:contract` y crear su sección en `base`. TypeScript avisa qué falta.

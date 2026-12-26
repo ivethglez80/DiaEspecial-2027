@@ -1,5 +1,5 @@
 import { SponsorList } from "@/components/admin/sponsor-list";
-import { primaryButton } from "@/components/admin/styles";
+import { primaryButton } from "@/components/styles";
 import type { Catalog, Sponsor } from "@/contract/catalog";
 import { Link } from "@/i18n/navigation";
 import { adminMetadata, adminPage } from "@/lib/admin-page";

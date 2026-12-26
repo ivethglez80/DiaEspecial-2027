@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import type { Sponsor } from "@/contract/catalog";
 import { Link } from "@/i18n/navigation";
 import { SponsorLogo } from "./sponsor-logo";
-import { Badge, MoveButtons, moveItem, SaveErrorMessage, useSave } from "./ui";
+import { Badge, MoveButtons, moveItem, SaveErrorMessage, useSave } from "../ui";
 
 export function SponsorList({ sponsors, visible }: { sponsors: Sponsor[]; visible: string[] }) {
   const t = useTranslations("Admin");

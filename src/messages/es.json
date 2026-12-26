@@ -68,7 +68,11 @@
     "title": "Mi panel",
     "greeting": "Hola, {name}",
     "invitations": "Tus invitaciones",
-    "empty": "Todavía no tenés ninguna. Muy pronto vas a poder crear la primera desde acá."
+    "empty": "Todavía no tenés ninguna. Creá la primera: la vas viendo mientras la armás.",
+    "new": "Crear invitación",
+    "untitled": "Invitación sin nombres",
+    "design": "Plan {plan}, modelo {template}",
+    "missing": "{count, plural, =0 {Completa} one {Falta completar # paso} other {Falta completar # pasos}}"
   },
   "Admin": {
     "title": "Administración",
@@ -77,24 +81,12 @@
     "activeTemplates": "{count, plural, =0 {Ningún modelo activo} one {# modelo activo} other {# modelos activos}}",
     "activeSponsors": "{count, plural, =0 {Ningún sponsor activo} one {# sponsor activo} other {# sponsors activos}}",
     "hidden": "Oculto",
-    "saved": "Guardado",
-    "cancel": "Cancelar",
-    "delete": "Eliminar",
-    "deleteTitle": "¿Eliminar {name}?",
     "deleteText": "No se puede deshacer. Si solo querés que no se vea, podés ocultarlo.",
-    "moveUp": "Subir {name}",
-    "moveDown": "Bajar {name}",
     "nav": {
       "summary": "Resumen",
       "plans": "Planes",
       "templates": "Modelos",
       "sponsors": "Sponsors"
-    },
-    "saveError": {
-      "session": "Tu sesión venció. Ingresá de nuevo.",
-      "missing": "Ya no existe. Volvé a la lista.",
-      "invalid": "Hay datos que no son válidos. Revisalos y guardá de nuevo.",
-      "unexpected": "No se pudo guardar. Probá de nuevo en un momento."
     },
     "plans": {
       "title": "Planes",
@@ -146,7 +138,8 @@
         "guestModes": "Elegí al menos una modalidad.",
         "limit": "Escribí un número entre {min} y {max}.",
         "discount": "Escribí un número entre 0 y 90."
-      }
+      },
+      "inUse": "Hay invitaciones con este plan. Podés ocultarlo para que nadie más lo elija."
     },
     "email": {
       "rsvpYes": "Gracias por confirmar",
@@ -229,7 +222,8 @@
       "account": "Cuenta",
       "copy": "Copiar",
       "copied": "Copiado"
-    }
+    },
+    "photo": "Foto {number}"
   },
   "Demo": {
     "title": "Probá los modelos",
@@ -251,5 +245,115 @@
       "bank": "Datos para regalos"
     },
     "empty": "Todavía no hay modelos para mostrar."
+  },
+  "Common": {
+    "saved": "Guardado",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar {name}?",
+    "moveUp": "Subir {name}",
+    "moveDown": "Bajar {name}",
+    "saveError": {
+      "session": "Tu sesión venció. Ingresá de nuevo.",
+      "missing": "Ya no existe. Volvé a la lista.",
+      "invalid": "Hay datos que no son válidos. Revisalos y guardá de nuevo.",
+      "unexpected": "No se pudo guardar. Probá de nuevo en un momento.",
+      "conflict": "No se puede hacer ahora. Actualizá la página y probá de nuevo."
+    }
+  },
+  "Editor": {
+    "createTitle": "Creá tu invitación",
+    "createIntro": "Vas a poder cambiar todo esto después.",
+    "unavailable": "Todavía no hay planes o modelos disponibles. Volvé a entrar más tarde.",
+    "create": "Crear invitación",
+    "tooMany": "Ya tenés {max} invitaciones en preparación. Eliminá una para crear otra.",
+    "editTitle": "Tu invitación",
+    "deleteText": "Se borran los datos, las fotos y la música. No se puede deshacer.",
+    "plan": "Plan",
+    "days": "{days, plural, one {# día en línea.} other {# días en línea.}}",
+    "guestMode": "Cómo invitar",
+    "save": "Guardar y seguir",
+    "next": "Seguir",
+    "steps": {
+      "design": "Diseño",
+      "event": "Datos",
+      "sections": "Secciones",
+      "done": "Revisión"
+    },
+    "stepsLabel": "Pasos",
+    "missing": "Falta completar",
+    "sectionsIntro": "Elegí qué mostrar de lo que incluye tu plan. Si apagás algo, no se pierde lo que escribiste.",
+    "complete": "Tu invitación está completa.",
+    "completeHint": "Muy pronto vas a poder pagarla y publicarla desde acá.",
+    "incomplete": "Te falta completar:",
+    "preview": "Vista previa",
+    "previewHint": "Hasta que completes tus datos, se muestran nombres, fecha y lugar de ejemplo.",
+    "openPreview": "Abrir la vista previa en otra pestaña",
+    "watermark": "Vista previa",
+    "bankMessage": "Mensaje (opcional)",
+    "event": {
+      "host": "Nombre {number}",
+      "altNames": "Nombres en otra escritura (opcional)",
+      "altHint": "Por ejemplo: 王伟 y Wang Wei. Se muestra debajo del nombre.",
+      "date": "Fecha",
+      "time": "Hora",
+      "timezone": "Zona horaria del lugar",
+      "venue": "Lugar",
+      "address": "Dirección",
+      "mapUrl": "Link del mapa (opcional)",
+      "mapHint": "Si lo dejás vacío, buscamos la dirección en Google Maps.",
+      "message": "Mensaje para los invitados (opcional)"
+    },
+    "music": {
+      "included": "Canon de Pachelbel, incluida",
+      "includedTitle": "Canon de Pachelbel",
+      "own": "Subir una canción",
+      "file": "Archivo MP3 o M4A, de hasta 10 MB",
+      "rights": "Usá solo música que tengas permiso para usar.",
+      "uploading": "Subiendo…",
+      "uploaded": "Canción cargada.",
+      "title": "Nombre de la canción"
+    },
+    "calendar": {
+      "duration": "Duración de la fiesta, en horas",
+      "hint": "Reserva ese horario en el calendario de los invitados."
+    },
+    "schedule": {
+      "time": "Hora",
+      "item": "Qué pasa",
+      "moment": "Momento {number}",
+      "add": "Agregar momento",
+      "remove": "Quitar {name}"
+    },
+    "dressCode": {
+      "style": "Estilo",
+      "styleHint": "Por ejemplo: elegante sport.",
+      "note": "Aclaración (opcional)",
+      "colors": "Colores sugeridos (opcional)",
+      "color": "Color {number}",
+      "addColor": "Agregar color",
+      "removeColor": "Quitar color {number}"
+    },
+    "gallery": {
+      "add": "Agregar fotos",
+      "uploading": "Subiendo…",
+      "count": "{count} de {max} fotos",
+      "failed": "{count, plural, one {No se pudo subir # foto.} other {No se pudieron subir # fotos.}} Probá de nuevo o con otro formato.",
+      "tooMany": "Tu plan incluye {max} fotos. Quitá las que sobran.",
+      "photo": "Foto {number}",
+      "alt": "Descripción de la foto {number} (opcional)",
+      "remove": "Quitar foto {number}"
+    },
+    "errors": {
+      "required": "Completá este dato.",
+      "date": "Elegí una hora y una fecha futura.",
+      "link": "La dirección tiene que empezar con https://.",
+      "duration": "Escribí un número entre 1 y 48.",
+      "alias": "Escribí un alias o una cuenta.",
+      "photos": "Agregá al menos una foto.",
+      "music": "Elegí la canción incluida o subí una.",
+      "file": "No se pudo subir. Tiene que ser MP3 o M4A y pesar menos de 10 MB.",
+      "items": "Agregá al menos un momento."
+    }
   }
 }

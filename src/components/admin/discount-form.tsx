@@ -4,11 +4,12 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { settingsSchema, type Settings } from "@/contract/catalog";
 import { TextField } from "../text-field";
-import { quietButton } from "./styles";
-import { SaveErrorMessage, useSave } from "./ui";
+import { quietButton } from "../styles";
+import { SaveErrorMessage, useSave } from "../ui";
 
 export function DiscountForm({ transferDiscountPercent }: Settings) {
   const t = useTranslations("Admin");
+  const tCommon = useTranslations("Common");
   const { save, isSaving, error } = useSave();
   const [isInvalid, setIsInvalid] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -25,7 +26,7 @@ export function DiscountForm({ transferDiscountPercent }: Settings) {
           transferDiscountPercent: value === "" ? NaN : Number(value),
         });
         setIsInvalid(!input.success);
-        if (input.success) setIsSaved(await save("PUT", "/admin/settings", input.data));
+        if (input.success) setIsSaved((await save("PUT", "/admin/settings", input.data)) !== null);
       }}
     >
       <TextField
@@ -46,7 +47,7 @@ export function DiscountForm({ transferDiscountPercent }: Settings) {
           {t("plans.discountSave")}
         </button>
         <span role="status" className="text-sm text-muted">
-          {isSaved && t("saved")}
+          {isSaved && tCommon("saved")}
         </span>
       </div>
     </form>

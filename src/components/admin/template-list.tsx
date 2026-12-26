@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useOptimistic, useTransition } from "react";
 import type { TemplateState } from "@/contract/catalog";
 import type { TemplateOption } from "@/invitations/catalog";
-import { Checkbox, MoveButtons, moveItem, SaveErrorMessage, useSave } from "./ui";
+import { Checkbox, MoveButtons, moveItem, SaveErrorMessage, useSave } from "../ui";
 
 type Item = TemplateState & TemplateOption & { preview: string };
 

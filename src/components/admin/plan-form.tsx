@@ -18,14 +18,15 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { languages, type Locale } from "@/i18n/routing";
 import { formatPesos } from "@/lib/money";
 import { TextField } from "../text-field";
-import { primaryButton, quietButton } from "./styles";
-import { Checkbox, Group, SaveErrorMessage, useSave } from "./ui";
+import { primaryButton, quietButton } from "../styles";
+import { Checkbox, Group, SaveErrorMessage, useSave } from "../ui";
 
 const LIST = "/admin/planes";
 const otherLocales = (Object.keys(languages) as Locale[]).filter((locale) => locale !== "es");
 
 export function PlanForm({ plan, discount }: { plan?: Plan; discount: number }) {
   const t = useTranslations("Admin");
+  const tCommon = useTranslations("Common");
   const tFeature = useTranslations("Demo.feature");
   const format = useFormatter();
   const router = useRouter();
@@ -261,7 +262,7 @@ export function PlanForm({ plan, discount }: { plan?: Plan; discount: number }) 
           {t("plans.save")}
         </button>
         <Link href={LIST} className={quietButton}>
-          {t("cancel")}
+          {tCommon("cancel")}
         </Link>
       </div>
     </form>

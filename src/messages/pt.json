@@ -68,7 +68,11 @@
     "title": "Meu painel",
     "greeting": "Olá, {name}",
     "invitations": "Seus convites",
-    "empty": "Você ainda não tem nenhum. Em breve vai poder criar o primeiro aqui."
+    "empty": "Você ainda não tem nenhum. Crie o primeiro e veja como fica enquanto monta.",
+    "new": "Criar convite",
+    "untitled": "Convite sem nomes",
+    "design": "Plano {plan}, modelo {template}",
+    "missing": "{count, plural, =0 {Completo} one {Falta completar # etapa} other {Falta completar # etapas}}"
   },
   "Admin": {
     "title": "Administração",
@@ -77,24 +81,12 @@
     "activeTemplates": "{count, plural, =0 {Nenhum modelo ativo} one {# modelo ativo} other {# modelos ativos}}",
     "activeSponsors": "{count, plural, =0 {Nenhum patrocinador ativo} one {# patrocinador ativo} other {# patrocinadores ativos}}",
     "hidden": "Oculto",
-    "saved": "Salvo",
-    "cancel": "Cancelar",
-    "delete": "Excluir",
-    "deleteTitle": "Excluir {name}?",
     "deleteText": "Não é possível desfazer. Se só quiser que não apareça, você pode ocultar.",
-    "moveUp": "Mover {name} para cima",
-    "moveDown": "Mover {name} para baixo",
     "nav": {
       "summary": "Resumo",
       "plans": "Planos",
       "templates": "Modelos",
       "sponsors": "Patrocinadores"
-    },
-    "saveError": {
-      "session": "Sua sessão expirou. Entre novamente.",
-      "missing": "Não existe mais. Volte para a lista.",
-      "invalid": "Há dados inválidos. Revise e salve de novo.",
-      "unexpected": "Não foi possível salvar. Tente de novo em um momento."
     },
     "plans": {
       "title": "Planos",
@@ -146,7 +138,8 @@
         "guestModes": "Escolha pelo menos um tipo.",
         "limit": "Escreva um número entre {min} e {max}.",
         "discount": "Escreva um número entre 0 e 90."
-      }
+      },
+      "inUse": "Há convites com este plano. Você pode ocultá-lo para que ninguém mais o escolha."
     },
     "email": {
       "rsvpYes": "Obrigado por confirmar",
@@ -229,7 +222,8 @@
       "account": "Conta",
       "copy": "Copiar",
       "copied": "Copiado"
-    }
+    },
+    "photo": "Foto {number}"
   },
   "Demo": {
     "title": "Experimente os modelos",
@@ -251,5 +245,115 @@
       "bank": "Dados para presentes"
     },
     "empty": "Ainda não há modelos para mostrar."
+  },
+  "Common": {
+    "saved": "Salvo",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir {name}?",
+    "moveUp": "Mover {name} para cima",
+    "moveDown": "Mover {name} para baixo",
+    "saveError": {
+      "session": "Sua sessão expirou. Entre novamente.",
+      "missing": "Não existe mais. Volte para a lista.",
+      "invalid": "Há dados inválidos. Revise e salve de novo.",
+      "unexpected": "Não foi possível salvar. Tente de novo em um momento.",
+      "conflict": "Não é possível fazer isso agora. Atualize a página e tente de novo."
+    }
+  },
+  "Editor": {
+    "createTitle": "Crie seu convite",
+    "createIntro": "Você poderá mudar tudo isso depois.",
+    "unavailable": "Ainda não há planos ou modelos disponíveis. Volte mais tarde.",
+    "create": "Criar convite",
+    "tooMany": "Você já tem {max} convites em preparação. Exclua um para criar outro.",
+    "editTitle": "Seu convite",
+    "deleteText": "Os dados, as fotos e a música são excluídos. Não é possível desfazer.",
+    "plan": "Plano",
+    "days": "{days, plural, one {# dia no ar.} other {# dias no ar.}}",
+    "guestMode": "Como convidar",
+    "save": "Salvar e continuar",
+    "next": "Continuar",
+    "steps": {
+      "design": "Design",
+      "event": "Dados",
+      "sections": "Seções",
+      "done": "Revisão"
+    },
+    "stepsLabel": "Etapas",
+    "missing": "Falta completar",
+    "sectionsIntro": "Escolha o que mostrar do que seu plano inclui. Se desligar algo, o que você escreveu não se perde.",
+    "complete": "Seu convite está completo.",
+    "completeHint": "Muito em breve você poderá pagar e publicar daqui.",
+    "incomplete": "Falta completar:",
+    "preview": "Prévia",
+    "previewHint": "Até você completar seus dados, aparecem nomes, data e local de exemplo.",
+    "openPreview": "Abrir a prévia em outra aba",
+    "watermark": "Prévia",
+    "bankMessage": "Mensagem (opcional)",
+    "event": {
+      "host": "Nome {number}",
+      "altNames": "Nomes em outra escrita (opcional)",
+      "altHint": "Por exemplo: 王伟 e Wang Wei. Aparece abaixo do nome.",
+      "date": "Data",
+      "time": "Hora",
+      "timezone": "Fuso horário do local",
+      "venue": "Local",
+      "address": "Endereço",
+      "mapUrl": "Link do mapa (opcional)",
+      "mapHint": "Se deixar vazio, buscamos o endereço no Google Maps.",
+      "message": "Mensagem para os convidados (opcional)"
+    },
+    "music": {
+      "included": "Cânone de Pachelbel, incluída",
+      "includedTitle": "Cânone de Pachelbel",
+      "own": "Enviar uma música",
+      "file": "Arquivo MP3 ou M4A, de até 10 MB",
+      "rights": "Use apenas músicas que você tem permissão para usar.",
+      "uploading": "Enviando…",
+      "uploaded": "Música enviada.",
+      "title": "Nome da música"
+    },
+    "calendar": {
+      "duration": "Duração da festa, em horas",
+      "hint": "Reserva esse horário no calendário dos convidados."
+    },
+    "schedule": {
+      "time": "Hora",
+      "item": "O que acontece",
+      "moment": "Momento {number}",
+      "add": "Adicionar momento",
+      "remove": "Remover {name}"
+    },
+    "dressCode": {
+      "style": "Estilo",
+      "styleHint": "Por exemplo: esporte fino.",
+      "note": "Observação (opcional)",
+      "colors": "Cores sugeridas (opcional)",
+      "color": "Cor {number}",
+      "addColor": "Adicionar cor",
+      "removeColor": "Remover cor {number}"
+    },
+    "gallery": {
+      "add": "Adicionar fotos",
+      "uploading": "Enviando…",
+      "count": "{count} de {max} fotos",
+      "failed": "{count, plural, one {Não foi possível enviar # foto.} other {Não foi possível enviar # fotos.}} Tente de novo ou use outro formato.",
+      "tooMany": "Seu plano inclui {max} fotos. Remova as que sobram.",
+      "photo": "Foto {number}",
+      "alt": "Descrição da foto {number} (opcional)",
+      "remove": "Remover foto {number}"
+    },
+    "errors": {
+      "required": "Preencha este dado.",
+      "date": "Escolha uma hora e uma data futura.",
+      "link": "O endereço precisa começar com https://.",
+      "duration": "Escreva um número entre 1 e 48.",
+      "alias": "Escreva um alias ou uma conta.",
+      "photos": "Adicione pelo menos uma foto.",
+      "music": "Escolha a música incluída ou envie uma.",
+      "file": "Não foi possível enviar. Precisa ser MP3 ou M4A e ter menos de 10 MB.",
+      "items": "Adicione pelo menos um momento."
+    }
   }
 }

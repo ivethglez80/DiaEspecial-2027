@@ -4,7 +4,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { localize, transferPrice, type Plan } from "@/contract/catalog";
 import { Link } from "@/i18n/navigation";
 import { formatPesos } from "@/lib/money";
-import { Badge, MoveButtons, moveItem, SaveErrorMessage, useSave } from "./ui";
+import { Badge, MoveButtons, moveItem, SaveErrorMessage, useSave } from "../ui";
 
 export function PlanList({ plans, discount }: { plans: Plan[]; discount: number }) {
   const t = useTranslations("Admin");

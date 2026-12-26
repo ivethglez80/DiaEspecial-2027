@@ -68,7 +68,11 @@
     "title": "我的面板",
     "greeting": "您好，{name}",
     "invitations": "您的请柬",
-    "empty": "您还没有请柬。很快就可以在这里创建第一份。"
+    "empty": "您还没有请柬。创建第一份，边制作边查看效果。",
+    "new": "创建请柬",
+    "untitled": "未填写姓名的请柬",
+    "design": "{plan}套餐，{template} 模板",
+    "missing": "{count, plural, =0 {已完成} other {还有 # 个步骤待完成}}"
   },
   "Admin": {
     "title": "管理后台",
@@ -77,24 +81,12 @@
     "activeTemplates": "{count, plural, =0 {没有启用的模板} other {# 个启用的模板}}",
     "activeSponsors": "{count, plural, =0 {没有启用的赞助商} other {# 个启用的赞助商}}",
     "hidden": "已隐藏",
-    "saved": "已保存",
-    "cancel": "取消",
-    "delete": "删除",
-    "deleteTitle": "删除{name}？",
     "deleteText": "此操作无法撤销。如果只是不想显示，可以将其隐藏。",
-    "moveUp": "上移{name}",
-    "moveDown": "下移{name}",
     "nav": {
       "summary": "概览",
       "plans": "套餐",
       "templates": "模板",
       "sponsors": "赞助商"
-    },
-    "saveError": {
-      "session": "登录已过期，请重新登录。",
-      "missing": "该内容已不存在，请返回列表。",
-      "invalid": "部分内容无效，请检查后重新保存。",
-      "unexpected": "保存失败，请稍后重试。"
     },
     "plans": {
       "title": "套餐",
@@ -146,7 +138,8 @@
         "guestModes": "请至少选择一种类型。",
         "limit": "请填写 {min} 到 {max} 之间的数字。",
         "discount": "请填写 0 到 90 之间的数字。"
-      }
+      },
+      "inUse": "已有请柬使用此套餐。您可以将其隐藏，使其他人无法选择。"
     },
     "email": {
       "rsvpYes": "感谢确认出席",
@@ -229,7 +222,8 @@
       "account": "账号",
       "copy": "复制",
       "copied": "已复制"
-    }
+    },
+    "photo": "照片 {number}"
   },
   "Demo": {
     "title": "体验请柬模板",
@@ -251,5 +245,115 @@
       "bank": "礼金信息"
     },
     "empty": "暂时没有可显示的模板。"
+  },
+  "Common": {
+    "saved": "已保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "deleteTitle": "删除{name}？",
+    "moveUp": "上移{name}",
+    "moveDown": "下移{name}",
+    "saveError": {
+      "session": "登录已过期，请重新登录。",
+      "missing": "该内容已不存在，请返回列表。",
+      "invalid": "部分内容无效，请检查后重新保存。",
+      "unexpected": "保存失败，请稍后重试。",
+      "conflict": "现在无法执行此操作，请刷新页面后重试。"
+    }
+  },
+  "Editor": {
+    "createTitle": "创建您的请柬",
+    "createIntro": "之后可以更改所有内容。",
+    "unavailable": "目前没有可用的套餐或模板，请稍后再来。",
+    "create": "创建请柬",
+    "tooMany": "您已有 {max} 份正在制作的请柬。请先删除一份再创建。",
+    "editTitle": "您的请柬",
+    "deleteText": "资料、照片和音乐将被删除，此操作无法撤销。",
+    "plan": "套餐",
+    "days": "在线 {days} 天。",
+    "guestMode": "邀请方式",
+    "save": "保存并继续",
+    "next": "继续",
+    "steps": {
+      "design": "设计",
+      "event": "资料",
+      "sections": "版块",
+      "done": "检查"
+    },
+    "stepsLabel": "步骤",
+    "missing": "待完成",
+    "sectionsIntro": "选择要显示的套餐内容。关闭某项后，已填写的内容不会丢失。",
+    "complete": "您的请柬已完成。",
+    "completeHint": "很快您就可以在这里付款并发布。",
+    "incomplete": "还需要完成：",
+    "preview": "预览",
+    "previewHint": "在您填写资料之前，将显示示例姓名、日期和地点。",
+    "openPreview": "在新标签页中打开预览",
+    "watermark": "预览",
+    "bankMessage": "留言（可选）",
+    "event": {
+      "host": "姓名 {number}",
+      "altNames": "其他文字的姓名（可选）",
+      "altHint": "例如：王伟和 Wang Wei。显示在姓名下方。",
+      "date": "日期",
+      "time": "时间",
+      "timezone": "地点所在时区",
+      "venue": "地点",
+      "address": "地址",
+      "mapUrl": "地图链接（可选）",
+      "mapHint": "留空时，我们会在 Google 地图中查找该地址。",
+      "message": "给宾客的留言（可选）"
+    },
+    "music": {
+      "included": "帕赫贝尔《卡农》（已包含）",
+      "includedTitle": "帕赫贝尔《卡农》",
+      "own": "上传歌曲",
+      "file": "MP3 或 M4A 文件，最大 10 MB",
+      "rights": "请仅使用您有权使用的音乐。",
+      "uploading": "正在上传…",
+      "uploaded": "歌曲已上传。",
+      "title": "歌曲名称"
+    },
+    "calendar": {
+      "duration": "婚宴时长（小时）",
+      "hint": "将在宾客的日历中预留这段时间。"
+    },
+    "schedule": {
+      "time": "时间",
+      "item": "内容",
+      "moment": "环节 {number}",
+      "add": "添加环节",
+      "remove": "移除{name}"
+    },
+    "dressCode": {
+      "style": "风格",
+      "styleHint": "例如：半正式着装。",
+      "note": "说明（可选）",
+      "colors": "建议颜色（可选）",
+      "color": "颜色 {number}",
+      "addColor": "添加颜色",
+      "removeColor": "移除颜色 {number}"
+    },
+    "gallery": {
+      "add": "添加照片",
+      "uploading": "正在上传…",
+      "count": "{count}/{max} 张照片",
+      "failed": "{count} 张照片上传失败。请重试或使用其他格式。",
+      "tooMany": "您的套餐包含 {max} 张照片，请移除多余的照片。",
+      "photo": "照片 {number}",
+      "alt": "照片 {number} 的描述（可选）",
+      "remove": "移除照片 {number}"
+    },
+    "errors": {
+      "required": "请填写此项。",
+      "date": "请选择时间和未来的日期。",
+      "link": "地址必须以 https:// 开头。",
+      "duration": "请填写 1 到 48 之间的数字。",
+      "alias": "请填写别名或账号。",
+      "photos": "请至少添加一张照片。",
+      "music": "请选择已包含的歌曲或上传一首。",
+      "file": "上传失败。文件必须是 MP3 或 M4A，且小于 10 MB。",
+      "items": "请至少添加一个环节。"
+    }
   }
 }

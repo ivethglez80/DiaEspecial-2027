@@ -181,9 +181,11 @@ export function Gallery({ content }: SectionProps<FeatureContent<"gallery">>) {
           <li key={index} className="w-[68cqw] shrink-0 snap-start">
             <Image
               src={photo.url}
-              alt={photo.alt}
+              alt={photo.alt || t("photo", { number: index + 1 })}
               width={photo.width}
               height={photo.height}
+              // Las que sube la pareja ya vienen achicadas.
+              unoptimized={photo.url.startsWith("/api/")}
               sizes="(max-width: 480px) 68vw, 326px"
               className="aspect-3/4 w-full object-cover"
             />

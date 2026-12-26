@@ -68,7 +68,11 @@
     "title": "My panel",
     "greeting": "Hello, {name}",
     "invitations": "Your invitations",
-    "empty": "You don’t have any yet. Soon you’ll be able to create your first one here."
+    "empty": "You don’t have any yet. Create the first one and watch it take shape as you go.",
+    "new": "Create invitation",
+    "untitled": "Invitation without names",
+    "design": "{plan} plan, {template} design",
+    "missing": "{count, plural, =0 {Complete} one {# step to complete} other {# steps to complete}}"
   },
   "Admin": {
     "title": "Administration",
@@ -77,24 +81,12 @@
     "activeTemplates": "{count, plural, =0 {No active designs} one {# active design} other {# active designs}}",
     "activeSponsors": "{count, plural, =0 {No active sponsors} one {# active sponsor} other {# active sponsors}}",
     "hidden": "Hidden",
-    "saved": "Saved",
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "deleteTitle": "Delete {name}?",
     "deleteText": "This can’t be undone. If you only want it out of sight, you can hide it.",
-    "moveUp": "Move {name} up",
-    "moveDown": "Move {name} down",
     "nav": {
       "summary": "Overview",
       "plans": "Plans",
       "templates": "Designs",
       "sponsors": "Sponsors"
-    },
-    "saveError": {
-      "session": "Your session has expired. Sign in again.",
-      "missing": "It no longer exists. Go back to the list.",
-      "invalid": "Some details are not valid. Check them and save again.",
-      "unexpected": "It could not be saved. Try again in a moment."
     },
     "plans": {
       "title": "Plans",
@@ -146,7 +138,8 @@
         "guestModes": "Choose at least one type.",
         "limit": "Enter a number between {min} and {max}.",
         "discount": "Enter a number between 0 and 90."
-      }
+      },
+      "inUse": "There are invitations with this plan. You can hide it so nobody else chooses it."
     },
     "email": {
       "rsvpYes": "Thanks for confirming",
@@ -229,7 +222,8 @@
       "account": "Account",
       "copy": "Copy",
       "copied": "Copied"
-    }
+    },
+    "photo": "Photo {number}"
   },
   "Demo": {
     "title": "Try the designs",
@@ -251,5 +245,115 @@
       "bank": "Gift details"
     },
     "empty": "There are no designs to show yet."
+  },
+  "Common": {
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete {name}?",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "saveError": {
+      "session": "Your session has expired. Sign in again.",
+      "missing": "It no longer exists. Go back to the list.",
+      "invalid": "Some details are not valid. Check them and save again.",
+      "unexpected": "It could not be saved. Try again in a moment.",
+      "conflict": "This can’t be done right now. Refresh the page and try again."
+    }
+  },
+  "Editor": {
+    "createTitle": "Create your invitation",
+    "createIntro": "You can change all of this later.",
+    "unavailable": "There are no plans or designs available yet. Come back later.",
+    "create": "Create invitation",
+    "tooMany": "You already have {max} invitations in progress. Delete one to create another.",
+    "editTitle": "Your invitation",
+    "deleteText": "The details, photos and music are deleted. This can’t be undone.",
+    "plan": "Plan",
+    "days": "{days, plural, one {# day online.} other {# days online.}}",
+    "guestMode": "How to invite",
+    "save": "Save and continue",
+    "next": "Continue",
+    "steps": {
+      "design": "Design",
+      "event": "Details",
+      "sections": "Sections",
+      "done": "Review"
+    },
+    "stepsLabel": "Steps",
+    "missing": "To be completed",
+    "sectionsIntro": "Choose what to show from what your plan includes. If you turn something off, what you wrote is kept.",
+    "complete": "Your invitation is complete.",
+    "completeHint": "Very soon you will be able to pay for it and publish it from here.",
+    "incomplete": "You still need to complete:",
+    "preview": "Preview",
+    "previewHint": "Until you complete your details, sample names, date and place are shown.",
+    "openPreview": "Open the preview in another tab",
+    "watermark": "Preview",
+    "bankMessage": "Message (optional)",
+    "event": {
+      "host": "Name {number}",
+      "altNames": "Names in another script (optional)",
+      "altHint": "For example: 王伟 and Wang Wei. Shown below the name.",
+      "date": "Date",
+      "time": "Time",
+      "timezone": "Time zone of the place",
+      "venue": "Place",
+      "address": "Address",
+      "mapUrl": "Map link (optional)",
+      "mapHint": "If you leave it empty, we look up the address on Google Maps.",
+      "message": "Message for your guests (optional)"
+    },
+    "music": {
+      "included": "Pachelbel’s Canon, included",
+      "includedTitle": "Pachelbel’s Canon",
+      "own": "Upload a song",
+      "file": "MP3 or M4A file, up to 10 MB",
+      "rights": "Only use music you have permission to use.",
+      "uploading": "Uploading…",
+      "uploaded": "Song uploaded.",
+      "title": "Song name"
+    },
+    "calendar": {
+      "duration": "Length of the party, in hours",
+      "hint": "Reserves that time in your guests’ calendars."
+    },
+    "schedule": {
+      "time": "Time",
+      "item": "What happens",
+      "moment": "Moment {number}",
+      "add": "Add moment",
+      "remove": "Remove {name}"
+    },
+    "dressCode": {
+      "style": "Style",
+      "styleHint": "For example: cocktail attire.",
+      "note": "Note (optional)",
+      "colors": "Suggested colors (optional)",
+      "color": "Color {number}",
+      "addColor": "Add color",
+      "removeColor": "Remove color {number}"
+    },
+    "gallery": {
+      "add": "Add photos",
+      "uploading": "Uploading…",
+      "count": "{count} of {max} photos",
+      "failed": "{count, plural, one {# photo could not be uploaded.} other {# photos could not be uploaded.}} Try again or use another format.",
+      "tooMany": "Your plan includes {max} photos. Remove the extra ones.",
+      "photo": "Photo {number}",
+      "alt": "Description of photo {number} (optional)",
+      "remove": "Remove photo {number}"
+    },
+    "errors": {
+      "required": "Fill in this field.",
+      "date": "Choose a time and a future date.",
+      "link": "The address must start with https://.",
+      "duration": "Enter a number between 1 and 48.",
+      "alias": "Enter an alias or an account.",
+      "photos": "Add at least one photo.",
+      "music": "Choose the included song or upload one.",
+      "file": "It could not be uploaded. It must be MP3 or M4A and under 10 MB.",
+      "items": "Add at least one moment."
+    }
   }
 }

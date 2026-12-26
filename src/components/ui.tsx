@@ -3,39 +3,44 @@
 import { useTranslations } from "next-intl";
 import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { apiSend } from "@/lib/api-client";
+import { apiSend, type ApiError } from "@/lib/api-client";
 import { quietButton } from "./styles";
 
-type SaveError = "session" | "missing" | "invalid" | "unexpected";
-
-/** Guarda en el back y lleva la cuenta de cómo va. */
+/** Guarda en el back y lleva la cuenta de cómo va. Devuelve `null` si falló. */
 export function useSave() {
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
-  const [error, setError] = useState<SaveError | null>(null);
+  const [error, setError] = useState<ApiError | null>(null);
 
   async function save(...request: Parameters<typeof apiSend>) {
     setIsSaving(true);
     setError(null);
     const result = await apiSend(...request);
     setIsSaving(false);
-    if (result !== "ok") {
-      setError(result);
-      return false;
+    if (!result.ok) {
+      setError(result.error);
+      return null;
     }
     router.refresh();
-    return true;
+    return result;
   }
 
   return { save, isSaving, error };
 }
 
-export function SaveErrorMessage({ error }: { error: SaveError | null }) {
-  const t = useTranslations("Admin.saveError");
+export function SaveErrorMessage({
+  error,
+  conflict,
+}: {
+  error: ApiError | null;
+  /** Qué decir cuando el back no lo permite por cómo están las cosas. */
+  conflict?: string;
+}) {
+  const t = useTranslations("Common.saveError");
   if (!error) return null;
   return (
     <p role="alert" className="rounded-lg border border-danger px-3 py-2.5 text-sm text-danger">
-      {t(error)}
+      {error === "conflict" && conflict ? conflict : t(error)}
     </p>
   );
 }
@@ -98,7 +103,7 @@ export function MoveButtons({
   disabled: boolean;
   onMove: (to: number) => void;
 }) {
-  const t = useTranslations("Admin");
+  const t = useTranslations("Common");
   const button = "grid size-11 cursor-pointer place-items-center rounded-lg text-muted hover:bg-surface hover:text-foreground disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent";
   const arrow = (up: boolean) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4">
@@ -133,8 +138,21 @@ export function Badge({ children, quiet }: { children: ReactNode; quiet?: boolea
   );
 }
 
-export function DeleteButton({ name, path, after }: { name: string; path: string; after: string }) {
-  const t = useTranslations("Admin");
+export function DeleteButton({
+  name,
+  text,
+  path,
+  after,
+  conflict,
+}: {
+  name: string;
+  /** Qué se pierde. */
+  text: string;
+  path: string;
+  after: string;
+  conflict?: string;
+}) {
+  const t = useTranslations("Common");
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const { save, isSaving, error } = useSave();
@@ -152,8 +170,8 @@ export function DeleteButton({ name, path, after }: { name: string; path: string
         <h2 id="delete-title" className="text-lg font-semibold wrap-anywhere">
           {t("deleteTitle", { name })}
         </h2>
-        <p className="mt-2 mb-6 text-muted">{t("deleteText")}</p>
-        <SaveErrorMessage error={error} />
+        <p className="mt-2 mb-6 text-muted">{text}</p>
+        <SaveErrorMessage error={error} conflict={conflict} />
         <div className="mt-4 flex flex-wrap justify-end gap-3">
           <button type="button" autoFocus onClick={() => dialog.current?.close()} className={quietButton}>
             {t("cancel")}

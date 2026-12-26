@@ -1,6 +1,6 @@
 import { DiscountForm } from "@/components/admin/discount-form";
 import { PlanList } from "@/components/admin/plan-list";
-import { primaryButton } from "@/components/admin/styles";
+import { primaryButton } from "@/components/styles";
 import type { Plan, Settings } from "@/contract/catalog";
 import { Link } from "@/i18n/navigation";
 import { adminMetadata, adminPage } from "@/lib/admin-page";

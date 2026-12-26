@@ -16,7 +16,9 @@ export function PreviewBridge() {
     const onMessage = ({ origin, data }: MessageEvent) => {
       if (origin !== location.origin || data?.type !== PREVIEW_MESSAGE) return;
       if (typeof data.path === "string" && /^\/(?!\/)/.test(data.path)) {
-        router.replace(data.path, { scroll: false });
+        // La misma dirección: cambiaron los datos guardados.
+        if (data.path === location.pathname + location.search) router.refresh();
+        else router.replace(data.path, { scroll: false });
       }
     };
     window.addEventListener("message", onMessage);

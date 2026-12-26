@@ -40,7 +40,8 @@ export const featureContent = {
       .array(
         z.object({
           url: fileUrl,
-          alt: text(140),
+          /** Descripción opcional. */
+          alt: z.string().trim().max(140),
           width: z.number().int().positive(),
           height: z.number().int().positive(),
         }),
@@ -48,13 +49,15 @@ export const featureContent = {
       .min(1)
       .max(40),
   }),
-  bank: z.object({
-    message: text(300).optional(),
-    holder: text(100),
-    bank: text(80).optional(),
-    alias: text(40).optional(),
-    account: text(40).optional(),
-  }),
+  bank: z
+    .object({
+      message: text(300).optional(),
+      holder: text(100),
+      bank: text(80).optional(),
+      alias: text(40).optional(),
+      account: text(40).optional(),
+    })
+    .refine(({ alias, account }) => alias || account, { path: ["alias"] }),
 };
 
 export type FeatureKey = keyof typeof featureContent;
@@ -63,33 +66,41 @@ export type FeatureContent<K extends FeatureKey> = z.infer<
   (typeof featureContent)[K]
 >;
 
-const host = z.object({
+export const hostSchema = z.object({
   name: text(40),
   /** El mismo nombre en otra escritura: 王伟 / Wang Wei. */
   altName: text(40).optional(),
 });
+
+export const hostsSchema = z.tuple([hostSchema, hostSchema]);
+
+export const timezoneSchema = z.string().refine((zone) => {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+});
+
+export const venueSchema = z.object({
+  name: text(80),
+  address: text(160),
+  mapUrl: z.url({ protocol: /^https$/ }).max(500).optional(),
+});
+
+export const messageSchema = text(400);
 
 export const invitationSchema = z.object({
   template: text(40),
   palette: text(40),
   locale: z.enum(LOCALES),
   /** Dos anfitriones, sin asumir "novio" y "novia". */
-  hosts: z.tuple([host, host]),
+  hosts: hostsSchema,
   eventAt: z.iso.datetime({ offset: true }),
-  timezone: z.string().refine((zone) => {
-    try {
-      new Intl.DateTimeFormat("en", { timeZone: zone });
-      return true;
-    } catch {
-      return false;
-    }
-  }),
-  venue: z.object({
-    name: text(80),
-    address: text(160),
-    mapUrl: z.url({ protocol: /^https$/ }).optional(),
-  }),
-  message: text(400).optional(),
+  timezone: timezoneSchema,
+  venue: venueSchema,
+  message: messageSchema.optional(),
   features: z.partialRecord(
     z.enum(FEATURE_KEYS as [FeatureKey, ...FeatureKey[]]),
     z.object({

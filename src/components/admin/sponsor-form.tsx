@@ -6,13 +6,14 @@ import { sponsorInputSchema, type Sponsor } from "@/contract/catalog";
 import { Link, useRouter } from "@/i18n/navigation";
 import { TextField } from "../text-field";
 import { SponsorLogo } from "./sponsor-logo";
-import { primaryButton, quietButton } from "./styles";
-import { Checkbox, SaveErrorMessage, useSave } from "./ui";
+import { primaryButton, quietButton } from "../styles";
+import { Checkbox, SaveErrorMessage, useSave } from "../ui";
 
 const LIST = "/admin/sponsors";
 
 export function SponsorForm({ sponsor }: { sponsor?: Sponsor }) {
   const t = useTranslations("Admin");
+  const tCommon = useTranslations("Common");
   const router = useRouter();
   const { save, isSaving, error } = useSave();
   const [invalid, setInvalid] = useState<string[]>([]);
@@ -74,7 +75,7 @@ export function SponsorForm({ sponsor }: { sponsor?: Sponsor }) {
           {t("sponsors.save")}
         </button>
         <Link href={LIST} className={quietButton}>
-          {t("cancel")}
+          {tCommon("cancel")}
         </Link>
       </div>
     </form>
