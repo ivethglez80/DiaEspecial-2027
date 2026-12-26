@@ -1,34 +1,38 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import { apiGet, requireUser } from "@/lib/server-api";
+import type { Plan, Sponsor, TemplateState } from "@/contract/catalog";
+import { Link } from "@/i18n/navigation";
+import { adminMetadata, adminPage } from "@/lib/admin-page";
+import { apiGet } from "@/lib/server-api";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/admin">): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({
-    locale: locale as Locale,
-    namespace: "Admin",
-  });
-  return { title: t("title"), robots: { index: false } };
-}
+export const generateMetadata = adminMetadata("title");
 
-export default async function AdminPage({
-  params,
-}: PageProps<"/[locale]/admin">) {
-  const locale = (await params).locale as Locale;
-  await requireUser(locale, "superadmin");
-  const { clients } = await apiGet<{ clients: number }>("/admin/summary");
-  const t = await getTranslations({ locale, namespace: "Admin" });
+export default async function AdminPage({ params }: PageProps<"/[locale]/admin">) {
+  const { t } = await adminPage(params);
+  const [{ clients }, plans, templates, sponsors] = await Promise.all([
+    apiGet<{ clients: number }>("/admin/summary"),
+    apiGet<Plan[]>("/admin/plans"),
+    apiGet<TemplateState[]>("/admin/templates"),
+    apiGet<Sponsor[]>("/admin/sponsors"),
+  ]);
+  const active = (list: { isActive: boolean }[]) => list.filter(({ isActive }) => isActive).length;
+  const rows = [
+    { href: "/admin/planes", text: t("activePlans", { count: active(plans) }) },
+    { href: "/admin/modelos", text: t("activeTemplates", { count: active(templates) }) },
+    { href: "/admin/sponsors", text: t("activeSponsors", { count: active(sponsors) }) },
+  ];
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="mt-3 text-muted">{t("clients", { count: clients })}</p>
-      <p className="mt-10 max-w-prose border-t border-border pt-8 text-muted">
-        {t("empty")}
-      </p>
+      <ul className="mt-8 divide-y divide-border border-y border-border">
+        {rows.map(({ href, text }) => (
+          <li key={href}>
+            <Link href={href} className="flex min-h-14 items-center text-lg underline-offset-4 hover:underline">
+              {text}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

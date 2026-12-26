@@ -73,7 +73,123 @@
   "Admin": {
     "title": "Amministrazione",
     "clients": "{count, plural, =0 {Non ci sono ancora clienti registrati.} one {# cliente registrato.} other {# clienti registrati.}}",
-    "empty": "Da qui gestirai i piani, i modelli e gli ordini."
+    "activePlans": "{count, plural, =0 {Nessun piano visibile} one {# piano visibile} other {# piani visibili}}",
+    "activeTemplates": "{count, plural, =0 {Nessun modello attivo} one {# modello attivo} other {# modelli attivi}}",
+    "activeSponsors": "{count, plural, =0 {Nessuno sponsor attivo} one {# sponsor attivo} other {# sponsor attivi}}",
+    "hidden": "Nascosto",
+    "saved": "Salvato",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare {name}?",
+    "deleteText": "Non si può annullare. Se vuoi solo che non si veda, puoi nasconderlo.",
+    "moveUp": "Sposta su {name}",
+    "moveDown": "Sposta giù {name}",
+    "nav": {
+      "summary": "Riepilogo",
+      "plans": "Piani",
+      "templates": "Modelli",
+      "sponsors": "Sponsor"
+    },
+    "saveError": {
+      "session": "La sessione è scaduta. Accedi di nuovo.",
+      "missing": "Non esiste più. Torna all’elenco.",
+      "invalid": "Alcuni dati non sono validi. Controllali e salva di nuovo.",
+      "unexpected": "Non è stato possibile salvare. Riprova tra un momento."
+    },
+    "plans": {
+      "title": "Piani",
+      "new": "Nuovo piano",
+      "edit": "Modifica piano",
+      "empty": "Non ci sono ancora piani. Crea il primo.",
+      "featured": "In evidenza",
+      "summary": "{days, plural, one {# giorno online} other {# giorni online}}, {features, plural, =0 {nessuna funzionalità} one {# funzionalità} other {# funzionalità}}, {emails, plural, =0 {nessuna email agli invitati} one {# email agli invitati} other {# email agli invitati}}",
+      "byTransfer": "{price} con bonifico",
+      "discount": "Sconto con bonifico",
+      "discountHint": "Vale per tutti i piani. Con 0 non c’è sconto.",
+      "discountSave": "Salva sconto",
+      "name": "Nome",
+      "description": "Descrizione",
+      "translations": "Altre lingue",
+      "translationsHint": "Se ne lasci una vuota, si mostra il testo in spagnolo.",
+      "price": "Prezzo in pesos argentini",
+      "validity": "Giorni online",
+      "validityHint": "Si contano dalla pubblicazione dell’invito.",
+      "features": "Funzionalità",
+      "featuresHint": "La coppia sceglie quali mostrare tra quelle incluse nel piano.",
+      "guestModes": "Tipi di invito",
+      "guestModesHint": "La coppia ne sceglie uno tra quelli selezionati.",
+      "emails": "Email agli invitati",
+      "emailsHint": "I testi e l’invio arrivano in una prossima fase.",
+      "requiredEmails": "Queste partono sempre, in tutti i piani:",
+      "visibility": "Visibilità",
+      "isActive": "Visibile ai clienti",
+      "isActiveHint": "Finché è nascosto, nessuno può sceglierlo.",
+      "isFeatured": "In evidenza",
+      "isFeaturedHint": "Mette in risalto un solo piano: sostituisce il precedente.",
+      "save": "Salva piano",
+      "guestMode": {
+        "general": "Un solo link per tutti",
+        "generalHint": "Ogni persona si registra quando conferma.",
+        "personalized": "Un link per gruppo, con posti",
+        "personalizedHint": "Per esempio: famiglia Pérez, 4 posti."
+      },
+      "limit": {
+        "gallery": {
+          "photos": "Numero massimo di foto"
+        }
+      },
+      "errors": {
+        "name": "Scrivi il nome in spagnolo.",
+        "description": "Scrivi la descrizione in spagnolo.",
+        "price": "Scrivi un prezzo in pesos, senza centesimi, fino a 10.000.000.",
+        "validity": "Scrivi tra 1 e 3650 giorni.",
+        "guestModes": "Scegli almeno un tipo.",
+        "limit": "Scrivi un numero tra {min} e {max}.",
+        "discount": "Scrivi un numero tra 0 e 90."
+      }
+    },
+    "email": {
+      "rsvpYes": "Grazie per la conferma",
+      "rsvpNo": "Grazie per aver avvisato che non verrà",
+      "reminder": "Promemoria prima dell’evento",
+      "photosInvite": "Invito a caricare le foto dopo l’evento",
+      "draftExpiring": "Avviso prima di eliminare una bozza non pagata",
+      "paymentStatus": "Stato del pagamento",
+      "finalReport": "Resoconto finale per la coppia",
+      "photosExpiring": "Avviso prima di eliminare le foto"
+    },
+    "templates": {
+      "title": "Modelli",
+      "intro": "I clienti possono scegliere solo quelli attivi, in quest’ordine.",
+      "preview": "Guarda con dati di esempio",
+      "isActive": "Attivo"
+    },
+    "sponsors": {
+      "title": "Sponsor",
+      "new": "Nuovo sponsor",
+      "edit": "Modifica sponsor",
+      "empty": "Non ci sono ancora sponsor. Finché non ce n’è uno, la sezione non appare sul sito.",
+      "between": "Dal {from} al {to}",
+      "from": "Dal {from}",
+      "until": "Fino al {to}",
+      "always": "Senza scadenza",
+      "name": "Nome",
+      "logo": "Indirizzo del logo",
+      "logoHint": "Incolla l’indirizzo dell’immagine. Deve iniziare con https://.",
+      "logoMissing": "L’immagine non si trova",
+      "link": "Sito web (facoltativo)",
+      "startsOn": "Dal (facoltativo)",
+      "endsOn": "Al (facoltativo)",
+      "isActive": "Visibile",
+      "isActiveHint": "Si mostra solo tra le date scelte.",
+      "save": "Salva sponsor",
+      "errors": {
+        "name": "Scrivi il nome.",
+        "logoUrl": "Incolla un indirizzo che inizi con https://.",
+        "linkUrl": "L’indirizzo deve iniziare con https://.",
+        "endsOn": "La data finale deve essere uguale o successiva a quella iniziale."
+      }
+    }
   },
   "Error": {
     "title": "Qualcosa è andato storto",
@@ -133,6 +249,7 @@
       "dressCode": "Come vestirsi",
       "gallery": "Galleria fotografica",
       "bank": "Dati per i regali"
-    }
+    },
+    "empty": "Non ci sono ancora modelli da mostrare."
   }
 }

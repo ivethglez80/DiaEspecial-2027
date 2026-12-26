@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
 import { homeFor } from "@/lib/roles";
-import { TextField } from "./text-field";
+import { TextField } from "../text-field";
 import {
   PASSWORD_MAX,
   PASSWORD_MIN,

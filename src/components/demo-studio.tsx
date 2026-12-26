@@ -4,15 +4,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, type ReactNode } from "react";
 import { FEATURE_KEYS, type FeatureKey } from "@/contract/invitation";
 import { languages, type Locale } from "@/i18n/routing";
+import type { TemplateOption } from "@/invitations/catalog";
 import { demoPath } from "@/invitations/demo-path";
 import { PREVIEW_MESSAGE } from "@/invitations/preview-bridge";
-
-type TemplateOption = {
-  key: string;
-  name: string;
-  description: string;
-  palettes: { key: string; name: string; colors: string[] }[];
-};
 
 export function DemoStudio({ templates }: { templates: TemplateOption[] }) {
   const t = useTranslations("Demo");

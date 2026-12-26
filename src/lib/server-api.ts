@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -18,6 +19,7 @@ async function request(path: string) {
 
 export async function apiGet<T>(path: string): Promise<T> {
   const res = await request(path);
+  if (res.status === 404) notFound();
   if (!res.ok) throw new Error(`El back respondió ${res.status} en ${path}`);
   return res.json();
 }

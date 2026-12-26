@@ -7,11 +7,14 @@ type Props = Omit<ComponentProps<"input">, "id" | "name"> & {
   hint?: string;
   /** Control a la derecha del campo, por ejemplo "Mostrar". */
   action?: ReactNode;
+  /** Varias líneas. */
+  multiline?: boolean;
 };
 
-export function TextField({ name, label, error, hint, action, ...input }: Props) {
+export function TextField({ name, label, error, hint, action, multiline, ...input }: Props) {
   const messageId = `${name}-message`;
   const message = error ?? hint;
+  const Control = (multiline ? "textarea" : "input") as "input";
 
   return (
     <div>
@@ -19,13 +22,13 @@ export function TextField({ name, label, error, hint, action, ...input }: Props)
         {label}
       </label>
       <div className="relative mt-1.5">
-        <input
+        <Control
           {...input}
           id={name}
           name={name}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
-          className={`h-11 w-full rounded-lg border border-border bg-background px-3 text-base aria-invalid:border-danger ${action ? "pr-24" : ""}`}
+          className={`${multiline ? "block min-h-24 py-2" : "h-11"} w-full rounded-lg border border-border bg-background px-3 text-base aria-invalid:border-danger ${action ? "pr-24" : ""}`}
         />
         {action}
       </div>

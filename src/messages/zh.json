@@ -73,7 +73,123 @@
   "Admin": {
     "title": "管理后台",
     "clients": "{count, plural, =0 {还没有注册客户。} other {已有 # 位注册客户。}}",
-    "empty": "您将在这里管理套餐、模板和订单。"
+    "activePlans": "{count, plural, =0 {没有可见的套餐} other {# 个可见的套餐}}",
+    "activeTemplates": "{count, plural, =0 {没有启用的模板} other {# 个启用的模板}}",
+    "activeSponsors": "{count, plural, =0 {没有启用的赞助商} other {# 个启用的赞助商}}",
+    "hidden": "已隐藏",
+    "saved": "已保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "deleteTitle": "删除{name}？",
+    "deleteText": "此操作无法撤销。如果只是不想显示，可以将其隐藏。",
+    "moveUp": "上移{name}",
+    "moveDown": "下移{name}",
+    "nav": {
+      "summary": "概览",
+      "plans": "套餐",
+      "templates": "模板",
+      "sponsors": "赞助商"
+    },
+    "saveError": {
+      "session": "登录已过期，请重新登录。",
+      "missing": "该内容已不存在，请返回列表。",
+      "invalid": "部分内容无效，请检查后重新保存。",
+      "unexpected": "保存失败，请稍后重试。"
+    },
+    "plans": {
+      "title": "套餐",
+      "new": "新建套餐",
+      "edit": "编辑套餐",
+      "empty": "还没有套餐，请创建第一个。",
+      "featured": "推荐",
+      "summary": "在线 {days} 天，{features} 项功能，{emails} 种宾客邮件",
+      "byTransfer": "银行转账价 {price}",
+      "discount": "银行转账折扣",
+      "discountHint": "适用于所有套餐。填 0 表示没有折扣。",
+      "discountSave": "保存折扣",
+      "name": "名称",
+      "description": "描述",
+      "translations": "其他语言",
+      "translationsHint": "留空时将显示西班牙语文本。",
+      "price": "价格（阿根廷比索）",
+      "validity": "在线天数",
+      "validityHint": "从请柬发布之日起计算。",
+      "features": "功能",
+      "featuresHint": "新人可以从套餐包含的功能中选择要显示的内容。",
+      "guestModes": "请柬类型",
+      "guestModesHint": "新人从您勾选的类型中选择一种。",
+      "emails": "宾客邮件",
+      "emailsHint": "邮件内容和发送功能将在后续阶段推出。",
+      "requiredEmails": "以下邮件在所有套餐中始终发送：",
+      "visibility": "可见性",
+      "isActive": "对客户可见",
+      "isActiveHint": "隐藏期间，任何人都无法选择。",
+      "isFeatured": "推荐",
+      "isFeaturedHint": "只突出显示一个套餐，会替换之前的推荐。",
+      "save": "保存套餐",
+      "guestMode": {
+        "general": "所有人使用同一个链接",
+        "generalHint": "每位宾客在回复时登记。",
+        "personalized": "每组一个链接，限定名额",
+        "personalizedHint": "例如：佩雷斯一家，4 个名额。"
+      },
+      "limit": {
+        "gallery": {
+          "photos": "照片数量上限"
+        }
+      },
+      "errors": {
+        "name": "请填写西班牙语名称。",
+        "description": "请填写西班牙语描述。",
+        "price": "请填写整数比索价格，最高 10,000,000。",
+        "validity": "请填写 1 到 3650 天。",
+        "guestModes": "请至少选择一种类型。",
+        "limit": "请填写 {min} 到 {max} 之间的数字。",
+        "discount": "请填写 0 到 90 之间的数字。"
+      }
+    },
+    "email": {
+      "rsvpYes": "感谢确认出席",
+      "rsvpNo": "感谢告知无法出席",
+      "reminder": "活动前提醒",
+      "photosInvite": "活动后邀请上传照片",
+      "draftExpiring": "删除未付款草稿前的通知",
+      "paymentStatus": "付款状态",
+      "finalReport": "给新人的最终报告",
+      "photosExpiring": "删除照片前的通知"
+    },
+    "templates": {
+      "title": "模板",
+      "intro": "客户只能按此顺序选择已启用的模板。",
+      "preview": "用示例数据查看",
+      "isActive": "启用"
+    },
+    "sponsors": {
+      "title": "赞助商",
+      "new": "新建赞助商",
+      "edit": "编辑赞助商",
+      "empty": "还没有赞助商。在添加之前，网站上不会显示该部分。",
+      "between": "{from} 至 {to}",
+      "from": "自 {from} 起",
+      "until": "至 {to} 止",
+      "always": "无截止日期",
+      "name": "名称",
+      "logo": "标志图片地址",
+      "logoHint": "请粘贴图片地址，必须以 https:// 开头。",
+      "logoMissing": "找不到图片",
+      "link": "网站（可选）",
+      "startsOn": "开始日期（可选）",
+      "endsOn": "结束日期（可选）",
+      "isActive": "可见",
+      "isActiveHint": "仅在所选日期之间显示。",
+      "save": "保存赞助商",
+      "errors": {
+        "name": "请填写名称。",
+        "logoUrl": "请粘贴以 https:// 开头的地址。",
+        "linkUrl": "地址必须以 https:// 开头。",
+        "endsOn": "结束日期不能早于开始日期。"
+      }
+    }
   },
   "Error": {
     "title": "出了点问题",
@@ -133,6 +249,7 @@
       "dressCode": "着装建议",
       "gallery": "照片集",
       "bank": "礼金信息"
-    }
+    },
+    "empty": "暂时没有可显示的模板。"
   }
 }

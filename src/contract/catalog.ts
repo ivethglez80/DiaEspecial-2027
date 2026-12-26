@@ -1,0 +1,118 @@
+// Planes, modelos y sponsors: lo que define el superadmin.
+// Copia en el front: ver la nota de invitation.ts.
+import { z } from "zod";
+import { FEATURE_KEYS, type FeatureKey, type InvitationLocale } from "./invitation.ts";
+
+/** Texto por idioma. Solo el español es obligatorio. */
+const localizedText = (max: number) => {
+  const optional = z.string().trim().min(1).max(max).optional();
+  return z.object({
+    es: z.string().trim().min(1).max(max),
+    en: optional,
+    pt: optional,
+    it: optional,
+    zh: optional,
+  });
+};
+export type LocalizedText = z.infer<ReturnType<typeof localizedText>>;
+
+export const localize = (text: LocalizedText, locale: InvitationLocale) =>
+  text[locale] ?? text.es;
+
+/** Emails que se asignan por plan. */
+export const PLAN_EMAILS = ["rsvpYes", "rsvpNo", "reminder", "photosInvite"] as const;
+export type PlanEmailKey = (typeof PLAN_EMAILS)[number];
+/** Avisan sobre pagos o borrados: salen siempre, en todos los planes. */
+export const REQUIRED_EMAILS = [
+  "draftExpiring",
+  "paymentStatus",
+  "finalReport",
+  "photosExpiring",
+] as const;
+
+export const GUEST_MODES = ["general", "personalized"] as const;
+
+type Limit = { min: number; max: number; initial: number };
+/** Topes que el superadmin fija en cada plan. */
+export const featureLimits: Partial<Record<FeatureKey, Record<string, Limit>>> = {
+  gallery: { photos: { min: 1, max: 40, initial: 10 } },
+};
+
+const limitsSchema = (key: FeatureKey) =>
+  z.strictObject(
+    Object.fromEntries(
+      Object.entries(featureLimits[key] ?? {}).map(([name, { min, max }]) => [
+        name,
+        z.number().int().min(min).max(max),
+      ]),
+    ),
+  );
+
+export const PLAN_TEXT_MAX = { name: 40, description: 200 };
+
+export const planInputSchema = z.object({
+  name: localizedText(PLAN_TEXT_MAX.name),
+  description: localizedText(PLAN_TEXT_MAX.description),
+  priceCents: z.number().int().min(100).max(1_000_000_000),
+  validityDays: z.number().int().min(1).max(3650),
+  guestModes: z.array(z.enum(GUEST_MODES)).min(1).max(GUEST_MODES.length),
+  isFeatured: z.boolean(),
+  isActive: z.boolean(),
+  /** Una clave presente es una funcionalidad incluida, con sus topes. */
+  features: z
+    .strictObject(
+      Object.fromEntries(
+        FEATURE_KEYS.map((key) => [key, limitsSchema(key).optional()]),
+      ),
+    )
+    .transform((value) => value as PlanFeatures),
+  emails: z.array(z.enum(PLAN_EMAILS)).max(PLAN_EMAILS.length),
+});
+export type PlanFeatures = Partial<Record<FeatureKey, Record<string, number>>>;
+export type PlanInput = z.infer<typeof planInputSchema>;
+export type Plan = PlanInput & { id: string };
+
+const httpsUrl = z.url({ protocol: /^https$/ }).max(500);
+
+export const sponsorInputSchema = z
+  .object({
+    name: z.string().trim().min(1).max(80),
+    logoUrl: httpsUrl,
+    linkUrl: httpsUrl.nullable(),
+    /** Días completos, "2027-03-01". Vacío: sin límite. */
+    startsOn: z.iso.date().nullable(),
+    endsOn: z.iso.date().nullable(),
+    isActive: z.boolean(),
+  })
+  .refine(({ startsOn, endsOn }) => !startsOn || !endsOn || startsOn <= endsOn, {
+    path: ["endsOn"],
+  });
+export type SponsorInput = z.infer<typeof sponsorInputSchema>;
+export type Sponsor = SponsorInput & { id: string };
+
+export const templateListSchema = z
+  .array(
+    z.object({
+      key: z.string().regex(/^[a-z0-9-]{1,40}$/),
+      isActive: z.boolean(),
+    }),
+  )
+  .max(200)
+  .refine((list) => new Set(list.map(({ key }) => key)).size === list.length);
+export type TemplateState = z.infer<typeof templateListSchema>[number];
+
+export const settingsSchema = z.object({
+  transferDiscountPercent: z.number().int().min(0).max(90),
+});
+export type Settings = z.infer<typeof settingsSchema>;
+
+/** Precio pagando por transferencia, redondeado al peso. */
+export const transferPrice = (priceCents: number, discountPercent: number) =>
+  Math.round((priceCents * (100 - discountPercent)) / 10_000) * 100;
+
+/** Lo público: solo lo activo y vigente, en orden. */
+export type Catalog = {
+  plans: Plan[];
+  templates: string[];
+  sponsors: Pick<Sponsor, "id" | "name" | "logoUrl" | "linkUrl">[];
+} & Settings;
