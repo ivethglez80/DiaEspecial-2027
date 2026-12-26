@@ -1,7 +1,7 @@
 {
   "Site": {
-    "name": "My project",
-    "description": "A ready-made base for new projects.",
+    "name": "Día Especial",
+    "description": "Digital invitations for your wedding.",
     "credit": "Project base by <link>codigo27.com.ar</link>"
   },
   "Language": {
@@ -25,5 +25,42 @@
     "title": "Page not found",
     "message": "This address doesn’t exist or has moved.",
     "back": "Back to home"
+  },
+  "Auth": {
+    "signIn": {
+      "nav": "Sign in",
+      "title": "Sign in to your account",
+      "intro": "Pick up where you left off with your invitation.",
+      "submit": "Sign in",
+      "question": "Don’t have an account yet?",
+      "link": "Create one"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "intro": "You’ll use it to design and manage your invitation.",
+      "submit": "Create account",
+      "question": "Already have an account?",
+      "link": "Sign in"
+    },
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "Use at least {min} characters.",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "sending": "Sending…",
+    "signOut": "Sign out",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Check the email: it should look like name@example.com.",
+      "passwordRequired": "Enter your password.",
+      "passwordShort": "The password needs at least {min} characters.",
+      "passwordLong": "The password can have up to {max} characters.",
+      "invalidCredentials": "The email or password doesn’t match.",
+      "emailTaken": "There’s already an account with that email. Try signing in.",
+      "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+      "unexpected": "We couldn’t connect. Try again in a moment."
+    }
   }
 }

@@ -1,7 +1,7 @@
 {
   "Site": {
-    "name": "Meu projeto",
-    "description": "Uma base pronta para começar novos projetos.",
+    "name": "Día Especial",
+    "description": "Convites digitais para o seu casamento.",
     "credit": "Base de projeto de <link>codigo27.com.ar</link>"
   },
   "Language": {
@@ -25,5 +25,42 @@
     "title": "Página não encontrada",
     "message": "Este endereço não existe ou mudou de lugar.",
     "back": "Voltar ao início"
+  },
+  "Auth": {
+    "signIn": {
+      "nav": "Entrar",
+      "title": "Entre na sua conta",
+      "intro": "Entre para continuar o seu convite.",
+      "submit": "Entrar",
+      "question": "Ainda não tem conta?",
+      "link": "Crie uma"
+    },
+    "signUp": {
+      "title": "Crie sua conta",
+      "intro": "Com ela você vai montar e administrar o seu convite.",
+      "submit": "Criar conta",
+      "question": "Já tem conta?",
+      "link": "Entre"
+    },
+    "name": "Nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "Use pelo menos {min} caracteres.",
+    "showPassword": "Mostrar",
+    "hidePassword": "Ocultar",
+    "sending": "Enviando…",
+    "signOut": "Sair",
+    "errors": {
+      "nameRequired": "Digite o seu nome.",
+      "emailRequired": "Digite o seu e-mail.",
+      "emailInvalid": "Confira o e-mail: deve ser como nome@exemplo.com.",
+      "passwordRequired": "Digite a sua senha.",
+      "passwordShort": "A senha precisa ter pelo menos {min} caracteres.",
+      "passwordLong": "A senha pode ter até {max} caracteres.",
+      "invalidCredentials": "O e-mail ou a senha não conferem.",
+      "emailTaken": "Já existe uma conta com esse e-mail. Tente entrar.",
+      "tooManyAttempts": "Muitas tentativas. Espere um minuto e tente de novo.",
+      "unexpected": "Não conseguimos conectar. Tente de novo em instantes."
+    }
   }
 }

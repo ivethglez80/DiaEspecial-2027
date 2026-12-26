@@ -13,6 +13,7 @@
   --border: #d9d9de;
   --accent: #1d4ed8;
   --accent-foreground: #ffffff;
+  --danger: #b42318;
 }
 
 [data-theme="dark"] {
@@ -24,6 +25,7 @@
   --border: #303038;
   --accent: #93b4ff;
   --accent-foreground: #0c0c0f;
+  --danger: #ff9b8f;
 }
 
 @theme inline {
@@ -34,6 +36,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
   /* Geist no tiene caracteres chinos: siguen las fuentes de cada sistema. */
   --font-sans: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei",
     "Noto Sans SC", system-ui, sans-serif;

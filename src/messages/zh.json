@@ -1,7 +1,7 @@
 {
   "Site": {
-    "name": "我的项目",
-    "description": "为新项目准备好的基础模板。",
+    "name": "Día Especial",
+    "description": "为您的婚礼打造的电子请柬。",
     "credit": "项目基础模板由 <link>codigo27.com.ar</link> 提供"
   },
   "Language": {
@@ -25,5 +25,42 @@
     "title": "页面未找到",
     "message": "该地址不存在或已移动。",
     "back": "返回首页"
+  },
+  "Auth": {
+    "signIn": {
+      "nav": "登录",
+      "title": "登录您的账户",
+      "intro": "登录后继续制作您的请柬。",
+      "submit": "登录",
+      "question": "还没有账户？",
+      "link": "立即注册"
+    },
+    "signUp": {
+      "title": "创建您的账户",
+      "intro": "您将用它来制作和管理请柬。",
+      "submit": "创建账户",
+      "question": "已有账户？",
+      "link": "登录"
+    },
+    "name": "姓名",
+    "email": "电子邮箱",
+    "password": "密码",
+    "passwordHint": "至少使用 {min} 个字符。",
+    "showPassword": "显示",
+    "hidePassword": "隐藏",
+    "sending": "正在提交…",
+    "signOut": "退出",
+    "errors": {
+      "nameRequired": "请输入您的姓名。",
+      "emailRequired": "请输入您的电子邮箱。",
+      "emailInvalid": "请检查邮箱格式，例如 name@example.com。",
+      "passwordRequired": "请输入您的密码。",
+      "passwordShort": "密码至少需要 {min} 个字符。",
+      "passwordLong": "密码最多 {max} 个字符。",
+      "invalidCredentials": "邮箱或密码不正确。",
+      "emailTaken": "该邮箱已注册，请尝试登录。",
+      "tooManyAttempts": "尝试次数过多，请等一分钟后再试。",
+      "unexpected": "无法连接，请稍后再试。"
+    }
   }
 }

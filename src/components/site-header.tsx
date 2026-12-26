@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { SessionMenu } from "./auth/session-menu";
 import { LanguageSwitcher } from "./language-switcher";
 import { ThemeSwitcher } from "./theme-switcher";
 
@@ -12,7 +13,8 @@ export function SiteHeader() {
         <Link href="/" className="font-semibold">
           {t("name")}
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <SessionMenu />
           <LanguageSwitcher />
           <ThemeSwitcher />
         </div>

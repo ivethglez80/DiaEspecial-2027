@@ -1,7 +1,7 @@
 {
   "Site": {
-    "name": "Il mio progetto",
-    "description": "Una base pronta per iniziare nuovi progetti.",
+    "name": "Día Especial",
+    "description": "Inviti digitali per il tuo matrimonio.",
     "credit": "Base di progetto di <link>codigo27.com.ar</link>"
   },
   "Language": {
@@ -25,5 +25,42 @@
     "title": "Pagina non trovata",
     "message": "Questo indirizzo non esiste o è stato spostato.",
     "back": "Torna alla home"
+  },
+  "Auth": {
+    "signIn": {
+      "nav": "Accedi",
+      "title": "Accedi al tuo account",
+      "intro": "Entra per continuare con il tuo invito.",
+      "submit": "Accedi",
+      "question": "Non hai ancora un account?",
+      "link": "Creane uno"
+    },
+    "signUp": {
+      "title": "Crea il tuo account",
+      "intro": "Ti servirà per creare e gestire il tuo invito.",
+      "submit": "Crea account",
+      "question": "Hai già un account?",
+      "link": "Accedi"
+    },
+    "name": "Nome",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "Usa almeno {min} caratteri.",
+    "showPassword": "Mostra",
+    "hidePassword": "Nascondi",
+    "sending": "Invio in corso…",
+    "signOut": "Esci",
+    "errors": {
+      "nameRequired": "Scrivi il tuo nome.",
+      "emailRequired": "Scrivi la tua email.",
+      "emailInvalid": "Controlla l’email: deve essere come nome@esempio.com.",
+      "passwordRequired": "Scrivi la tua password.",
+      "passwordShort": "La password deve avere almeno {min} caratteri.",
+      "passwordLong": "La password può avere al massimo {max} caratteri.",
+      "invalidCredentials": "L’email o la password non corrispondono.",
+      "emailTaken": "Esiste già un account con questa email. Prova ad accedere.",
+      "tooManyAttempts": "Troppi tentativi. Aspetta un minuto e riprova.",
+      "unexpected": "Non siamo riusciti a connetterci. Riprova tra poco."
+    }
   }
 }

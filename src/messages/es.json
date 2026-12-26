@@ -1,7 +1,7 @@
 {
   "Site": {
-    "name": "Mi proyecto",
-    "description": "Una base lista para empezar proyectos nuevos.",
+    "name": "Día Especial",
+    "description": "Invitaciones digitales para tu boda.",
     "credit": "Base de proyecto de <link>codigo27.com.ar</link>"
   },
   "Language": {
@@ -25,5 +25,42 @@
     "title": "Página no encontrada",
     "message": "La dirección no existe o cambió de lugar.",
     "back": "Volver al inicio"
+  },
+  "Auth": {
+    "signIn": {
+      "nav": "Ingresar",
+      "title": "Ingresá a tu cuenta",
+      "intro": "Entrá para seguir con tu invitación.",
+      "submit": "Ingresar",
+      "question": "¿Todavía no tenés cuenta?",
+      "link": "Creá una"
+    },
+    "signUp": {
+      "title": "Creá tu cuenta",
+      "intro": "Con ella vas a armar y administrar tu invitación.",
+      "submit": "Crear cuenta",
+      "question": "¿Ya tenés cuenta?",
+      "link": "Ingresá"
+    },
+    "name": "Nombre",
+    "email": "Email",
+    "password": "Contraseña",
+    "passwordHint": "Usá al menos {min} caracteres.",
+    "showPassword": "Mostrar",
+    "hidePassword": "Ocultar",
+    "sending": "Enviando…",
+    "signOut": "Salir",
+    "errors": {
+      "nameRequired": "Escribí tu nombre.",
+      "emailRequired": "Escribí tu email.",
+      "emailInvalid": "Revisá el email: tiene que ser como nombre@ejemplo.com.",
+      "passwordRequired": "Escribí tu contraseña.",
+      "passwordShort": "La contraseña necesita al menos {min} caracteres.",
+      "passwordLong": "La contraseña puede tener hasta {max} caracteres.",
+      "invalidCredentials": "El email o la contraseña no coinciden.",
+      "emailTaken": "Ya hay una cuenta con ese email. Probá ingresar.",
+      "tooManyAttempts": "Hubo demasiados intentos. Esperá un minuto y probá de nuevo.",
+      "unexpected": "No pudimos conectarnos. Probá de nuevo en un momento."
+    }
   }
 }
