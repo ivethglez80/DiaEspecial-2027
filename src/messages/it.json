@@ -1,0 +1,29 @@
+{
+  "Site": {
+    "name": "Il mio progetto",
+    "description": "Una base pronta per iniziare nuovi progetti.",
+    "credit": "Base di progetto di <link>codigo27.com.ar</link>"
+  },
+  "Language": {
+    "label": "Lingua"
+  },
+  "Theme": {
+    "label": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Come il sistema"
+  },
+  "Home": {
+    "title": "Una base pronta per il tuo prossimo progetto",
+    "intro": "Cambia la lingua e il tema qui sopra. Date, numeri e plurali si adattano da soli.",
+    "dateLabel": "Data",
+    "numberLabel": "Numero",
+    "pluralLabel": "Plurale",
+    "items": "{count, plural, =0 {Nessun elemento} one {# elemento} other {# elementi}}"
+  },
+  "NotFound": {
+    "title": "Pagina non trovata",
+    "message": "Questo indirizzo non esiste o è stato spostato.",
+    "back": "Torna alla home"
+  }
+}

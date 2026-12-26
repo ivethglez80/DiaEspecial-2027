@@ -1,0 +1,29 @@
+{
+  "Site": {
+    "name": "我的项目",
+    "description": "为新项目准备好的基础模板。",
+    "credit": "项目基础模板由 <link>codigo27.com.ar</link> 提供"
+  },
+  "Language": {
+    "label": "语言"
+  },
+  "Theme": {
+    "label": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "Home": {
+    "title": "为您的下一个项目准备好的基础模板",
+    "intro": "在上方切换语言和主题。日期、数字和复数会自动适应。",
+    "dateLabel": "日期",
+    "numberLabel": "数字",
+    "pluralLabel": "复数",
+    "items": "{count, plural, =0 {没有项目} other {# 个项目}}"
+  },
+  "NotFound": {
+    "title": "页面未找到",
+    "message": "该地址不存在或已移动。",
+    "back": "返回首页"
+  }
+}

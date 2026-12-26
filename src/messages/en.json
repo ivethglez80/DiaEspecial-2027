@@ -1,0 +1,29 @@
+{
+  "Site": {
+    "name": "My project",
+    "description": "A ready-made base for new projects.",
+    "credit": "Project base by <link>codigo27.com.ar</link>"
+  },
+  "Language": {
+    "label": "Language"
+  },
+  "Theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match system"
+  },
+  "Home": {
+    "title": "A ready-made base for your next project",
+    "intro": "Change the language and theme above. Dates, numbers and plurals adapt on their own.",
+    "dateLabel": "Date",
+    "numberLabel": "Number",
+    "pluralLabel": "Plural",
+    "items": "{count, plural, =0 {No items} one {# item} other {# items}}"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "message": "This address doesn’t exist or has moved.",
+    "back": "Back to home"
+  }
+}

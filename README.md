@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Base multilingüe con tema claro y oscuro
 
-## Getting Started
+Punto de partida para proyectos nuevos: Next.js 16, React 19, TypeScript, Tailwind CSS 4 y next-intl.
 
-First, run the development server:
+- **Cinco idiomas:** español, inglés, portugués, italiano y chino simplificado, cada uno con su URL (`/es`, `/en`...).
+- **Tema claro, oscuro o según el sistema.** Se recuerda y no parpadea al cargar.
+- Fechas, números y plurales según el idioma.
+- Página 404 traducida.
+
+Base de proyecto de [codigo27.com.ar](https://codigo27.com.ar).
+
+## Empezar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Al usarla en un proyecto nuevo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Cambiar `name` en `package.json`.
+2. Cambiar `Site.name` y `Site.description` en cada archivo de `src/messages/`.
+3. Cambiar los colores en `src/app/globals.css`.
+4. Decidir si se conserva la firma del pie (`src/components/site-footer.tsx`).
+5. Reemplazar `src/app/favicon.ico` y el contenido de `src/app/[locale]/page.tsx`.
 
-## Learn More
+## Tareas comunes
 
-To learn more about Next.js, take a look at the following resources:
+**Agregar un texto:** sumarlo en todos los archivos de `src/messages/` y usarlo así:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```tsx
+const t = useTranslations("Home");
+return <h1>{t("title")}</h1>;
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+En componentes `async`, usar `await getTranslations("Home")` de `next-intl/server`.
 
-## Deploy on Vercel
+**Agregar un idioma:** sumarlo en `src/i18n/routing.ts` y crear su archivo en `src/messages/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Quitar un idioma:** borrarlo de los dos lugares. Español es la referencia: para quitarlo, cambiar también `defaultLocale`, `src/global.d.ts` y `scripts/check-messages.mjs`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Agregar una página:** crearla dentro de `src/app/[locale]/` y llamar a `setRequestLocale(locale)` para que se genere estática.
+
+**Enlazar páginas:** importar `Link` y `useRouter` desde `@/i18n/navigation`, no desde Next, para conservar el idioma.
+
+**Usar colores:** `bg-background`, `bg-surface`, `text-foreground`, `text-muted`, `border-border`, `bg-accent`. Cambian solos con el tema. Para casos puntuales sirve `dark:`.
+
+**Fechas:** la zona horaria está fija en UTC en `src/i18n/request.ts`. Cambiarla si el proyecto lo necesita.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Desarrollo |
+| `npm run build` | Compila para producción |
+| `npm run lint` | Revisa el código |
+| `npm run check:i18n` | Avisa si falta algún texto en un idioma |
