@@ -13,8 +13,11 @@ import {
   type Question,
 } from "@/contract/guests";
 import { apiSend } from "@/lib/api-client";
+import { readStored, replyKey, store } from "@/lib/browser-store";
 import { useOrigin } from "@/lib/use-origin";
+import { entryPath } from "../entry-path";
 import type { RsvpAccess } from "../types";
+import { EntryCode } from "./entry-code";
 
 type Member = {
   key: string;
@@ -32,11 +35,11 @@ export function RsvpForm({ rsvp, hosts }: { rsvp: RsvpAccess; hosts: string }) {
   const locale = useLocale();
   const { group, questions, maxSeats, slug } = rsvp;
   const isGeneral = group === null;
-  const storageKey = `rsvp:${slug}`;
+  const storageKey = replyKey(slug);
   const origin = useOrigin();
   const savedToken = useSyncExternalStore(
     () => () => {},
-    () => (slug && isGeneral ? localStorage.getItem(storageKey) : null),
+    () => (slug && isGeneral ? readStored(storageKey) : null),
     () => null,
   );
 
@@ -121,13 +124,8 @@ export function RsvpForm({ rsvp, hosts }: { rsvp: RsvpAccess; hosts: string }) {
         return;
       }
       token = (result.data as { token: string }).token;
-      if (isGeneral) {
-        try {
-          localStorage.setItem(storageKey, token);
-        } catch {
-          // Sin permiso para guardar: igual ve su link en pantalla.
-        }
-      }
+      // Sin permiso para guardar, igual ve su link en pantalla.
+      if (isGeneral) store(storageKey, token);
     }
     const names = people.filter((person) => isComing && person.isComing).map((person) => person.name);
     // Ya mismo: el formulario es mucho más alto que el agradecimiento.
@@ -136,6 +134,7 @@ export function RsvpForm({ rsvp, hosts }: { rsvp: RsvpAccess; hosts: string }) {
     box.current?.scrollIntoView({ block: "center", behavior: "instant" });
   }
 
+  const entryToken = done?.token ?? rsvp.token ?? "";
   const linkOf = (token: string) => `/${locale}/i/${slug}/${token}`;
   const names = new Intl.ListFormat(locale, { type: "conjunction" }).format(done?.names ?? []);
 
@@ -148,6 +147,12 @@ export function RsvpForm({ rsvp, hosts }: { rsvp: RsvpAccess; hosts: string }) {
           </p>
           {done.names.length > 0 && <p>{t("coming", { count: done.names.length, names })}</p>}
           {!slug && <p>{t("sample")}</p>}
+          {done.isComing && rsvp.hasEntryCode && origin && (
+            <figure className="space-y-3">
+              <EntryCode value={origin + entryPath(locale, entryToken)} label={t("entryLabel")} />
+              <figcaption>{t("entry")}</figcaption>
+            </figure>
+          )}
           {isGeneral && slug && done.token ? (
             <p>
               {t("keepLink")}

@@ -2,6 +2,7 @@
 // Copia en el front: ver la nota de invitation.ts.
 import { z } from "zod";
 import type { Plan } from "./catalog.ts";
+import type { Album } from "./event.ts";
 import { MAX_SEATS, type Invitation } from "./invitation.ts";
 
 /** Tope de grupos por invitación, para frenar abusos del link general. */
@@ -72,6 +73,7 @@ export type Person = {
   origin: "couple" | "guest";
   /** Vacío: todavía no respondieron. */
   isComing: boolean | null;
+  hasArrived: boolean;
   answers: Answers;
 };
 export type GuestGroup = {
@@ -120,6 +122,8 @@ export type Rsvp = {
   /** Pasó la fecha límite o la boda. */
   isClosed: boolean;
   questions: Question[];
+  /** Quien confirma recibe un QR para la entrada. */
+  hasEntryCode: boolean;
   /** Vacío: entró por el link general. */
   group: Pick<GuestGroup, "name" | "email" | "status" | "message" | "people" | "answers"> | null;
 };
@@ -128,6 +132,8 @@ export type PublicInvitation = {
   invitation: Invitation;
   /** Vacío: la invitación no pide confirmar. */
   rsvp: Rsvp | null;
+  /** Vacío: no hay fotos de invitados. */
+  album: Album | null;
 };
 
 const isEmpty = (answer: Answer | undefined) =>

@@ -36,6 +36,7 @@ export const template: Template = {
     "gallery",
     "rsvp",
     "bank",
+    "guestPhotos",
     "closing",
   ],
   sections: {

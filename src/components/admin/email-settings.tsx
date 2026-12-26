@@ -20,7 +20,7 @@ import { SaveErrorMessage, useSave } from "../ui";
 
 const select = "mt-1.5 h-11 w-full rounded-lg border border-border bg-background px-3 text-base";
 
-export function EmailSettings({ isConfigured, texts, failed, maxDailyEmails }: AdminEmails) {
+export function EmailSettings({ isConfigured, texts, failed, maxDailyEmails, reminderDays }: AdminEmails) {
   const t = useTranslations("Admin");
   const [type, setType] = useState<EmailType>("rsvpYes");
   const [locale, setLocale] = useState<InvitationLocale>("es");
@@ -89,7 +89,16 @@ export function EmailSettings({ isConfigured, texts, failed, maxDailyEmails }: A
         />
       </section>
 
-      <LimitForm max={maxDailyEmails} />
+      <NumberForm
+        name="reminderDays"
+        value={reminderDays}
+        texts={{ label: t("emails.reminder"), hint: t("emails.reminderHint"), error: t("emails.reminderError"), save: t("emails.reminderSave") }}
+      />
+      <NumberForm
+        name="maxDailyEmails"
+        value={maxDailyEmails}
+        texts={{ label: t("emails.limit"), hint: t("emails.limitHint"), error: t("emails.limitError"), save: t("emails.limitSave") }}
+      />
     </div>
   );
 }
@@ -157,8 +166,15 @@ function TextForm({
   );
 }
 
-function LimitForm({ max }: { max: number }) {
-  const t = useTranslations("Admin.emails");
+function NumberForm({
+  name,
+  value,
+  texts,
+}: {
+  name: "maxDailyEmails" | "reminderDays";
+  value: number;
+  texts: { label: string; hint: string; error: string; save: string };
+}) {
   const tCommon = useTranslations("Common");
   const { save, isSaving, error } = useSave();
   const [isInvalid, setIsInvalid] = useState(false);
@@ -171,19 +187,19 @@ function LimitForm({ max }: { max: number }) {
       onSubmit={async (event) => {
         event.preventDefault();
         if (isSaving) return;
-        const value = new FormData(event.currentTarget).get("maxDailyEmails");
-        const input = settingsInputSchema.safeParse({ maxDailyEmails: Number(value || NaN) });
+        const next = new FormData(event.currentTarget).get(name);
+        const input = settingsInputSchema.safeParse({ [name]: Number(next || NaN) });
         setIsInvalid(!input.success);
         if (input.success) setIsSaved((await save("PUT", "/admin/settings", input.data)) !== null);
       }}
     >
       <div className="max-w-md">
-        <TextField name="maxDailyEmails" type="number" inputMode="numeric" min={1} label={t("limit")} hint={t("limitHint")} defaultValue={max} error={isInvalid ? t("limitError") : undefined} />
+        <TextField name={name} type="number" inputMode="numeric" min={1} label={texts.label} hint={texts.hint} defaultValue={value} error={isInvalid ? texts.error : undefined} />
       </div>
       <SaveErrorMessage error={error} />
       <div className="flex items-center gap-3">
         <button type="submit" disabled={isSaving} className={quietButton}>
-          {t("limitSave")}
+          {texts.save}
         </button>
         <span role="status" className="text-sm text-muted">{isSaved && tCommon("saved")}</span>
       </div>

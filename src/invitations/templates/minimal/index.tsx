@@ -22,6 +22,7 @@ export const template: Template = {
     "dressCode",
     "rsvp",
     "bank",
+    "guestPhotos",
     "closing",
   ],
   sections: {

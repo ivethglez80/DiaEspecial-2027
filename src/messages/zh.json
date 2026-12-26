@@ -38,7 +38,8 @@
       "intro": "每份请柬一次性付款。日后如需升级，仅需补差价。",
       "choose": "选择{plan}",
       "photos": "照片集，最多 {count} 张",
-      "questions": "{count, plural, =0 {确认出席} other {确认出席，最多 # 个自定义问题}}"
+      "questions": "{count, plural, =0 {确认出席} other {确认出席，最多 # 个自定义问题}}",
+      "guestPhotos": "宾客照片，婚礼后保存 {days} 天"
     },
     "custom": {
       "title": "想要独一无二的设计？",
@@ -120,7 +121,10 @@
       "label": "请柬栏目",
       "edit": "请柬",
       "guests": "宾客",
-      "questions": "问题"
+      "questions": "问题",
+      "door": "签到",
+      "photos": "照片",
+      "report": "报告"
     }
   },
   "Admin": {
@@ -163,7 +167,7 @@
       "guestModes": "请柬类型",
       "guestModesHint": "新人从您勾选的类型中选择一种。",
       "emails": "宾客邮件",
-      "emailsHint": "发送给留下邮箱的宾客。邮件内容可在“邮件”中编辑。提醒邮件和照片邮件将在下一阶段推出。",
+      "emailsHint": "发送给留下邮箱的宾客。邮件内容可在“邮件”中编辑。",
       "requiredEmails": "以下邮件在所有套餐中始终发送：",
       "visibility": "可见性",
       "isActive": "对客户可见",
@@ -183,6 +187,10 @@
         },
         "rsvp": {
           "questions": "自定义问题数量"
+        },
+        "guestPhotos": {
+          "photos": "每组照片数",
+          "days": "婚礼后保存天数"
         }
       },
       "errors": {
@@ -312,7 +320,11 @@
       "limitSave": "保存上限",
       "failed": "发送失败",
       "failedHint": "已尝试五次。请检查地址是否存在以及 Resend 配置是否正确。",
-      "retry": "重试"
+      "retry": "重试",
+      "reminder": "提前几天发送提醒",
+      "reminderHint": "在婚礼当地时间上午10点发送给已确认的宾客。",
+      "reminderError": "请输入1到30之间的数字。",
+      "reminderSave": "保存天数"
     }
   },
   "Error": {
@@ -393,7 +405,29 @@
         "closed": "已无法回复，请刷新页面。",
         "unexpected": "发送失败，您填写的内容仍在此处，请稍后重试。"
       },
-      "you": "您"
+      "you": "您",
+      "entry": "到场时请出示此二维码。",
+      "entryLabel": "入场二维码"
+    },
+    "photos": {
+      "title": "您拍的婚礼照片",
+      "before": "婚礼当天，您可以在这里上传拍摄的照片。",
+      "groupOnly": "如需查看和上传照片，请打开您的专属链接。",
+      "intro": "{count, plural, other {最多可上传 # 张照片，其他宾客也能看到。}}",
+      "sample": "这是预览，照片不会上传。",
+      "name": "您的姓名",
+      "start": "继续",
+      "add": "上传照片",
+      "uploading": "正在上传 {done}/{total}",
+      "left": "{count, plural, =0 {已达到上传上限。} other {还可以上传 # 张。}}",
+      "by": "{name}的照片",
+      "remove": "删除",
+      "errors": {
+        "full": "最多可上传 {count} 张，其余照片未上传。",
+        "invalid": "有一张照片无法读取，请换一张试试。",
+        "closed": "无法再上传照片。",
+        "unexpected": "操作未完成，请检查网络后重试。"
+      }
     }
   },
   "Demo": {
@@ -414,7 +448,9 @@
       "dressCode": "着装建议",
       "gallery": "照片集",
       "bank": "礼金信息",
-      "rsvp": "确认出席"
+      "rsvp": "确认出席",
+      "guestPhotos": "宾客照片",
+      "checkIn": "二维码签到"
     },
     "empty": "暂时没有可显示的模板。"
   },
@@ -534,7 +570,8 @@
       "maxSeatsHint": "包括回复者本人。",
       "note": "备注（可选）",
       "links": "问题和宾客名单有单独的页面，请见上方。"
-    }
+    },
+    "checkInHint": "确认出席的宾客会收到二维码，到场时出示。"
   },
   "Checkout": {
     "title": "为请柬付款",
@@ -680,7 +717,8 @@
       "tooMany": "每次最多添加 {max} 组。",
       "lines": "请检查第 {lines} 行：名称、1 至 20 的名额和完整的 WhatsApp 号码。"
     },
-    "tooMany": "一份请柬无法容纳这么多分组。"
+    "tooMany": "一份请柬无法容纳这么多分组。",
+    "arrived": "已到场：{names}"
   },
   "Questions": {
     "title": "问题",
@@ -728,5 +766,72 @@
       "transport": "需要接送吗？",
       "song": "哪首歌一定要播放？"
     }
+  },
+  "Photos": {
+    "title": "宾客照片",
+    "intro": "从婚礼当天起，宾客可在请柬中上传照片。隐藏的照片不再显示在请柬中，但仍包含在下载文件里。",
+    "off": "请在请柬的版块中开启“宾客照片”。",
+    "notIncluded": "您的套餐不包含宾客照片。",
+    "until": "照片保存至{date}，之后将被删除，请提前下载。",
+    "purged": "保存期已过，照片已删除。",
+    "empty": "还没有照片，宾客上传后会显示在这里。",
+    "download": "{count, plural, other {下载全部 # 张照片}}",
+    "by": "{name}的照片",
+    "hidden": "已隐藏",
+    "hide": "隐藏",
+    "show": "显示",
+    "hideOf": "隐藏{name}的照片",
+    "showOf": "显示{name}的照片"
+  },
+  "Entry": {
+    "title": "二维码签到",
+    "intro": "确认出席的宾客会在请柬中看到二维码。在入口处，接待人员用手机相机扫码并标记到场宾客。",
+    "off": "如需使用，请在请柬版块中开启“确认出席”和“二维码签到”。",
+    "goTurnOn": "前往请柬",
+    "linkTitle": "接待人员链接",
+    "linkHint": "接待人员需先在手机上打开一次此链接，再扫描二维码，无需账号。链接会显示宾客名单，请只分享给负责接待的人。",
+    "create": "创建链接",
+    "renew": "更换链接",
+    "renewHint": "如果链接被误发，请更换，旧链接将失效。",
+    "whatsapp": "通过 WhatsApp 发送",
+    "open": "打开名单",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "share": "请在手机上打开此链接，用于接待宾客：{link}"
+  },
+  "Door": {
+    "title": "入口签到",
+    "loading": "正在加载名单…",
+    "noKey": "请向入口接待人员出示此二维码。如果您负责接待，请先打开新人发给您的链接。",
+    "expired": "此链接已失效，请向新人索取新链接。",
+    "failed": "无法打开名单，请检查网络。",
+    "retry": "重试",
+    "count": "{expected, plural, other {已到 {arrived} / # 人}}",
+    "markFailed": "未保存，请检查网络后重新标记。",
+    "unknownCode": "此二维码不属于这场婚礼，请按姓名查找。",
+    "howTo": "用手机相机扫描二维码，或搜索姓名。",
+    "search": "按姓名搜索",
+    "notExpected": "未确认出席",
+    "noMatch": "没有匹配的宾客。",
+    "empty": "还没有宾客确认。",
+    "showAll": "查看完整名单"
+  },
+  "Report": {
+    "title": "报告",
+    "attendance": "出席情况",
+    "coming": "确认出席",
+    "arrived": "实际到场（二维码签到）",
+    "yes": "回复出席",
+    "no": "回复不出席",
+    "pending": "未回复",
+    "people": "{count, plural, other {# 人}}",
+    "groups": "{count, plural, other {# 组}}",
+    "answers": "回答",
+    "noAnswers": "没有人回答此问题。",
+    "photos": "宾客照片",
+    "photoCount": "{count, plural, =0 {还没有上传照片。} other {已上传 # 张照片。}}",
+    "photosUntil": "保存至{date}。",
+    "photosPurged": "保存期已过，照片已删除。",
+    "seePhotos": "查看照片"
   }
 }

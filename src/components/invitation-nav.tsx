@@ -1,21 +1,25 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import type { FeatureKey } from "@/contract/invitation";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const pages = [
   { path: "", key: "edit" },
-  { path: "/invitados", key: "guests" },
-  { path: "/preguntas", key: "questions" },
-] as const;
+  { path: "/invitados", key: "guests", feature: "rsvp" },
+  { path: "/preguntas", key: "questions", feature: "rsvp" },
+  { path: "/ingreso", key: "door", feature: "checkIn" },
+  { path: "/fotos", key: "photos", feature: "guestPhotos" },
+  { path: "/informe", key: "report" },
+] as const satisfies { path: string; key: string; feature?: FeatureKey }[];
 
-export function InvitationNav({ id }: { id: string }) {
+export function InvitationNav({ id, features }: { id: string; features: FeatureKey[] }) {
   const t = useTranslations("Panel.nav");
   const pathname = usePathname();
   return (
     <nav aria-label={t("label")} className="mt-6 border-b border-border">
       <ul className="-mx-3 flex gap-1 overflow-x-auto [scrollbar-width:none]">
-        {pages.map(({ path, key }) => {
+        {pages.filter((page) => !("feature" in page) || features.includes(page.feature)).map(({ path, key }) => {
           const href = `/panel/${id}${path}`;
           return (
             <li key={key}>

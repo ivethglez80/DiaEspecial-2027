@@ -8,7 +8,7 @@ import {
 import type { QuestionInput } from "@/contract/guests";
 import { DEMO_PARAMS } from "./demo-path";
 import { findManifest } from "./templates";
-import type { RsvpAccess } from "./types";
+import type { AlbumAccess, RsvpAccess } from "./types";
 
 type Texts = {
   hosts: Invitation["hosts"];
@@ -82,7 +82,7 @@ const texts: Record<InvitationLocale, Texts> = {
 };
 
 /** Confirmación de muestra: se puede completar, pero no envía nada. */
-export const sampleRsvp = (questions: QuestionInput[], maxSeats = 4): RsvpAccess => ({
+export const sampleRsvp = (questions: QuestionInput[], maxSeats = 4, hasEntryCode = false): RsvpAccess => ({
   slug: null,
   mode: "general",
   maxSeats,
@@ -91,7 +91,15 @@ export const sampleRsvp = (questions: QuestionInput[], maxSeats = 4): RsvpAccess
     id: `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`,
     ...question,
   })),
+  hasEntryCode,
   group: null,
+});
+
+export const sampleAlbum = (maxPhotos = 20): AlbumAccess => ({
+  slug: null,
+  status: "open",
+  maxPhotos,
+  needsGroupLink: false,
 });
 
 /** Un sábado de octubre, siempre en el futuro. */
@@ -140,6 +148,8 @@ export function demoInvitation(
       alias: "ejemplo.no.transferir",
     },
     rsvp: { maxSeats: 4 },
+    guestPhotos: {},
+    checkIn: {},
   };
 
   return invitationSchema.parse({

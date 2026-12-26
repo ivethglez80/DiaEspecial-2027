@@ -38,6 +38,12 @@ export const featureLimits: Partial<Record<FeatureKey, Record<string, Limit>>> =
   gallery: { photos: { min: 1, max: 40, initial: 10 } },
   /** Preguntas a medida. Con 0 solo se pregunta quiénes vienen. */
   rsvp: { questions: { min: 0, max: 20, initial: 10 } },
+  guestPhotos: {
+    /** Por grupo. */
+    photos: { min: 1, max: 100, initial: 20 },
+    /** Días después de la boda hasta que se borran. */
+    days: { min: 5, max: 365, initial: 30 },
+  },
 };
 
 const limitsSchema = (key: FeatureKey) =>
@@ -122,6 +128,8 @@ export const settingsSchema = z.object({
   whatsapp: z.string().regex(/^\d{8,15}$/).nullable(),
   /** Tope de Resend. Los avisos de pagos y de cuenta salen igual. */
   maxDailyEmails: z.number().int().min(1).max(100_000),
+  /** Días antes de la boda en que sale el recordatorio. */
+  reminderDays: z.number().int().min(1).max(30),
 });
 /** Se guarda de a partes. */
 export const settingsInputSchema = settingsSchema.partial();

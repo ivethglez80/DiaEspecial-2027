@@ -33,6 +33,7 @@ export function SectionsForm({
           <Checkbox
             key={key}
             label={tFeature(key)}
+            hint={key === "checkIn" ? t("checkInHint") : undefined}
             checked={enabled.includes(key)}
             disabled={isPending}
             onChange={(event) => {

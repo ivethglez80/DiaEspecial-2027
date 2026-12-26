@@ -60,6 +60,8 @@ const initialContent: Partial<Record<FeatureKey, unknown>> = {
   countdown: {},
   calendar: { durationHours: 8 },
   rsvp: { maxSeats: 4 },
+  guestPhotos: {},
+  checkIn: {},
 };
 
 /** Las que tienen algo para completar, además de prenderse o apagarse. */
@@ -97,7 +99,8 @@ export function draftFeature(draft: Draft, key: FeatureKey) {
   const saved = draft.features[key];
   return {
     included: key in draft.plan.features,
-    enabled: saved?.enabled ?? true,
+    // El ingreso con QR arranca apagado: suma trabajo en la entrada.
+    enabled: saved?.enabled ?? key !== "checkIn",
     content: saved?.content ?? initialContent[key],
   };
 }
@@ -107,7 +110,9 @@ export type DraftStep = "event" | FeatureKey;
 /** Pasos que faltan completar. */
 export function missingSteps(draft: Draft): DraftStep[] {
   const missing: DraftStep[] = [];
-  const eventIsPast = draft.eventAt !== null && Date.parse(draft.eventAt) < Date.now();
+  // Después de la boda, una invitación ya publicada sigue completa.
+  const eventIsPast =
+    !draft.publication && draft.eventAt !== null && Date.parse(draft.eventAt) < Date.now();
   if (!draft.hosts || !draft.venue || !draft.eventAt || eventIsPast) missing.push("event");
   for (const key of FEATURE_KEYS) {
     const { included, enabled, content } = draftFeature(draft, key);

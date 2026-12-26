@@ -7,6 +7,7 @@ import { CopyButton } from "@/components/copy-button";
 import { CountdownClock } from "./countdown-clock";
 import { EnvelopeShell } from "./envelope-shell";
 import { MusicPlayer } from "./music-player";
+import { PhotoAlbum } from "./photo-album";
 import { RsvpForm } from "./rsvp-form";
 
 // Versión sencilla de cada sección. Toma colores, fuentes y alineación del
@@ -297,6 +298,17 @@ const Envelope: Sections["envelope"] = ({ invitation, children }) => {
   );
 };
 
+function GuestPhotos({ album }: SectionProps<FeatureContent<"guestPhotos">>) {
+  const t = useTranslations("Invitation.photos");
+  if (!album || album.status === "closed") return null;
+  return (
+    <section className="inv-section">
+      <h2 className="inv-title">{t("title")}</h2>
+      <PhotoAlbum album={album} />
+    </section>
+  );
+}
+
 function Music({ content }: SectionProps<FeatureContent<"music">>) {
   const t = useTranslations("Invitation");
   return (
@@ -324,4 +336,5 @@ export const baseSections: Sections = {
   gallery: Gallery,
   bank: Bank,
   rsvp: RsvpSection,
+  guestPhotos: GuestPhotos,
 };

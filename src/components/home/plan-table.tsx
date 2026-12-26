@@ -50,7 +50,9 @@ export function PlanTable({ plans, discount }: { plans: Plan[]; discount: number
                     ? t("photos", { count: plan.features.gallery?.photos ?? 0 })
                     : key === "rsvp"
                       ? t("questions", { count: plan.features.rsvp?.questions ?? 0 })
-                      : tFeature(key)}
+                      : key === "guestPhotos"
+                        ? t("guestPhotos", { days: plan.features.guestPhotos?.days ?? 0 })
+                        : tFeature(key)}
                 </li>
               ))}
             </ul>

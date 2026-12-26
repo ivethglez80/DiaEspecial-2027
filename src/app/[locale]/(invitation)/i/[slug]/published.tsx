@@ -49,6 +49,12 @@ export async function publishedMetadata(locale: Locale, slug: string, token?: st
 }
 
 export async function PublishedInvitation({ locale, slug, token }: { locale: Locale; slug: string; token?: string }) {
-  const { invitation, rsvp } = await getPublished(locale, slug, token);
-  return <InvitationView invitation={invitation} rsvp={rsvp ? { ...rsvp, slug, token } : undefined} />;
+  const { invitation, rsvp, album } = await getPublished(locale, slug, token);
+  return (
+    <InvitationView
+      invitation={invitation}
+      rsvp={rsvp ? { ...rsvp, slug, token } : undefined}
+      album={album ? { ...album, slug, token } : undefined}
+    />
+  );
 }

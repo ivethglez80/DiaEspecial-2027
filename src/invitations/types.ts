@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import type { Album } from "@/contract/event";
 import type { Rsvp } from "@/contract/guests";
 import type {
   FeatureContent,
@@ -10,24 +11,31 @@ import type {
 /** La confirmación y a dónde se envía. Con `slug` vacío es una muestra. */
 export type RsvpAccess = Rsvp & { slug: string | null; token?: string };
 
+/** Las fotos de los invitados, con las mismas reglas. */
+export type AlbumAccess = Album & { slug: string | null; token?: string };
+
 export type SectionProps<Content = undefined> = {
   invitation: Invitation;
   content: Content;
   /** Solo le llega a la sección `rsvp`. */
   rsvp?: RsvpAccess;
+  /** Solo le llega a la sección `guestPhotos`. */
+  album?: AlbumAccess;
 };
 
 /** Partes que tiene toda invitación, sin importar el plan. */
 export type CoreKey = "hero" | "message" | "date" | "venue" | "closing";
 /** El sobre envuelve la página y la música flota: no van en el recorrido. */
 export type OverlayKey = "envelope" | "music";
-export type FlowFeatureKey = Exclude<FeatureKey, OverlayKey>;
+/** El QR de la entrada se muestra al confirmar, sin sección propia. */
+export type SilentKey = "checkIn";
+export type FlowFeatureKey = Exclude<FeatureKey, OverlayKey | SilentKey>;
 export type SectionKey = CoreKey | FlowFeatureKey;
 
 export type Sections = {
   [K in CoreKey]: ComponentType<SectionProps>;
 } & {
-  [K in Exclude<FeatureKey, "envelope">]: ComponentType<
+  [K in Exclude<FeatureKey, "envelope" | SilentKey>]: ComponentType<
     SectionProps<FeatureContent<K>>
   >;
 } & {

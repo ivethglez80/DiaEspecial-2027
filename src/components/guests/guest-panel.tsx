@@ -167,6 +167,7 @@ function GroupRow({
   const origin = useOrigin();
   const { name, status, people, maxSeats, source } = group;
   const coming = people.filter(({ isComing }) => isComing);
+  const arrived = people.filter(({ hasArrived }) => hasArrived);
   const missing = people.filter(({ isComing }) => isComing === false);
   const join = (list: string[]) => new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(list);
   const hasAnswers = [group, ...coming].some(({ answers }) => Object.keys(answers).length > 0);
@@ -197,6 +198,7 @@ function GroupRow({
         </p>
       )}
       {status === "yes" && missing.length > 0 && <p className="text-muted">{t("notComing", { names: join(missing.map((p) => p.name)) })}</p>}
+      {arrived.length > 0 && <p>{t("arrived", { names: join(arrived.map((p) => p.name)) })}</p>}
       {group.message && <blockquote className="max-w-prose border-l-2 border-accent pl-3 whitespace-pre-line wrap-anywhere">{group.message}</blockquote>}
       {(group.email || group.phone) && (
         <p className="text-sm text-muted wrap-anywhere">{[group.email, group.phone && `+${group.phone}`].filter(Boolean).join(", ")}</p>

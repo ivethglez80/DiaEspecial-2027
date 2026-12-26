@@ -68,6 +68,10 @@ export const featureContent = {
     maxSeats: z.number().int().min(1).max(MAX_SEATS),
     note: text(300).optional(),
   }),
+  /** Fotos que suben los invitados. */
+  guestPhotos: z.object({}),
+  /** Ingreso con QR. Necesita `rsvp`. */
+  checkIn: z.object({}),
 };
 
 export type FeatureKey = keyof typeof featureContent;

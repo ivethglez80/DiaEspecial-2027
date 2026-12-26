@@ -17,7 +17,7 @@ const errors: Record<number, ApiError> = {
 
 /** Llama al back desde el navegador. Nunca lanza: siempre dice cómo salió. */
 export async function apiSend(
-  method: "POST" | "PUT" | "DELETE",
+  method: "GET" | "POST" | "PUT" | "DELETE",
   path: string,
   body?: unknown,
 ): Promise<Result> {

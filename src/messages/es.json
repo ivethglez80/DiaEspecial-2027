@@ -38,7 +38,8 @@
       "intro": "Un solo pago por invitación. Si después querés más, pagás solo la diferencia.",
       "choose": "Elegir {plan}",
       "photos": "{count, plural, one {Galería con # foto} other {Galería de hasta # fotos}}",
-      "questions": "{count, plural, =0 {Confirmar asistencia} one {Confirmar asistencia, con # pregunta a medida} other {Confirmar asistencia, con hasta # preguntas a medida}}"
+      "questions": "{count, plural, =0 {Confirmar asistencia} one {Confirmar asistencia, con # pregunta a medida} other {Confirmar asistencia, con hasta # preguntas a medida}}",
+      "guestPhotos": "Fotos de tus invitados, guardadas {days} días después de la boda"
     },
     "custom": {
       "title": "¿Buscás un diseño único?",
@@ -120,7 +121,10 @@
       "label": "Secciones de la invitación",
       "edit": "Invitación",
       "guests": "Invitados",
-      "questions": "Preguntas"
+      "questions": "Preguntas",
+      "door": "Ingreso",
+      "photos": "Fotos",
+      "report": "Informe"
     }
   },
   "Admin": {
@@ -163,7 +167,7 @@
       "guestModes": "Modalidades de invitación",
       "guestModesHint": "La pareja elige una de las que marques.",
       "emails": "Emails a invitados",
-      "emailsHint": "Llegan a los invitados que dejan su email. Los textos se editan en Emails. El recordatorio y el de fotos se suman en la próxima etapa.",
+      "emailsHint": "Llegan a los invitados que dejan su email. Los textos se editan en Emails.",
       "requiredEmails": "Estos salen siempre, en todos los planes:",
       "visibility": "Visibilidad",
       "isActive": "Visible para los clientes",
@@ -183,6 +187,10 @@
         },
         "rsvp": {
           "questions": "Preguntas a medida"
+        },
+        "guestPhotos": {
+          "photos": "Fotos por grupo",
+          "days": "Días guardadas después de la boda"
         }
       },
       "errors": {
@@ -312,7 +320,11 @@
       "limitSave": "Guardar tope",
       "failed": "No se pudieron enviar",
       "failedHint": "Se intentó cinco veces. Revisá que la dirección exista y que Resend esté bien configurado.",
-      "retry": "Probar de nuevo"
+      "retry": "Probar de nuevo",
+      "reminder": "Días de anticipación del recordatorio",
+      "reminderHint": "Les llega a quienes confirmaron, a las 10 de la mañana del lugar de la boda.",
+      "reminderError": "Escribí un número entre 1 y 30.",
+      "reminderSave": "Guardar días"
     }
   },
   "Error": {
@@ -393,7 +405,29 @@
         "closed": "Ya no se puede responder. Actualizá la página.",
         "unexpected": "No se pudo enviar. Tu respuesta sigue acá: probá de nuevo en un momento."
       },
-      "you": "Vos"
+      "you": "Vos",
+      "entry": "Mostrá este código al llegar.",
+      "entryLabel": "Código QR para la entrada"
+    },
+    "photos": {
+      "title": "Tus fotos de la boda",
+      "before": "El día de la boda vas a poder subir acá las fotos que saques.",
+      "groupOnly": "Para ver y subir fotos, abrí el link que recibió tu grupo.",
+      "intro": "{count, plural, one {Subí una foto. La ven los demás invitados.} other {Subí hasta # fotos. Las ven los demás invitados.}}",
+      "sample": "Es una vista previa: las fotos no se suben.",
+      "name": "Tu nombre y apellido",
+      "start": "Continuar",
+      "add": "Subir fotos",
+      "uploading": "Subiendo {done} de {total}",
+      "left": "{count, plural, =0 {Ya subiste todas las que podías.} one {Podés subir # más.} other {Podés subir # más.}}",
+      "by": "Foto de {name}",
+      "remove": "Borrar",
+      "errors": {
+        "full": "Se pueden subir hasta {count}: las demás quedaron afuera.",
+        "invalid": "Una de las fotos no se pudo leer. Probá con otra.",
+        "closed": "Ya no se pueden subir más fotos.",
+        "unexpected": "No se pudo completar. Revisá tu conexión y probá de nuevo."
+      }
     }
   },
   "Demo": {
@@ -414,7 +448,9 @@
       "dressCode": "Cómo vestirse",
       "gallery": "Galería de fotos",
       "bank": "Datos para regalos",
-      "rsvp": "Confirmar asistencia"
+      "rsvp": "Confirmar asistencia",
+      "guestPhotos": "Fotos de los invitados",
+      "checkIn": "Ingreso con QR"
     },
     "empty": "Todavía no hay modelos para mostrar."
   },
@@ -534,7 +570,8 @@
       "maxSeatsHint": "Cuenta también a quien responde.",
       "note": "Aclaración (opcional)",
       "links": "Las preguntas y la lista de invitados tienen su propia página, arriba."
-    }
+    },
+    "checkInHint": "Quien confirma recibe un QR para mostrar al llegar."
   },
   "Checkout": {
     "title": "Pagá tu invitación",
@@ -680,7 +717,8 @@
       "tooMany": "Agregá hasta {max} grupos por vez.",
       "lines": "Revisá {count, plural, one {el renglón} other {los renglones}} {lines}: nombre, lugares de 1 a 20 y WhatsApp completo."
     },
-    "tooMany": "No entran tantos grupos en una invitación."
+    "tooMany": "No entran tantos grupos en una invitación.",
+    "arrived": "Llegaron: {names}"
   },
   "Questions": {
     "title": "Preguntas",
@@ -728,5 +766,72 @@
       "transport": "¿Necesitan transporte?",
       "song": "¿Qué canción no puede faltar?"
     }
+  },
+  "Photos": {
+    "title": "Fotos de los invitados",
+    "intro": "Tus invitados las suben desde la invitación, a partir del día de la boda. Las que ocultes dejan de verse ahí, pero siguen en tu descarga.",
+    "off": "Encendé \"Fotos de los invitados\" en las secciones de tu invitación para recibirlas.",
+    "notIncluded": "Tu plan no incluye las fotos de los invitados.",
+    "until": "Se guardan hasta el {date}. Después se borran: descargalas antes.",
+    "purged": "Terminó el plazo y las fotos ya se borraron.",
+    "empty": "Todavía no hay fotos. Aparecen acá a medida que las suben.",
+    "download": "{count, plural, one {Descargar la foto} other {Descargar las # fotos}}",
+    "by": "Foto de {name}",
+    "hidden": "Oculta",
+    "hide": "Ocultar",
+    "show": "Mostrar",
+    "hideOf": "Ocultar la foto de {name}",
+    "showOf": "Mostrar la foto de {name}"
+  },
+  "Entry": {
+    "title": "Ingreso con QR",
+    "intro": "Quien confirma ve un QR en su invitación. En la entrada, alguien lo lee con la cámara del celular y marca quién llegó.",
+    "off": "Para usarlo, encendé \"Confirmar asistencia\" e \"Ingreso con QR\" en las secciones de tu invitación.",
+    "goTurnOn": "Ir a la invitación",
+    "linkTitle": "Link para quien recibe",
+    "linkHint": "Tiene que abrirlo una vez en su celular, antes de leer los QR. No necesita cuenta. Compartilo solo con esa persona: muestra la lista de invitados.",
+    "create": "Crear link",
+    "renew": "Cambiar link",
+    "renewHint": "Si llegó a quien no debía, cambialo: el anterior deja de funcionar.",
+    "whatsapp": "Enviar por WhatsApp",
+    "open": "Abrir la lista",
+    "copy": "Copiar link",
+    "copied": "Link copiado",
+    "share": "Abrí este link en tu celular para recibir a los invitados: {link}"
+  },
+  "Door": {
+    "title": "Entrada",
+    "loading": "Buscando la lista…",
+    "noKey": "Mostrale este código a quien recibe en la entrada. Si recibís vos, abrí primero el link que te mandó la pareja.",
+    "expired": "Este link ya no sirve. Pedile uno nuevo a la pareja.",
+    "failed": "No se pudo abrir la lista. Revisá la conexión.",
+    "retry": "Probar de nuevo",
+    "count": "{expected, plural, one {Llegaron {arrived} de # persona} other {Llegaron {arrived} de # personas}}",
+    "markFailed": "No se guardó. Revisá la conexión y marcalo de nuevo.",
+    "unknownCode": "Ese código no es de esta boda. Buscá por nombre.",
+    "howTo": "Leé el QR con la cámara del celular, o buscá el nombre.",
+    "search": "Buscar por nombre",
+    "notExpected": "No había confirmado",
+    "noMatch": "Nadie coincide con la búsqueda.",
+    "empty": "Todavía no confirmó nadie.",
+    "showAll": "Ver toda la lista"
+  },
+  "Report": {
+    "title": "Informe",
+    "attendance": "Asistencia",
+    "coming": "Confirmaron que van",
+    "arrived": "Llegaron, según el ingreso con QR",
+    "yes": "Respondieron que sí",
+    "no": "Respondieron que no",
+    "pending": "Sin responder",
+    "people": "{count, plural, one {# persona} other {# personas}}",
+    "groups": "{count, plural, one {# grupo} other {# grupos}}",
+    "answers": "Respuestas",
+    "noAnswers": "Nadie respondió esta pregunta.",
+    "photos": "Fotos de los invitados",
+    "photoCount": "{count, plural, =0 {Todavía no subieron ninguna.} one {Subieron # foto.} other {Subieron # fotos.}}",
+    "photosUntil": "Se guardan hasta el {date}.",
+    "photosPurged": "Terminó el plazo y ya se borraron.",
+    "seePhotos": "Ver las fotos"
   }
 }

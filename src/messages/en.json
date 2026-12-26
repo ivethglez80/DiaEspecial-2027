@@ -38,7 +38,8 @@
       "intro": "A single payment per invitation. If you want more later, you pay only the difference.",
       "choose": "Choose {plan}",
       "photos": "{count, plural, one {Gallery with # photo} other {Gallery with up to # photos}}",
-      "questions": "{count, plural, =0 {RSVP} one {RSVP with # custom question} other {RSVP with up to # custom questions}}"
+      "questions": "{count, plural, =0 {RSVP} one {RSVP with # custom question} other {RSVP with up to # custom questions}}",
+      "guestPhotos": "Your guests’ photos, kept for {days} days after the wedding"
     },
     "custom": {
       "title": "Looking for a one-of-a-kind design?",
@@ -120,7 +121,10 @@
       "label": "Invitation sections",
       "edit": "Invitation",
       "guests": "Guests",
-      "questions": "Questions"
+      "questions": "Questions",
+      "door": "Check-in",
+      "photos": "Photos",
+      "report": "Report"
     }
   },
   "Admin": {
@@ -163,7 +167,7 @@
       "guestModes": "Invitation types",
       "guestModesHint": "The couple chooses one of those you select.",
       "emails": "Guest emails",
-      "emailsHint": "Sent to guests who leave their email. Edit the texts under Emails. The reminder and the photo email come in the next stage.",
+      "emailsHint": "Sent to guests who leave their email. Edit the texts under Emails.",
       "requiredEmails": "These are always sent, on every plan:",
       "visibility": "Visibility",
       "isActive": "Visible to clients",
@@ -183,6 +187,10 @@
         },
         "rsvp": {
           "questions": "Custom questions"
+        },
+        "guestPhotos": {
+          "photos": "Photos per group",
+          "days": "Days kept after the wedding"
         }
       },
       "errors": {
@@ -312,7 +320,11 @@
       "limitSave": "Save limit",
       "failed": "Could not be sent",
       "failedHint": "We tried five times. Check that the address exists and that Resend is set up correctly.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "reminder": "Days before the wedding for the reminder",
+      "reminderHint": "Goes to guests who confirmed, at 10 am in the wedding’s time zone.",
+      "reminderError": "Enter a number from 1 to 30.",
+      "reminderSave": "Save days"
     }
   },
   "Error": {
@@ -393,7 +405,29 @@
         "closed": "Replies are closed. Refresh the page.",
         "unexpected": "It couldn’t be sent. Your reply is still here: try again in a moment."
       },
-      "you": "You"
+      "you": "You",
+      "entry": "Show this code when you arrive.",
+      "entryLabel": "QR code for the entrance"
+    },
+    "photos": {
+      "title": "Your photos of the wedding",
+      "before": "On the wedding day you’ll be able to add the photos you take here.",
+      "groupOnly": "To see and add photos, open the link your group received.",
+      "intro": "{count, plural, one {Add one photo. The other guests will see it.} other {Add up to # photos. The other guests will see them.}}",
+      "sample": "This is a preview: photos are not uploaded.",
+      "name": "Your full name",
+      "start": "Continue",
+      "add": "Add photos",
+      "uploading": "Uploading {done} of {total}",
+      "left": "{count, plural, =0 {You have added all the photos you can.} other {You can add # more.}}",
+      "by": "Photo by {name}",
+      "remove": "Delete",
+      "errors": {
+        "full": "You can add up to {count}, so the rest were left out.",
+        "invalid": "One of the photos could not be read. Try another one.",
+        "closed": "No more photos can be added.",
+        "unexpected": "That didn’t work. Check your connection and try again."
+      }
     }
   },
   "Demo": {
@@ -414,7 +448,9 @@
       "dressCode": "Dress code",
       "gallery": "Photo gallery",
       "bank": "Gift details",
-      "rsvp": "RSVP"
+      "rsvp": "RSVP",
+      "guestPhotos": "Guest photos",
+      "checkIn": "QR check-in"
     },
     "empty": "There are no designs to show yet."
   },
@@ -534,7 +570,8 @@
       "maxSeatsHint": "Includes the person replying.",
       "note": "Note (optional)",
       "links": "Questions and the guest list have their own pages, above."
-    }
+    },
+    "checkInHint": "Guests who confirm get a QR code to show on arrival."
   },
   "Checkout": {
     "title": "Pay for your invitation",
@@ -680,7 +717,8 @@
       "tooMany": "Add up to {max} groups at a time.",
       "lines": "Check {count, plural, one {line} other {lines}} {lines}: name, seats from 1 to 20 and full WhatsApp number."
     },
-    "tooMany": "That’s too many groups for one invitation."
+    "tooMany": "That’s too many groups for one invitation.",
+    "arrived": "Arrived: {names}"
   },
   "Questions": {
     "title": "Questions",
@@ -728,5 +766,72 @@
       "transport": "Do you need transport?",
       "song": "Which song must we play?"
     }
+  },
+  "Photos": {
+    "title": "Guest photos",
+    "intro": "Your guests add them from the invitation, starting on the wedding day. Photos you hide no longer show there, but stay in your download.",
+    "off": "Turn on \"Guest photos\" in your invitation’s sections to receive them.",
+    "notIncluded": "Your plan does not include guest photos.",
+    "until": "They are kept until {date}. After that they are deleted, so download them first.",
+    "purged": "The time is up and the photos have been deleted.",
+    "empty": "No photos yet. They show up here as guests add them.",
+    "download": "{count, plural, one {Download the photo} other {Download all # photos}}",
+    "by": "Photo by {name}",
+    "hidden": "Hidden",
+    "hide": "Hide",
+    "show": "Show",
+    "hideOf": "Hide the photo by {name}",
+    "showOf": "Show the photo by {name}"
+  },
+  "Entry": {
+    "title": "QR check-in",
+    "intro": "Guests who confirm see a QR code in their invitation. At the entrance, someone scans it with their phone camera and marks who has arrived.",
+    "off": "To use it, turn on \"RSVP\" and \"QR check-in\" in your invitation’s sections.",
+    "goTurnOn": "Go to the invitation",
+    "linkTitle": "Link for whoever welcomes guests",
+    "linkHint": "They need to open it once on their phone before scanning the codes. No account needed. Share it only with that person: it shows the guest list.",
+    "create": "Create link",
+    "renew": "Replace link",
+    "renewHint": "If it reached the wrong person, replace it: the old one stops working.",
+    "whatsapp": "Send on WhatsApp",
+    "open": "Open the list",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "share": "Open this link on your phone to welcome the guests: {link}"
+  },
+  "Door": {
+    "title": "Entrance",
+    "loading": "Loading the list…",
+    "noKey": "Show this code to the person at the entrance. If you are welcoming guests, first open the link the couple sent you.",
+    "expired": "This link no longer works. Ask the couple for a new one.",
+    "failed": "The list could not be opened. Check your connection.",
+    "retry": "Try again",
+    "count": "{expected, plural, one {{arrived} of # person arrived} other {{arrived} of # people arrived}}",
+    "markFailed": "It was not saved. Check your connection and mark it again.",
+    "unknownCode": "That code is not for this wedding. Search by name.",
+    "howTo": "Scan the QR code with your phone camera, or search for the name.",
+    "search": "Search by name",
+    "notExpected": "Had not confirmed",
+    "noMatch": "No one matches the search.",
+    "empty": "No one has confirmed yet.",
+    "showAll": "See the whole list"
+  },
+  "Report": {
+    "title": "Report",
+    "attendance": "Attendance",
+    "coming": "Confirmed they are coming",
+    "arrived": "Arrived, according to QR check-in",
+    "yes": "Replied yes",
+    "no": "Replied no",
+    "pending": "No reply",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "groups": "{count, plural, one {# group} other {# groups}}",
+    "answers": "Answers",
+    "noAnswers": "No one answered this question.",
+    "photos": "Guest photos",
+    "photoCount": "{count, plural, =0 {None added yet.} one {# photo added.} other {# photos added.}}",
+    "photosUntil": "They are kept until {date}.",
+    "photosPurged": "The time is up and they have been deleted.",
+    "seePhotos": "See the photos"
   }
 }

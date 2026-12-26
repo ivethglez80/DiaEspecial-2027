@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import type { Draft } from "@/contract/draft";
+import { FEATURE_KEYS } from "@/contract/invitation";
 import { DraftStatus } from "./checkout/draft-status";
 import { InvitationNav } from "./invitation-nav";
 
@@ -16,7 +17,7 @@ export async function InvitationHeader({ draft, action }: { draft: Draft; action
         {action}
       </div>
       <DraftStatus draft={draft} />
-      {"rsvp" in draft.plan.features && <InvitationNav id={draft.id} />}
+      <InvitationNav id={draft.id} features={FEATURE_KEYS.filter((key) => key in draft.plan.features)} />
     </>
   );
 }

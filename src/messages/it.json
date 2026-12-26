@@ -38,7 +38,8 @@
       "intro": "Un solo pagamento per invito. Se poi vuoi di più, paghi solo la differenza.",
       "choose": "Scegli {plan}",
       "photos": "{count, plural, one {Galleria con # foto} other {Galleria fino a # foto}}",
-      "questions": "{count, plural, =0 {Conferma della presenza} one {Conferma della presenza, con # domanda su misura} other {Conferma della presenza, con massimo # domande su misura}}"
+      "questions": "{count, plural, =0 {Conferma della presenza} one {Conferma della presenza, con # domanda su misura} other {Conferma della presenza, con massimo # domande su misura}}",
+      "guestPhotos": "Foto dei tuoi invitati, conservate per {days} giorni dopo il matrimonio"
     },
     "custom": {
       "title": "Cerchi un design unico?",
@@ -120,7 +121,10 @@
       "label": "Sezioni dell’invito",
       "edit": "Invito",
       "guests": "Invitati",
-      "questions": "Domande"
+      "questions": "Domande",
+      "door": "Ingresso",
+      "photos": "Foto",
+      "report": "Resoconto"
     }
   },
   "Admin": {
@@ -163,7 +167,7 @@
       "guestModes": "Tipi di invito",
       "guestModesHint": "La coppia ne sceglie uno tra quelli selezionati.",
       "emails": "Email agli invitati",
-      "emailsHint": "Arrivano agli invitati che lasciano la loro email. I testi si modificano in Email. Il promemoria e quello delle foto arrivano nella prossima fase.",
+      "emailsHint": "Arrivano agli invitati che lasciano la loro email. I testi si modificano in Email.",
       "requiredEmails": "Queste partono sempre, in tutti i piani:",
       "visibility": "Visibilità",
       "isActive": "Visibile ai clienti",
@@ -183,6 +187,10 @@
         },
         "rsvp": {
           "questions": "Domande su misura"
+        },
+        "guestPhotos": {
+          "photos": "Foto per gruppo",
+          "days": "Giorni di conservazione dopo il matrimonio"
         }
       },
       "errors": {
@@ -312,7 +320,11 @@
       "limitSave": "Salva limite",
       "failed": "Non inviate",
       "failedHint": "Abbiamo provato cinque volte. Controlla che l’indirizzo esista e che Resend sia configurato bene.",
-      "retry": "Riprova"
+      "retry": "Riprova",
+      "reminder": "Giorni di anticipo del promemoria",
+      "reminderHint": "Arriva a chi ha confermato, alle 10 del mattino nel luogo del matrimonio.",
+      "reminderError": "Scrivi un numero tra 1 e 30.",
+      "reminderSave": "Salva giorni"
     }
   },
   "Error": {
@@ -393,7 +405,29 @@
         "closed": "Non è più possibile rispondere. Aggiorna la pagina.",
         "unexpected": "Non è stato possibile inviarla. La tua risposta è ancora qui: riprova tra un momento."
       },
-      "you": "Tu"
+      "you": "Tu",
+      "entry": "Mostra questo codice all’arrivo.",
+      "entryLabel": "Codice QR per l’ingresso"
+    },
+    "photos": {
+      "title": "Le tue foto del matrimonio",
+      "before": "Il giorno del matrimonio potrai caricare qui le foto che scatti.",
+      "groupOnly": "Per vedere e caricare le foto, apri il link ricevuto dal tuo gruppo.",
+      "intro": "{count, plural, one {Carica una foto. La vedranno gli altri invitati.} other {Carica fino a # foto. Le vedranno gli altri invitati.}}",
+      "sample": "È un’anteprima: le foto non vengono caricate.",
+      "name": "Il tuo nome e cognome",
+      "start": "Continua",
+      "add": "Carica foto",
+      "uploading": "Caricamento {done} di {total}",
+      "left": "{count, plural, =0 {Hai già caricato tutte quelle disponibili.} one {Puoi caricarne ancora #.} other {Puoi caricarne ancora #.}}",
+      "by": "Foto di {name}",
+      "remove": "Elimina",
+      "errors": {
+        "full": "Se ne possono caricare fino a {count}: le altre sono rimaste fuori.",
+        "invalid": "Una delle foto non è leggibile. Prova con un’altra.",
+        "closed": "Non si possono più caricare foto.",
+        "unexpected": "Operazione non riuscita. Controlla la connessione e riprova."
+      }
     }
   },
   "Demo": {
@@ -414,7 +448,9 @@
       "dressCode": "Come vestirsi",
       "gallery": "Galleria fotografica",
       "bank": "Dati per i regali",
-      "rsvp": "Conferma della presenza"
+      "rsvp": "Conferma della presenza",
+      "guestPhotos": "Foto degli invitati",
+      "checkIn": "Ingresso con QR"
     },
     "empty": "Non ci sono ancora modelli da mostrare."
   },
@@ -534,7 +570,8 @@
       "maxSeatsHint": "Conta anche chi risponde.",
       "note": "Nota (facoltativa)",
       "links": "Le domande e la lista degli invitati hanno la loro pagina, in alto."
-    }
+    },
+    "checkInHint": "Chi conferma riceve un QR da mostrare all’arrivo."
   },
   "Checkout": {
     "title": "Paga il tuo invito",
@@ -680,7 +717,8 @@
       "tooMany": "Aggiungi fino a {max} gruppi per volta.",
       "lines": "Controlla {count, plural, one {la riga} other {le righe}} {lines}: nome, posti da 1 a 20 e WhatsApp completo."
     },
-    "tooMany": "Sono troppi gruppi per un solo invito."
+    "tooMany": "Sono troppi gruppi per un solo invito.",
+    "arrived": "Arrivati: {names}"
   },
   "Questions": {
     "title": "Domande",
@@ -728,5 +766,72 @@
       "transport": "Avete bisogno di un passaggio?",
       "song": "Quale canzone non può mancare?"
     }
+  },
+  "Photos": {
+    "title": "Foto degli invitati",
+    "intro": "I tuoi invitati le caricano dall’invito, dal giorno del matrimonio. Quelle che nascondi non si vedono più lì, ma restano nel tuo download.",
+    "off": "Attiva \"Foto degli invitati\" nelle sezioni dell’invito per riceverle.",
+    "notIncluded": "Il tuo piano non include le foto degli invitati.",
+    "until": "Restano disponibili fino a {date}. Poi vengono eliminate: scaricale prima.",
+    "purged": "Il termine è scaduto e le foto sono state eliminate.",
+    "empty": "Ancora nessuna foto. Compaiono qui man mano che vengono caricate.",
+    "download": "{count, plural, one {Scarica la foto} other {Scarica le # foto}}",
+    "by": "Foto di {name}",
+    "hidden": "Nascosta",
+    "hide": "Nascondi",
+    "show": "Mostra",
+    "hideOf": "Nascondi la foto di {name}",
+    "showOf": "Mostra la foto di {name}"
+  },
+  "Entry": {
+    "title": "Ingresso con QR",
+    "intro": "Chi conferma vede un QR nel suo invito. All’ingresso qualcuno lo legge con la fotocamera del telefono e segna chi è arrivato.",
+    "off": "Per usarlo, attiva \"Conferma della presenza\" e \"Ingresso con QR\" nelle sezioni dell’invito.",
+    "goTurnOn": "Vai all’invito",
+    "linkTitle": "Link per chi accoglie",
+    "linkHint": "Deve aprirlo una volta sul telefono prima di leggere i QR. Non serve un account. Condividilo solo con quella persona: mostra la lista degli invitati.",
+    "create": "Crea link",
+    "renew": "Cambia link",
+    "renewHint": "Se è arrivato alla persona sbagliata, cambialo: il precedente smette di funzionare.",
+    "whatsapp": "Invia su WhatsApp",
+    "open": "Apri la lista",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "share": "Apri questo link sul telefono per accogliere gli invitati: {link}"
+  },
+  "Door": {
+    "title": "Ingresso",
+    "loading": "Caricamento della lista…",
+    "noKey": "Mostra questo codice a chi accoglie all’ingresso. Se accogli tu, apri prima il link che ti ha mandato la coppia.",
+    "expired": "Questo link non funziona più. Chiedine uno nuovo alla coppia.",
+    "failed": "Impossibile aprire la lista. Controlla la connessione.",
+    "retry": "Riprova",
+    "count": "{expected, plural, one {Arrivati {arrived} di # persona} other {Arrivati {arrived} di # persone}}",
+    "markFailed": "Non è stato salvato. Controlla la connessione e segnalo di nuovo.",
+    "unknownCode": "Quel codice non è di questo matrimonio. Cerca per nome.",
+    "howTo": "Leggi il QR con la fotocamera del telefono o cerca il nome.",
+    "search": "Cerca per nome",
+    "notExpected": "Non aveva confermato",
+    "noMatch": "Nessuno corrisponde alla ricerca.",
+    "empty": "Nessuno ha ancora confermato.",
+    "showAll": "Vedi tutta la lista"
+  },
+  "Report": {
+    "title": "Resoconto",
+    "attendance": "Presenze",
+    "coming": "Hanno confermato",
+    "arrived": "Arrivati, secondo l’ingresso con QR",
+    "yes": "Hanno risposto sì",
+    "no": "Hanno risposto no",
+    "pending": "Senza risposta",
+    "people": "{count, plural, one {# persona} other {# persone}}",
+    "groups": "{count, plural, one {# gruppo} other {# gruppi}}",
+    "answers": "Risposte",
+    "noAnswers": "Nessuno ha risposto a questa domanda.",
+    "photos": "Foto degli invitati",
+    "photoCount": "{count, plural, =0 {Ancora nessuna caricata.} one {# foto caricata.} other {# foto caricate.}}",
+    "photosUntil": "Restano disponibili fino a {date}.",
+    "photosPurged": "Il termine è scaduto e sono state eliminate.",
+    "seePhotos": "Vedi le foto"
   }
 }

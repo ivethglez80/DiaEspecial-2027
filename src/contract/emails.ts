@@ -7,6 +7,10 @@ import type { InvitationLocale } from "./invitation.ts";
 export const EMAIL_VARIABLES = {
   rsvpYes: ["pareja", "fecha", "hora", "lugar", "direccion", "calendario"],
   rsvpNo: ["pareja"],
+  reminder: ["pareja", "fecha", "hora", "lugar", "direccion", "mapa", "calendario"],
+  photosInvite: ["pareja"],
+  finalReport: ["pareja", "fotos"],
+  photosExpiring: ["pareja", "fecha"],
   receiptReceived: ["pareja"],
   paymentApproved: ["pareja"],
   paymentRejected: ["pareja", "motivo"],
@@ -40,6 +44,7 @@ export type AdminEmails = {
   /** Faltan las claves de Resend: no sale ninguno. */
   isConfigured: boolean;
   maxDailyEmails: number;
+  reminderDays: number;
   texts: Record<EmailType, Record<InvitationLocale, EmailText & { isCustom: boolean }>>;
   failed: { id: string; type: string; recipient: string; subject: string; updatedAt: string }[];
 };

@@ -18,6 +18,13 @@ export function toLocalTime(instant: Date, timeZone: string) {
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
 
+/** Un momento contado en días desde un instante: "tres días antes, a las 10:00". */
+export function daysFrom(instant: Date, timeZone: string, days: number, time: string) {
+  const day = new Date(`${toLocalTime(instant, timeZone).slice(0, 10)}T00:00Z`);
+  day.setUTCDate(day.getUTCDate() + days);
+  return fromLocalTime(`${day.toISOString().slice(0, 10)}T${time}`, timeZone);
+}
+
 export function fromLocalTime(local: string, timeZone: string) {
   const wall = Date.parse(`${local}Z`);
   const offsetAt = (time: number) =>

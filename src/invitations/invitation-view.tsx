@@ -3,6 +3,7 @@ import { FEATURE_KEYS, getFeature, type Invitation } from "@/contract/invitation
 import { baseSections } from "./base/sections";
 import { getManifest, loadTemplate } from "./templates";
 import type {
+  AlbumAccess,
   CoreKey,
   FlowFeatureKey,
   RsvpAccess,
@@ -21,8 +22,10 @@ const CORE: readonly SectionKey[] = [
   "closing",
 ] satisfies CoreKey[];
 const FLOW = FEATURE_KEYS.filter(
-  (key): key is FlowFeatureKey => key !== "envelope" && key !== "music",
+  (key): key is FlowFeatureKey => key !== "envelope" && key !== "music" && key !== "checkIn",
 );
+
+type Access = { rsvp?: RsvpAccess; album?: AlbumAccess };
 
 /** Orden del modelo más las funcionalidades que todavía no conoce. */
 function completeOrder(order: SectionKey[]): SectionKey[] {
@@ -34,7 +37,7 @@ function renderSection(
   key: SectionKey,
   sections: Sections,
   invitation: Invitation,
-  rsvp?: RsvpAccess,
+  { rsvp, album }: Access,
 ): ReactNode {
   const isCore = CORE.includes(key);
   if (key === "message" && !invitation.message) return null;
@@ -42,11 +45,19 @@ function renderSection(
   if (content === null) return null;
   // `content` siempre corresponde a `key`; TypeScript no puede seguirlo acá.
   const Section = sections[key] as ComponentType<SectionProps<unknown>>;
-  return <Section key={key} invitation={invitation} content={content} rsvp={key === "rsvp" ? rsvp : undefined} />;
+  return (
+    <Section
+      key={key}
+      invitation={invitation}
+      content={content}
+      rsvp={key === "rsvp" ? rsvp : undefined}
+      album={key === "guestPhotos" ? album : undefined}
+    />
+  );
 }
 
 /** Modelo + funcionalidades + datos = invitación. */
-export async function InvitationView({ invitation, rsvp }: { invitation: Invitation; rsvp?: RsvpAccess }) {
+export async function InvitationView({ invitation, ...access }: Access & { invitation: Invitation }) {
   const manifest = getManifest(invitation.template);
   const template: Template = await loadTemplate(manifest.key);
   const sections: Sections = { ...baseSections, ...template.sections };
@@ -59,7 +70,7 @@ export async function InvitationView({ invitation, rsvp }: { invitation: Invitat
   const page = (
     <div className={`inv-column ${template.columnClassName ?? ""}`}>
       {completeOrder(template.order).map((key) =>
-        renderSection(key, sections, invitation, rsvp),
+        renderSection(key, sections, invitation, access),
       )}
     </div>
   );
