@@ -97,7 +97,7 @@
       "passwordLong": "密码最多 {max} 个字符。",
       "invalidCredentials": "邮箱或密码不正确。",
       "emailTaken": "该邮箱已注册，请尝试登录。",
-      "tooManyAttempts": "尝试次数过多，请等一分钟后再试。",
+      "tooManyAttempts": "尝试次数过多，请五分钟后重试。",
       "unexpected": "无法连接，请稍后再试。"
     },
     "myPanel": "我的面板",
@@ -470,6 +470,16 @@
       "notSpam": "不是垃圾留言",
       "deleteTitle": "删除{name}的留言？",
       "deleteText": "删除后无法恢复。"
+    },
+    "catchUp": {
+      "title": "处理待办",
+      "emails": "{count, plural, other {# 封邮件待发送}}",
+      "drafts": "{count, plural, other {# 份未付款的请柬待删除}}",
+      "nothing": "没有待办事项。",
+      "run": "立即处理",
+      "running": "正在发送…",
+      "remaining": "还有一部分未完成，请再点一次。如果数量没有减少，说明已达到每日邮件上限，或有付款需要核实。",
+      "hint": "提醒、照片邀请和报告会在您点击此按钮时发送。如果婚礼临近，请每天进入一次。"
     }
   },
   "Error": {
@@ -906,9 +916,9 @@
     "rejected": "您的凭证未通过审核，请重新上传。",
     "transferStep": "1. 进行转账",
     "receiptStep": "2. 上传凭证",
-    "receiptHint": "照片、截图或不超过 5 MB 的 PDF。",
+    "receiptHint": "照片、截图或不超过 4 MB 的 PDF。",
     "receiptMissing": "请选择凭证文件。",
-    "receiptUnreadable": "无法读取该文件。请尝试截图或不超过 5 MB 的 PDF。",
+    "receiptUnreadable": "无法读取该文件。请尝试截图或不超过 4 MB 的 PDF。",
     "sendReceipt": "提交凭证",
     "sending": "正在提交…",
     "total": "金额",

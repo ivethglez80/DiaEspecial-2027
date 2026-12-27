@@ -4,7 +4,7 @@ import type { LocalizedText, Plan, TransferAccount } from "./catalog.ts";
 
 /** Horas para pagar antes de que se borre un borrador. */
 export const DRAFT_HOURS = 24;
-export const MAX_RECEIPT_BYTES = 5 * 1024 * 1024;
+export const MAX_RECEIPT_BYTES = 4 * 1024 * 1024;
 
 export const PAYMENT_METHODS = ["transfer", "mercadopago"] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];

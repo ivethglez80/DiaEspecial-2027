@@ -105,3 +105,8 @@ Cada modelo necesita su captura en `public/templates/<clave>/cover.webp`, de
   fecha en `components/legal-page.tsx`. Los datos del negocio salen de Ajustes.
 - Sin `SITE_URL` el sitio pide a los buscadores que no lo muestren.
 - Las cabeceras de seguridad están en `next.config.ts`.
+
+## Publicar
+
+Los pasos están en `PUBLICAR.md`, en el repo del back. El sitio necesita `API_URL`
+y `PROXY_SECRET`, y `SITE_URL` recién al abrir al público.

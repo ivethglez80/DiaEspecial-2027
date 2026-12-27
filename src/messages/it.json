@@ -97,7 +97,7 @@
       "passwordLong": "La password può avere al massimo {max} caratteri.",
       "invalidCredentials": "L’email o la password non corrispondono.",
       "emailTaken": "Esiste già un account con questa email. Prova ad accedere.",
-      "tooManyAttempts": "Troppi tentativi. Aspetta un minuto e riprova.",
+      "tooManyAttempts": "Troppi tentativi. Aspetta cinque minuti e riprova.",
       "unexpected": "Non siamo riusciti a connetterci. Riprova tra poco."
     },
     "myPanel": "Il mio pannello",
@@ -470,6 +470,16 @@
       "notSpam": "Non è spam",
       "deleteTitle": "Eliminare il messaggio di {name}?",
       "deleteText": "Verrà eliminato per sempre."
+    },
+    "catchUp": {
+      "title": "Metti in pari",
+      "emails": "{count, plural, one {# email da inviare} other {# email da inviare}}",
+      "drafts": "{count, plural, one {# invito non pagato da eliminare} other {# inviti non pagati da eliminare}}",
+      "nothing": "Non c’è nulla in sospeso.",
+      "run": "Metti in pari",
+      "running": "Invio…",
+      "remaining": "Ne resta una parte: premi di nuovo. Se non diminuisce, hai raggiunto il massimo di email al giorno o c’è un pagamento da verificare.",
+      "hint": "I promemoria, la richiesta di foto e i resoconti partono quando premi questo pulsante. Se c’è un matrimonio vicino, entra una volta al giorno."
     }
   },
   "Error": {
@@ -906,9 +916,9 @@
     "rejected": "Non abbiamo potuto approvare la tua ricevuta. Caricane un’altra.",
     "transferStep": "1. Fai il bonifico",
     "receiptStep": "2. Carica la ricevuta",
-    "receiptHint": "Una foto, uno screenshot o un PDF fino a 5 MB.",
+    "receiptHint": "Una foto, uno screenshot o un PDF fino a 4 MB.",
     "receiptMissing": "Scegli il file della ricevuta.",
-    "receiptUnreadable": "Non siamo riusciti a leggere il file. Prova con uno screenshot o un PDF fino a 5 MB.",
+    "receiptUnreadable": "Non siamo riusciti a leggere il file. Prova con uno screenshot o un PDF fino a 4 MB.",
     "sendReceipt": "Invia ricevuta",
     "sending": "Invio…",
     "total": "Importo",

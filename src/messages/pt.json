@@ -97,7 +97,7 @@
       "passwordLong": "A senha pode ter até {max} caracteres.",
       "invalidCredentials": "O e-mail ou a senha não conferem.",
       "emailTaken": "Já existe uma conta com esse e-mail. Tente entrar.",
-      "tooManyAttempts": "Muitas tentativas. Espere um minuto e tente de novo.",
+      "tooManyAttempts": "Foram tentativas demais. Espere cinco minutos e tente de novo.",
       "unexpected": "Não conseguimos conectar. Tente de novo em instantes."
     },
     "myPanel": "Meu painel",
@@ -470,6 +470,16 @@
       "notSpam": "Não é spam",
       "deleteTitle": "Excluir a mensagem de {name}?",
       "deleteText": "Será excluída para sempre."
+    },
+    "catchUp": {
+      "title": "Pôr em dia",
+      "emails": "{count, plural, one {# e-mail para enviar} other {# e-mails para enviar}}",
+      "drafts": "{count, plural, one {# convite não pago para excluir} other {# convites não pagos para excluir}}",
+      "nothing": "Não há nada pendente.",
+      "run": "Pôr em dia",
+      "running": "Enviando…",
+      "remaining": "Ficou uma parte: toque de novo. Se não diminuir, você chegou ao máximo de e-mails por dia ou falta verificar um pagamento.",
+      "hint": "Os lembretes, o pedido de fotos e os relatórios saem quando você toca neste botão. Se houver um casamento próximo, entre uma vez por dia."
     }
   },
   "Error": {
@@ -906,9 +916,9 @@
     "rejected": "Não pudemos aprovar seu comprovante. Envie outro.",
     "transferStep": "1. Faça a transferência",
     "receiptStep": "2. Envie o comprovante",
-    "receiptHint": "Uma foto, uma captura ou um PDF de até 5 MB.",
+    "receiptHint": "Uma foto, uma captura ou um PDF de até 4 MB.",
     "receiptMissing": "Escolha o arquivo do comprovante.",
-    "receiptUnreadable": "Não conseguimos ler esse arquivo. Tente uma captura ou um PDF de até 5 MB.",
+    "receiptUnreadable": "Não conseguimos ler esse arquivo. Tente uma captura ou um PDF de até 4 MB.",
     "sendReceipt": "Enviar comprovante",
     "sending": "Enviando…",
     "total": "Valor",

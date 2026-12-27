@@ -1,3 +1,4 @@
+import { CatchUp, type Tasks } from "@/components/admin/catch-up";
 import type { Plan, Sponsor, TemplateState } from "@/contract/catalog";
 import { Link } from "@/i18n/navigation";
 import { adminMetadata, adminPage } from "@/lib/admin-page";
@@ -7,11 +8,12 @@ export const generateMetadata = adminMetadata("title");
 
 export default async function AdminPage({ params }: PageProps<"/[locale]/admin">) {
   const { t } = await adminPage(params);
-  const [{ clients, orders, expired, inquiries }, plans, templates, sponsors] = await Promise.all([
+  const [{ clients, orders, expired, inquiries }, plans, templates, sponsors, tasks] = await Promise.all([
     apiGet<{ clients: number; orders: number; expired: number; inquiries: number }>("/admin/summary"),
     apiGet<Plan[]>("/admin/plans"),
     apiGet<TemplateState[]>("/admin/templates"),
     apiGet<Sponsor[]>("/admin/sponsors"),
+    apiGet<Tasks>("/admin/tasks"),
   ]);
   const active = (list: { isActive: boolean }[]) => list.filter(({ isActive }) => isActive).length;
   const rows = [
@@ -27,6 +29,7 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <CatchUp tasks={tasks} />
       <ul className="mt-8 divide-y divide-border border-y border-border">
         {rows.map(({ href, text }) => (
           <li key={href}>

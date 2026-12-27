@@ -53,7 +53,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
 
       <h2>Cuánto los guardamos</h2>
       <ul>
-        <li>Las invitaciones sin pagar se borran a las 24 horas, con sus archivos.</li>
+        <li>Las invitaciones sin pagar se guardan 24 horas. Después las borramos, con sus archivos.</li>
         <li>Las invitaciones pagadas se conservan durante el plazo del plan. Después podemos borrar sus archivos.</li>
         <li>Los datos de los pagos, el tiempo que exigen las leyes contables.</li>
         <li>El resto, mientras tengas tu cuenta o hasta que pidas borrarlo.</li>

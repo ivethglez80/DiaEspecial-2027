@@ -39,7 +39,7 @@ export default async function TermsPage({ params }: PageProps<"/[locale]/termino
         <li>Es un pago único por invitación, en pesos argentinos. No es una suscripción.</li>
         <li>Podés pagar con los medios que se ofrecen al momento de la compra. No vemos ni guardamos los datos de tu tarjeta.</li>
         <li>Si pagás por transferencia, subís el comprobante y lo revisamos. La invitación se habilita cuando lo aprobamos.</li>
-        <li>Una invitación sin pagar se borra a las {DRAFT_HOURS} horas de creada. El plazo se pausa mientras revisamos un comprobante.</li>
+        <li>Una invitación sin pagar se guarda {DRAFT_HOURS} horas desde que la creás y después la borramos. El plazo se pausa mientras revisamos un comprobante.</li>
         <li>Podés pasar a un plan superior pagando la diferencia. No se puede pasar a uno menor.</li>
       </ul>
 

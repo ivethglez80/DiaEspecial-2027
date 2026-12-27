@@ -97,7 +97,7 @@
       "passwordLong": "The password can have up to {max} characters.",
       "invalidCredentials": "The email or password doesn’t match.",
       "emailTaken": "There’s already an account with that email. Try signing in.",
-      "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+      "tooManyAttempts": "Too many attempts. Wait five minutes and try again.",
       "unexpected": "We couldn’t connect. Try again in a moment."
     },
     "myPanel": "My panel",
@@ -470,6 +470,16 @@
       "notSpam": "Not spam",
       "deleteTitle": "Delete the message from {name}?",
       "deleteText": "It will be deleted forever."
+    },
+    "catchUp": {
+      "title": "Catch up",
+      "emails": "{count, plural, one {# email to send} other {# emails to send}}",
+      "drafts": "{count, plural, one {# unpaid invitation to delete} other {# unpaid invitations to delete}}",
+      "nothing": "Nothing is pending.",
+      "run": "Catch up",
+      "running": "Sending…",
+      "remaining": "Some are left: press again. If the number doesn’t go down, you’ve reached the daily email limit or a payment needs checking.",
+      "hint": "Reminders, photo requests and reports go out when you press this button. If a wedding is close, come in once a day."
     }
   },
   "Error": {
@@ -906,9 +916,9 @@
     "rejected": "We could not approve your receipt. Upload another one.",
     "transferStep": "1. Make the transfer",
     "receiptStep": "2. Upload the receipt",
-    "receiptHint": "A photo, a screenshot or a PDF up to 5 MB.",
+    "receiptHint": "A photo, a screenshot or a PDF up to 4 MB.",
     "receiptMissing": "Choose the receipt file.",
-    "receiptUnreadable": "We could not read that file. Try a screenshot or a PDF up to 5 MB.",
+    "receiptUnreadable": "We could not read that file. Try a screenshot or a PDF up to 4 MB.",
     "sendReceipt": "Send receipt",
     "sending": "Sending…",
     "total": "Amount",

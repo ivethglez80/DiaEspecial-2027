@@ -16,7 +16,10 @@ import {
 import { fromLocalTime } from "./time.ts";
 
 export const MAX_DRAFTS = 5;
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+/** Lo que entra por el server: Vercel corta un poco más arriba. */
+export const MAX_BODY_BYTES = 4 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = MAX_BODY_BYTES;
+/** Si pasa de MAX_BODY_BYTES, el navegador la sube directo a Cloudinary. */
 export const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
 /** Canción incluida: música de dominio público, grabación propia. */
 export const INCLUDED_MUSIC = "/demo/canon.mp3";

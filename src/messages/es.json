@@ -97,7 +97,7 @@
       "passwordLong": "La contraseña puede tener hasta {max} caracteres.",
       "invalidCredentials": "El email o la contraseña no coinciden.",
       "emailTaken": "Ya hay una cuenta con ese email. Probá ingresar.",
-      "tooManyAttempts": "Hubo demasiados intentos. Esperá un minuto y probá de nuevo.",
+      "tooManyAttempts": "Hubo demasiados intentos. Esperá cinco minutos y probá de nuevo.",
       "unexpected": "No pudimos conectarnos. Probá de nuevo en un momento."
     },
     "myPanel": "Mi panel",
@@ -470,6 +470,16 @@
       "notSpam": "No es spam",
       "deleteTitle": "¿Eliminar el mensaje de {name}?",
       "deleteText": "Se borra para siempre."
+    },
+    "catchUp": {
+      "title": "Poner al día",
+      "emails": "{count, plural, one {# email por enviar} other {# emails por enviar}}",
+      "drafts": "{count, plural, one {# invitación sin pagar para borrar} other {# invitaciones sin pagar para borrar}}",
+      "nothing": "No hay nada pendiente.",
+      "run": "Poner al día",
+      "running": "Enviando…",
+      "remaining": "Quedó una parte: tocá de nuevo. Si no baja, llegaste al máximo de emails por día o falta revisar un pago.",
+      "hint": "Los recordatorios, el pedido de fotos y los informes salen cuando tocás este botón. Si hay una boda cerca, entrá una vez por día."
     }
   },
   "Error": {
@@ -906,9 +916,9 @@
     "rejected": "No pudimos aprobar tu comprobante. Subí otro.",
     "transferStep": "1. Hacé la transferencia",
     "receiptStep": "2. Subí el comprobante",
-    "receiptHint": "Una foto, una captura o un PDF de hasta 5 MB.",
+    "receiptHint": "Una foto, una captura o un PDF de hasta 4 MB.",
     "receiptMissing": "Elegí el archivo del comprobante.",
-    "receiptUnreadable": "No pudimos leer ese archivo. Probá con una captura o un PDF de hasta 5 MB.",
+    "receiptUnreadable": "No pudimos leer ese archivo. Probá con una captura o un PDF de hasta 4 MB.",
     "sendReceipt": "Enviar comprobante",
     "sending": "Enviando…",
     "total": "Importe",

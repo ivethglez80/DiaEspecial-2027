@@ -6,6 +6,7 @@ import { INCLUDED_MUSIC, type FormFeature } from "@/contract/draft";
 import { MAX_SEATS } from "@/contract/invitation";
 import { apiSend } from "@/lib/api-client";
 import { shrinkImage } from "@/lib/image";
+import { uploadSong } from "@/lib/upload-song";
 import { quietButton } from "../styles";
 import { TextField } from "../text-field";
 import { MoveButtons, moveItem } from "../ui";
@@ -25,10 +26,10 @@ function MusicForm({ draft, onSaved }: FeatureFormProps) {
   async function upload(file?: File) {
     if (!file) return;
     setStatus("uploading");
-    const result = await apiSend("POST", `/invitations/${draft.id}/media?for=music`, file);
-    setStatus(result.ok ? "idle" : "failed");
-    if (!result.ok) return;
-    setUrl((result.data as { url: string }).url);
+    const uploaded = await uploadSong(draft.id, file);
+    setStatus(uploaded ? "idle" : "failed");
+    if (!uploaded) return;
+    setUrl(uploaded);
     if (!title || title === t("includedTitle")) setTitle(file.name.replace(/\.\w+$/, "").slice(0, 80));
   }
 
