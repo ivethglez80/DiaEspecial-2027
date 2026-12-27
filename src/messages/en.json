@@ -2,7 +2,14 @@
   "Site": {
     "name": "Día Especial",
     "description": "Digital invitations for your wedding.",
-    "credit": "Developed by <link>codigo27</link>"
+    "credit": "Developed by <link>codigo27</link>",
+    "pages": "Pages",
+    "page": {
+      "contact": "Contact",
+      "terms": "Terms and conditions",
+      "privacy": "Privacy",
+      "withdrawal": "Cancel a purchase"
+    }
   },
   "Language": {
     "label": "Language"
@@ -46,7 +53,8 @@
     "custom": {
       "title": "Looking for a one-of-a-kind design?",
       "text": "We also make custom invitations. Tell us your idea.",
-      "link": "Message us on WhatsApp"
+      "link": "Message us on WhatsApp",
+      "contact": "Write to us"
     },
     "sponsors": "Our partners"
   },
@@ -69,7 +77,8 @@
       "intro": "You’ll use it to design and manage your invitation.",
       "submit": "Create account",
       "question": "Already have an account?",
-      "link": "Sign in"
+      "link": "Sign in",
+      "legal": "By creating an account you accept the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>."
     },
     "name": "Name",
     "email": "Email",
@@ -166,7 +175,8 @@
       "settings": "Settings",
       "emails": "Emails",
       "metrics": "Metrics",
-      "clients": "Clients"
+      "clients": "Clients",
+      "inquiries": "Messages"
     },
     "plans": {
       "title": "Plans",
@@ -245,7 +255,9 @@
       "paymentRejected": "Receipt rejected",
       "confirmEmail": "Email confirmation",
       "resetPassword": "Password reset",
-      "adminReceipt": "New receipt notice"
+      "adminReceipt": "New receipt notice",
+      "adminInquiry": "New message notice",
+      "adminWithdrawal": "Cancellation notice"
     },
     "templates": {
       "title": "Designs",
@@ -329,8 +341,14 @@
       "errors": {
         "holder": "Enter the account holder.",
         "alias": "Enter an alias or an account.",
-        "whatsapp": "Enter the full number, with country code."
-      }
+        "whatsapp": "Enter the full number, with country code.",
+        "business": "Fill in this field."
+      },
+      "business": "Business details",
+      "businessHint": "Shown on the legal pages. Fill in all of them or leave them empty.",
+      "businessName": "Name or company name",
+      "address": "Address",
+      "businessEmail": "Contact email"
     },
     "emails": {
       "title": "Emails",
@@ -431,6 +449,27 @@
       "save": "Save as PDF",
       "loading": "Preparing the copy…",
       "help": "Choose “Save as PDF” as the destination. It works best in Chrome or Edge on a computer."
+    },
+    "pendingInquiries": "{count, plural, =0 {No unanswered messages} one {# unanswered message} other {# unanswered messages}}",
+    "inquiries": {
+      "title": "Messages",
+      "view": {
+        "pending": "Unanswered",
+        "done": "Resolved",
+        "spam": "Spam"
+      },
+      "empty": "There are none.",
+      "spamHint": "Messages that look sent by a bot. They trigger no email and are deleted after 30 days.",
+      "withdrawal": "Cancellation",
+      "received": "{date}. In {language}. Code {code}.",
+      "withdrawalHint": "You have 24 hours to refund the money and write to them with their code.",
+      "reply": "Reply by email",
+      "done": "Mark as resolved",
+      "reopen": "Reopen",
+      "markSpam": "It’s spam",
+      "notSpam": "Not spam",
+      "deleteTitle": "Delete the message from {name}?",
+      "deleteText": "It will be deleted forever."
     }
   },
   "Error": {
@@ -1201,5 +1240,37 @@
     "saveHint": "Once saved, guests see this version. Anything left empty is shown in the original language.",
     "save": "Save and show",
     "saved": "Saved. It now shows in the invitation."
+  },
+  "Inquiry": {
+    "contactTitle": "Contact",
+    "contactIntro": "Have a question or want a custom design? Write to us and we’ll reply by email.",
+    "withdrawalTitle": "Cancel a purchase",
+    "withdrawalIntro": "If you bought an invitation, you can cancel the purchase within 10 calendar days of paying. You don’t need to explain why.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "withdrawalEmailHint": "The one you used to buy.",
+    "withdrawalMessage": "Anything you’d like to tell us (optional)",
+    "submit": "Send message",
+    "withdrawalSubmit": "Cancel my purchase",
+    "sending": "Sending…",
+    "contactSent": "We received your message",
+    "contactNext": "We’ll reply by email.",
+    "withdrawalSent": "We received your request",
+    "withdrawalNext": "We’ll resolve it within 24 hours and email you. Keep the code.",
+    "code": "Your code is",
+    "or": "You can also write to us on",
+    "seeTerms": "See the terms and conditions",
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Check the email: it should look like name@example.com.",
+      "message": "Write your message.",
+      "tooMany": "We’ve received too many messages. Try again in an hour.",
+      "unexpected": "It couldn’t be sent. What you wrote is still here: try again in a moment."
+    }
+  },
+  "Legal": {
+    "onlySpanish": "This document is in Spanish.",
+    "updated": "Last updated: {date}."
   }
 }

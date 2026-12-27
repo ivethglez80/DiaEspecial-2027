@@ -2,7 +2,14 @@
   "Site": {
     "name": "Día Especial",
     "description": "Convites digitais para o seu casamento.",
-    "credit": "Desenvolvido por <link>codigo27</link>"
+    "credit": "Desenvolvido por <link>codigo27</link>",
+    "pages": "Páginas",
+    "page": {
+      "contact": "Contato",
+      "terms": "Termos e condições",
+      "privacy": "Privacidade",
+      "withdrawal": "Cancelar uma compra"
+    }
   },
   "Language": {
     "label": "Idioma"
@@ -46,7 +53,8 @@
     "custom": {
       "title": "Procura um design único?",
       "text": "Também fazemos convites sob medida. Conte sua ideia.",
-      "link": "Fale conosco pelo WhatsApp"
+      "link": "Fale conosco pelo WhatsApp",
+      "contact": "Fale com a gente"
     },
     "sponsors": "Nossos parceiros"
   },
@@ -69,7 +77,8 @@
       "intro": "Com ela você vai montar e administrar o seu convite.",
       "submit": "Criar conta",
       "question": "Já tem conta?",
-      "link": "Entre"
+      "link": "Entre",
+      "legal": "Ao criar a conta, você aceita os <terms>termos e condições</terms> e a <privacy>política de privacidade</privacy>."
     },
     "name": "Nome",
     "email": "E-mail",
@@ -166,7 +175,8 @@
       "settings": "Ajustes",
       "emails": "Emails",
       "metrics": "Métricas",
-      "clients": "Clientes"
+      "clients": "Clientes",
+      "inquiries": "Mensagens"
     },
     "plans": {
       "title": "Planos",
@@ -245,7 +255,9 @@
       "paymentRejected": "Comprovante recusado",
       "confirmEmail": "Confirmação do e-mail",
       "resetPassword": "Trocar a senha",
-      "adminReceipt": "Aviso de novo comprovante"
+      "adminReceipt": "Aviso de novo comprovante",
+      "adminInquiry": "Aviso de mensagem nova",
+      "adminWithdrawal": "Aviso de cancelamento"
     },
     "templates": {
       "title": "Modelos",
@@ -329,8 +341,14 @@
       "errors": {
         "holder": "Escreva o titular da conta.",
         "alias": "Escreva um alias ou uma conta.",
-        "whatsapp": "Escreva o número completo, com código do país."
-      }
+        "whatsapp": "Escreva o número completo, com código do país.",
+        "business": "Preencha este campo."
+      },
+      "business": "Dados do negócio",
+      "businessHint": "Aparecem nas páginas legais. Preencha todos ou deixe vazios.",
+      "businessName": "Nome ou razão social",
+      "address": "Endereço",
+      "businessEmail": "E-mail de contato"
     },
     "emails": {
       "title": "Emails",
@@ -431,6 +449,27 @@
       "save": "Salvar em PDF",
       "loading": "Preparando a cópia…",
       "help": "Escolha “Salvar como PDF” como destino. Funciona melhor no Chrome ou Edge em um computador."
+    },
+    "pendingInquiries": "{count, plural, =0 {Nenhuma mensagem sem resposta} one {# mensagem sem resposta} other {# mensagens sem resposta}}",
+    "inquiries": {
+      "title": "Mensagens",
+      "view": {
+        "pending": "Sem resposta",
+        "done": "Resolvidas",
+        "spam": "Spam"
+      },
+      "empty": "Não há nenhuma.",
+      "spamHint": "O que parece enviado por um bot. Não gera aviso por e-mail e é excluído após 30 dias.",
+      "withdrawal": "Cancelamento",
+      "received": "{date}. Em {language}. Código {code}.",
+      "withdrawalHint": "Você tem 24 horas para devolver o dinheiro e escrever informando o código.",
+      "reply": "Responder por e-mail",
+      "done": "Marcar como resolvida",
+      "reopen": "Reabrir",
+      "markSpam": "É spam",
+      "notSpam": "Não é spam",
+      "deleteTitle": "Excluir a mensagem de {name}?",
+      "deleteText": "Será excluída para sempre."
     }
   },
   "Error": {
@@ -1201,5 +1240,37 @@
     "saveHint": "Ao salvar, os convidados veem esta versão. O que ficar vazio aparece no idioma original.",
     "save": "Salvar e mostrar",
     "saved": "Salvo. Já aparece no convite."
+  },
+  "Inquiry": {
+    "contactTitle": "Contato",
+    "contactIntro": "Tem uma dúvida ou quer um design sob medida? Escreva e responderemos por e-mail.",
+    "withdrawalTitle": "Cancelar uma compra",
+    "withdrawalIntro": "Se você comprou um convite, pode cancelar a compra em até 10 dias corridos após o pagamento. Não é preciso explicar o motivo.",
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "withdrawalEmailHint": "O que você usou na compra.",
+    "withdrawalMessage": "Algo que queira nos contar (opcional)",
+    "submit": "Enviar mensagem",
+    "withdrawalSubmit": "Cancelar minha compra",
+    "sending": "Enviando…",
+    "contactSent": "Recebemos sua mensagem",
+    "contactNext": "Responderemos por e-mail.",
+    "withdrawalSent": "Recebemos seu pedido",
+    "withdrawalNext": "Vamos resolver em até 24 horas e escrever por e-mail. Guarde o código.",
+    "code": "Seu código é",
+    "or": "Você também pode escrever pelo",
+    "seeTerms": "Ver os termos e condições",
+    "errors": {
+      "name": "Digite seu nome.",
+      "email": "Confira o e-mail: deve ser como nome@exemplo.com.",
+      "message": "Escreva sua mensagem.",
+      "tooMany": "Recebemos mensagens demais. Tente de novo em uma hora.",
+      "unexpected": "Não foi possível enviar. O que você escreveu continua aqui: tente de novo em instantes."
+    }
+  },
+  "Legal": {
+    "onlySpanish": "Este documento está em espanhol.",
+    "updated": "Última atualização: {date}."
   }
 }

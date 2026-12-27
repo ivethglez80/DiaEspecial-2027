@@ -95,3 +95,13 @@ Cada modelo necesita su captura en `public/templates/<clave>/cover.webp`, de
 
 **Sumar una funcionalidad:** agregarla al contrato del back, correr
 `npm run sync:contract` y crear su sección en `base`. TypeScript avisa qué falta.
+
+## Contacto, legales y buscadores
+
+- `/contacto` y `/arrepentimiento` usan `components/inquiry-form.tsx`. El navegador
+  resuelve un cálculo corto (`lib/challenge.ts`) que el back exige: frena a los bots
+  sin pedirle nada a la persona.
+- `/terminos` y `/privacidad` están solo en español. Al cambiarlos, actualizar la
+  fecha en `components/legal-page.tsx`. Los datos del negocio salen de Ajustes.
+- Sin `SITE_URL` el sitio pide a los buscadores que no lo muestren.
+- Las cabeceras de seguridad están en `next.config.ts`.

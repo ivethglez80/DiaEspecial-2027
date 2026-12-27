@@ -2,7 +2,14 @@
   "Site": {
     "name": "Día Especial",
     "description": "为您的婚礼打造的电子请柬。",
-    "credit": "由 <link>codigo27</link> 开发"
+    "credit": "由 <link>codigo27</link> 开发",
+    "pages": "页面",
+    "page": {
+      "contact": "联系我们",
+      "terms": "条款与条件",
+      "privacy": "隐私政策",
+      "withdrawal": "取消购买"
+    }
   },
   "Language": {
     "label": "语言"
@@ -46,7 +53,8 @@
     "custom": {
       "title": "想要独一无二的设计？",
       "text": "我们也提供定制请柬。告诉我们您的想法。",
-      "link": "通过 WhatsApp 联系我们"
+      "link": "通过 WhatsApp 联系我们",
+      "contact": "给我们留言"
     },
     "sponsors": "合作伙伴"
   },
@@ -69,7 +77,8 @@
       "intro": "您将用它来制作和管理请柬。",
       "submit": "创建账户",
       "question": "已有账户？",
-      "link": "登录"
+      "link": "登录",
+      "legal": "创建账户即表示您同意<terms>条款与条件</terms>和<privacy>隐私政策</privacy>。"
     },
     "name": "姓名",
     "email": "电子邮箱",
@@ -166,7 +175,8 @@
       "settings": "设置",
       "emails": "邮件",
       "metrics": "数据",
-      "clients": "客户"
+      "clients": "客户",
+      "inquiries": "留言"
     },
     "plans": {
       "title": "套餐",
@@ -245,7 +255,9 @@
       "paymentRejected": "付款凭证未通过",
       "confirmEmail": "确认邮箱",
       "resetPassword": "重置密码",
-      "adminReceipt": "新付款凭证通知"
+      "adminReceipt": "新付款凭证通知",
+      "adminInquiry": "新留言通知",
+      "adminWithdrawal": "取消购买通知"
     },
     "templates": {
       "title": "模板",
@@ -329,8 +341,14 @@
       "errors": {
         "holder": "请填写账户持有人。",
         "alias": "请填写别名或账号。",
-        "whatsapp": "请填写含国家代码的完整号码。"
-      }
+        "whatsapp": "请填写含国家代码的完整号码。",
+        "business": "请填写此项。"
+      },
+      "business": "商家信息",
+      "businessHint": "显示在法律页面上。请全部填写或全部留空。",
+      "businessName": "姓名或公司名称",
+      "address": "地址",
+      "businessEmail": "联系邮箱"
     },
     "emails": {
       "title": "邮件",
@@ -431,6 +449,27 @@
       "save": "保存为 PDF",
       "loading": "正在准备副本…",
       "help": "请选择“另存为 PDF”作为目标。建议在电脑上使用 Chrome 或 Edge。"
+    },
+    "pendingInquiries": "{count, plural, =0 {没有未回复的留言} other {# 条未回复的留言}}",
+    "inquiries": {
+      "title": "留言",
+      "view": {
+        "pending": "未回复",
+        "done": "已处理",
+        "spam": "垃圾留言"
+      },
+      "empty": "暂无内容。",
+      "spamHint": "疑似由机器人发送的留言。不会发送邮件通知，30 天后自动删除。",
+      "withdrawal": "取消购买",
+      "received": "{date}，{language}，编号 {code}。",
+      "withdrawalHint": "您需要在 24 小时内退款，并将编号通过邮件告知对方。",
+      "reply": "通过邮件回复",
+      "done": "标记为已处理",
+      "reopen": "重新打开",
+      "markSpam": "是垃圾留言",
+      "notSpam": "不是垃圾留言",
+      "deleteTitle": "删除{name}的留言？",
+      "deleteText": "删除后无法恢复。"
     }
   },
   "Error": {
@@ -1201,5 +1240,37 @@
     "saveHint": "保存后宾客将看到此版本，留空的内容会以原文显示。",
     "save": "保存并显示",
     "saved": "已保存，请柬中已可见。"
+  },
+  "Inquiry": {
+    "contactTitle": "联系我们",
+    "contactIntro": "有疑问或想要定制设计？请给我们留言，我们会通过邮件回复。",
+    "withdrawalTitle": "取消购买",
+    "withdrawalIntro": "如果您购买了请柬，可在付款后 10 个自然日内取消购买，无需说明原因。",
+    "name": "姓名",
+    "email": "邮箱",
+    "message": "留言",
+    "withdrawalEmailHint": "购买时使用的邮箱。",
+    "withdrawalMessage": "您想告诉我们的内容（选填）",
+    "submit": "发送留言",
+    "withdrawalSubmit": "取消我的购买",
+    "sending": "正在发送…",
+    "contactSent": "我们已收到您的留言",
+    "contactNext": "我们会通过邮件回复您。",
+    "withdrawalSent": "我们已收到您的申请",
+    "withdrawalNext": "我们会在 24 小时内处理并通过邮件通知您。请保存此编号。",
+    "code": "您的编号是",
+    "or": "您也可以联系我们的",
+    "seeTerms": "查看条款与条件",
+    "errors": {
+      "name": "请填写姓名。",
+      "email": "请检查邮箱，格式应为 name@example.com。",
+      "message": "请填写留言。",
+      "tooMany": "我们收到的留言过多，请一小时后重试。",
+      "unexpected": "发送失败。您填写的内容仍在，请稍后重试。"
+    }
+  },
+  "Legal": {
+    "onlySpanish": "本文件为西班牙语。",
+    "updated": "最后更新：{date}。"
   }
 }

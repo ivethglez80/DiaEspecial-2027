@@ -16,9 +16,9 @@ export function TemplateGallery({ templates, locale }: { templates: TemplateMani
             width={390}
             height={700}
             sizes="160px"
-            className="w-36 shrink-0 self-start rounded-2xl border border-border sm:w-40"
+            className="w-28 shrink-0 self-start rounded-2xl border border-border min-[400px]:w-36 sm:w-40"
           />
-          <div>
+          <div className="min-w-0 wrap-anywhere">
             <h3 className="text-2xl font-semibold">{name}</h3>
             <p className="mt-2 text-muted">{description[locale]}</p>
             <p className="mt-5 mb-1 text-sm">{t("open")}</p>

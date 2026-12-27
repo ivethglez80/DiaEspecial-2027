@@ -129,12 +129,22 @@ export const transferAccountSchema = z
   .refine(({ alias, account }) => alias || account, { path: ["alias"] });
 export type TransferAccount = z.infer<typeof transferAccountSchema>;
 
+/** Quién vende. Sale en las páginas legales. */
+export const businessSchema = z.object({
+  name: line(120),
+  taxId: line(20),
+  address: line(200),
+  email: z.string().trim().max(200).pipe(z.email()),
+});
+export type Business = z.infer<typeof businessSchema>;
+
 export const settingsSchema = z.object({
   transferDiscountPercent: z.number().int().min(0).max(90),
   /** Vacío: no se ofrece pagar por transferencia. */
   transfer: transferAccountSchema.nullable(),
   /** Número internacional, solo dígitos: "5491122334455". */
   whatsapp: z.string().regex(/^\d{8,15}$/).nullable(),
+  business: businessSchema.nullable(),
   /** Tope de Resend. Los avisos de pagos y de cuenta salen igual. */
   maxDailyEmails: z.number().int().min(1).max(100_000),
   /** Días antes de la boda en que sale el recordatorio. */
@@ -153,4 +163,4 @@ export type Catalog = {
   plans: Plan[];
   templates: string[];
   sponsors: Pick<Sponsor, "id" | "name" | "logoUrl" | "linkUrl">[];
-} & Pick<Settings, "transferDiscountPercent" | "whatsapp">;
+} & Pick<Settings, "transferDiscountPercent" | "whatsapp" | "business">;

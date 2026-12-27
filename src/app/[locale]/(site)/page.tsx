@@ -3,17 +3,11 @@ import { Hero } from "@/components/home/hero";
 import { PlanTable } from "@/components/home/plan-table";
 import { TemplateGallery } from "@/components/home/template-gallery";
 import { SponsorLink, VisitCounter } from "@/components/home/visit";
-import type { Catalog } from "@/contract/catalog";
+import { primaryButton } from "@/components/styles";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { findManifest } from "@/invitations/templates";
-import { apiGet } from "@/lib/server-api";
-
-/** Con el back caído, la página se ve igual, sin planes ni modelos. */
-const getCatalog = () =>
-  apiGet<Catalog>("/catalog").catch((error: unknown) => {
-    console.error(error);
-    return null;
-  });
+import { getCatalog } from "@/lib/catalog";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
@@ -60,22 +54,27 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
       )}
 
-      {catalog?.whatsapp && (
-        <section className={`${column} pt-24`}>
-          <div className="rounded-2xl bg-surface p-8 sm:p-10">
-            <h2 className="text-2xl font-semibold sm:text-3xl">{t("custom.title")}</h2>
-            <p className="mt-2 max-w-prose text-muted">{t("custom.text")}</p>
-            <a
-              href={`https://wa.me/${catalog.whatsapp}`}
-              target="_blank"
-              rel="noopener"
-              className="mt-5 inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-            >
-              {t("custom.link")}
-            </a>
+      <section className={`${column} pt-24`}>
+        <div className="rounded-2xl bg-surface p-8 sm:p-10">
+          <h2 className="text-2xl font-semibold sm:text-3xl">{t("custom.title")}</h2>
+          <p className="mt-2 max-w-prose text-muted">{t("custom.text")}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/contacto" className={primaryButton}>
+              {t("custom.contact")}
+            </Link>
+            {catalog?.whatsapp && (
+              <a
+                href={`https://wa.me/${catalog.whatsapp}`}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+              >
+                {t("custom.link")}
+              </a>
+            )}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {catalog && catalog.sponsors.length > 0 && (
         <section className={`${column} pt-24`}>

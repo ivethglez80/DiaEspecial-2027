@@ -7,8 +7,8 @@ export const generateMetadata = adminMetadata("title");
 
 export default async function AdminPage({ params }: PageProps<"/[locale]/admin">) {
   const { t } = await adminPage(params);
-  const [{ clients, orders, expired }, plans, templates, sponsors] = await Promise.all([
-    apiGet<{ clients: number; orders: number; expired: number }>("/admin/summary"),
+  const [{ clients, orders, expired, inquiries }, plans, templates, sponsors] = await Promise.all([
+    apiGet<{ clients: number; orders: number; expired: number; inquiries: number }>("/admin/summary"),
     apiGet<Plan[]>("/admin/plans"),
     apiGet<TemplateState[]>("/admin/templates"),
     apiGet<Sponsor[]>("/admin/sponsors"),
@@ -16,6 +16,7 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
   const active = (list: { isActive: boolean }[]) => list.filter(({ isActive }) => isActive).length;
   const rows = [
     { href: "/admin/pedidos", text: t("pendingOrders", { count: orders }) },
+    { href: "/admin/consultas", text: t("pendingInquiries", { count: inquiries }) },
     { href: "/admin/clientes", text: t("clients", { count: clients }) },
     ...(expired > 0 ? [{ href: "/admin/clientes?vencidas=1", text: t("expiredFiles", { count: expired }) }] : []),
     { href: "/admin/planes", text: t("activePlans", { count: active(plans) }) },

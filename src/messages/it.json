@@ -2,7 +2,14 @@
   "Site": {
     "name": "Día Especial",
     "description": "Inviti digitali per il tuo matrimonio.",
-    "credit": "Sviluppato da <link>codigo27</link>"
+    "credit": "Sviluppato da <link>codigo27</link>",
+    "pages": "Pagine",
+    "page": {
+      "contact": "Contatti",
+      "terms": "Termini e condizioni",
+      "privacy": "Privacy",
+      "withdrawal": "Annulla un acquisto"
+    }
   },
   "Language": {
     "label": "Lingua"
@@ -46,7 +53,8 @@
     "custom": {
       "title": "Cerchi un design unico?",
       "text": "Creiamo anche inviti su misura. Raccontaci la tua idea.",
-      "link": "Scrivici su WhatsApp"
+      "link": "Scrivici su WhatsApp",
+      "contact": "Scrivici"
     },
     "sponsors": "I nostri partner"
   },
@@ -69,7 +77,8 @@
       "intro": "Ti servirà per creare e gestire il tuo invito.",
       "submit": "Crea account",
       "question": "Hai già un account?",
-      "link": "Accedi"
+      "link": "Accedi",
+      "legal": "Creando l’account accetti i <terms>termini e condizioni</terms> e l’<privacy>informativa sulla privacy</privacy>."
     },
     "name": "Nome",
     "email": "Email",
@@ -166,7 +175,8 @@
       "settings": "Impostazioni",
       "emails": "Email",
       "metrics": "Metriche",
-      "clients": "Clienti"
+      "clients": "Clienti",
+      "inquiries": "Messaggi"
     },
     "plans": {
       "title": "Piani",
@@ -245,7 +255,9 @@
       "paymentRejected": "Ricevuta rifiutata",
       "confirmEmail": "Conferma dell’email",
       "resetPassword": "Cambio della password",
-      "adminReceipt": "Avviso di nuova ricevuta"
+      "adminReceipt": "Avviso di nuova ricevuta",
+      "adminInquiry": "Avviso di nuovo messaggio",
+      "adminWithdrawal": "Avviso di annullamento"
     },
     "templates": {
       "title": "Modelli",
@@ -329,8 +341,14 @@
       "errors": {
         "holder": "Scrivi l’intestatario del conto.",
         "alias": "Scrivi un alias o un conto.",
-        "whatsapp": "Scrivi il numero completo, con prefisso internazionale."
-      }
+        "whatsapp": "Scrivi il numero completo, con prefisso internazionale.",
+        "business": "Compila questo campo."
+      },
+      "business": "Dati dell’attività",
+      "businessHint": "Compaiono nelle pagine legali. Compilali tutti o lasciali vuoti.",
+      "businessName": "Nome o ragione sociale",
+      "address": "Indirizzo",
+      "businessEmail": "Email di contatto"
     },
     "emails": {
       "title": "Email",
@@ -431,6 +449,27 @@
       "save": "Salva in PDF",
       "loading": "Preparazione della copia…",
       "help": "Scegli “Salva come PDF” come destinazione. Funziona meglio con Chrome o Edge da un computer."
+    },
+    "pendingInquiries": "{count, plural, =0 {Nessun messaggio senza risposta} one {# messaggio senza risposta} other {# messaggi senza risposta}}",
+    "inquiries": {
+      "title": "Messaggi",
+      "view": {
+        "pending": "Senza risposta",
+        "done": "Risolti",
+        "spam": "Spam"
+      },
+      "empty": "Non ce ne sono.",
+      "spamHint": "Quello che sembra inviato da un bot. Non genera avvisi via email e si elimina dopo 30 giorni.",
+      "withdrawal": "Annullamento",
+      "received": "{date}. In {language}. Codice {code}.",
+      "withdrawalHint": "Hai 24 ore per restituire il denaro e scrivere indicando il codice.",
+      "reply": "Rispondi via email",
+      "done": "Segna come risolto",
+      "reopen": "Riapri",
+      "markSpam": "È spam",
+      "notSpam": "Non è spam",
+      "deleteTitle": "Eliminare il messaggio di {name}?",
+      "deleteText": "Verrà eliminato per sempre."
     }
   },
   "Error": {
@@ -1201,5 +1240,37 @@
     "saveHint": "Dopo il salvataggio, gli invitati vedono questa versione. Ciò che resta vuoto appare nella lingua originale.",
     "save": "Salva e mostra",
     "saved": "Salvato. Ora si vede nell’invito."
+  },
+  "Inquiry": {
+    "contactTitle": "Contatti",
+    "contactIntro": "Hai una domanda o vuoi un design su misura? Scrivici e ti rispondiamo via email.",
+    "withdrawalTitle": "Annulla un acquisto",
+    "withdrawalIntro": "Se hai comprato un invito, puoi annullare l’acquisto entro 10 giorni di calendario dal pagamento. Non serve spiegare perché.",
+    "name": "Nome",
+    "email": "Email",
+    "message": "Messaggio",
+    "withdrawalEmailHint": "Quella che hai usato per l’acquisto.",
+    "withdrawalMessage": "Qualcosa che vuoi dirci (facoltativo)",
+    "submit": "Invia messaggio",
+    "withdrawalSubmit": "Annulla il mio acquisto",
+    "sending": "Invio…",
+    "contactSent": "Abbiamo ricevuto il tuo messaggio",
+    "contactNext": "Ti rispondiamo via email.",
+    "withdrawalSent": "Abbiamo ricevuto la tua richiesta",
+    "withdrawalNext": "La risolviamo entro 24 ore e ti scriviamo via email. Conserva il codice.",
+    "code": "Il tuo codice è",
+    "or": "Puoi scriverci anche su",
+    "seeTerms": "Vedi i termini e condizioni",
+    "errors": {
+      "name": "Scrivi il tuo nome.",
+      "email": "Controlla l’email: deve essere come nome@esempio.com.",
+      "message": "Scrivi il tuo messaggio.",
+      "tooMany": "Abbiamo ricevuto troppi messaggi. Riprova tra un’ora.",
+      "unexpected": "Non è stato possibile inviare. Quello che hai scritto è ancora qui: riprova tra un momento."
+    }
+  },
+  "Legal": {
+    "onlySpanish": "Questo documento è in spagnolo.",
+    "updated": "Ultimo aggiornamento: {date}."
   }
 }

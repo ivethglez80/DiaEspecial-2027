@@ -7,6 +7,7 @@ const sections = [
   { href: "/admin", key: "summary" },
   { href: "/admin/pedidos", key: "orders" },
   { href: "/admin/clientes", key: "clients" },
+  { href: "/admin/consultas", key: "inquiries" },
   { href: "/admin/metricas", key: "metrics" },
   { href: "/admin/planes", key: "plans" },
   { href: "/admin/modelos", key: "templates" },
